@@ -51,6 +51,7 @@ addEventListener('keydown', (e) => {
   if (!started) start();
   if (e.key.toLowerCase() === 'm') toggleMusic();
   if (e.key.toLowerCase() === 'r') resetCar();
+  if (e.key === 'Shift' || e.key.toLowerCase() === 'b') activateBoost();
 });
 addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
 addEventListener('pointerdown', () => { if (!started) start(); });
@@ -65,6 +66,22 @@ let cones = [], smoke = [], popups = [];
 let drift = { points: 0, active: false, idle: 0, angle: 0 };
 let total = 0, best = 0;
 let slip = 0, speed = 0, throttle = 0;
+let grip = 14;                // current lateral grip, eased toward its target
+
+// booster: fills while drifting, usable at 100%
+const BOOST_FILL_PER_POINT = 1 / 4.5;   // ~450 drift points (3-4 good drifts) = 100%
+const BOOST_DURATION = 2.5;
+const NORMAL_MAX_SPEED = 230, BOOST_MAX_SPEED = 340;
+let boost = 0, boostTime = 0;
+let flames = [];
+
+function activateBoost() {
+  if (!started || boost < 100 || boostTime > 0) return;
+  boost = 0;
+  boostTime = BOOST_DURATION;
+  popups.push({ text: 'BOOST!', t: 0, good: true });
+  boostSound();
+}
 
 function resetCar() {
   Object.assign(car, { x: WORLD_W / 2, y: WORLD_H / 2 + 260, vx: 0, vy: 0, h: 0 });
@@ -179,18 +196,26 @@ function update(dt) {
   const hand = down(' ');
   const steer = (down('arrowright', 'd') ? 1 : 0) - (down('arrowleft', 'a') ? 1 : 0);
 
-  throttle += ((gas ? 1 : 0) - throttle) * Math.min(1, dt * 6);
+  const boosting = boostTime > 0;
+  throttle += ((gas || boosting ? 1 : 0) - throttle) * Math.min(1, dt * 6);
   if (gas) vf += 230 * dt;
+  if (boosting) vf += 520 * dt;
   if (brake) vf -= (vf > 0 ? 340 : 140) * dt;
-  vf = Math.max(-70, Math.min(230, vf));
-  vf *= 1 - (hand ? 1.1 : 0.45) * dt;
+  const maxSpeed = boosting ? BOOST_MAX_SPEED : NORMAL_MAX_SPEED;
+  // after a boost, bleed the extra speed off gently instead of clamping
+  if (boosting) vf = Math.min(vf, BOOST_MAX_SPEED);
+  else if (vf > maxSpeed) vf = Math.max(maxSpeed, vf - 160 * dt);
+  vf = Math.max(-70, vf);
+  vf *= 1 - (hand ? 0.7 : 0.45) * dt;
+  if (boosting) boostTime = Math.max(0, boostTime - dt);
 
-  const speedNow = Math.hypot(car.vx, car.vy);
   const steerAuth = Math.max(-1, Math.min(1, vf / 70));
   car.h += steer * (hand ? 3.6 : 2.7) * steerAuth * dt;
 
-  // lateral grip: lower at speed and with the handbrake, so the tail steps out
-  const grip = hand ? 1.0 : Math.max(2.2, 7.5 - speedNow / 45);
+  // lateral grip: the tail only steps out while SPACE (handbrake) is held.
+  // Releasing it eases grip back so the car catches the slide instead of snapping.
+  const gripTarget = hand ? 1.2 : 14;
+  grip += (gripTarget - grip) * Math.min(1, dt * (hand ? 10 : 2.5));
   vr *= Math.exp(-grip * dt);
 
   car.vx = fwd.x * vf + right.x * vr;
@@ -206,12 +231,18 @@ function update(dt) {
   speed = Math.hypot(car.vx, car.vy);
   slip = Math.abs(vr);
   drift.angle = Math.atan2(vr, Math.abs(vf) + 1e-3);
-  const drifting = slip > 28 && speed > 70;
+  // only a handbrake-initiated slide counts (grip is still low from SPACE)
+  const drifting = slip > 28 && speed > 70 && grip < 6;
 
   // drift scoring
   if (drifting) {
     drift.active = true; drift.idle = 0;
-    drift.points += Math.abs(drift.angle) * speed * dt * 0.6;
+    const gained = Math.abs(drift.angle) * speed * dt * 0.6;
+    drift.points += gained;
+    if (!boosting && boost < 100) {
+      boost = Math.min(100, boost + gained * BOOST_FILL_PER_POINT);
+      if (boost >= 100) { popups.push({ text: 'BOOST READY', t: 0, good: true }); readyChime(); }
+    }
   } else if (drift.active) {
     drift.idle += dt;
     if (drift.idle > 0.7) bankDrift();
@@ -232,6 +263,22 @@ function update(dt) {
   }
   for (const p of smoke) { p.x += p.vx * dt; p.y += p.vy * dt; p.z += 10 * dt; p.r += 6 * dt; p.life -= dt * 1.1; }
   smoke = smoke.filter((p) => p.life > 0);
+
+  // booster flames from the exhaust
+  if (boosting) {
+    for (let i = 0; i < 3; i++) {
+      flames.push({
+        x: car.x - fwd.x * 17 + right.x * (Math.random() - 0.5) * 6,
+        y: car.y - fwd.y * 17 + right.y * (Math.random() - 0.5) * 6,
+        z: 4 + Math.random() * 2,
+        vx: -fwd.x * 120 + (Math.random() - 0.5) * 30,
+        vy: -fwd.y * 120 + (Math.random() - 0.5) * 30,
+        life: 1,
+      });
+    }
+  }
+  for (const p of flames) { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt * 4; }
+  flames = flames.filter((p) => p.life > 0);
 
   // cones
   for (const c of cones) {
@@ -303,6 +350,13 @@ function render() {
     ctx.beginPath();
     ctx.ellipse(Math.round(s.x), Math.round(s.y - p.z), p.r, p.r * SQUASH, 0, 0, Math.PI * 2);
     ctx.fill();
+  }
+
+  for (const p of flames) {
+    const s = toScreen(p.x, p.y);
+    const size = p.life > 0.6 ? 3 : p.life > 0.3 ? 2 : 1;
+    ctx.fillStyle = p.life > 0.7 ? '#fff6c2' : p.life > 0.4 ? '#ffb43a' : '#ff5a2a';
+    ctx.fillRect(Math.round(s.x) - 1, Math.round(s.y - p.z) - 1, size, size);
   }
 
   // blit to screen at integer scale
@@ -401,6 +455,8 @@ function drawHud(ox, oy, scale) {
     sctx.font = `bold ${Math.round(14 * u)}px ui-monospace, Menlo, monospace`;
     line(`${deg}°`, ox + VIEW_W * scale / 2, oy + pad + 46 * u, '#7ef0c8', 'center');
   }
+  drawBoostGauge(ox, oy, scale, u, line);
+
   for (const p of popups) {
     sctx.globalAlpha = Math.max(0, 1 - p.t / 1.6);
     sctx.font = `bold ${Math.round(22 * u)}px ui-monospace, Menlo, monospace`;
@@ -416,10 +472,50 @@ function drawHud(ox, oy, scale) {
     line('MELLOW DRIFT', cx, cy - 60 * u, '#7ef0c8', 'center');
     sctx.font = `bold ${Math.round(14 * u)}px ui-monospace, Menlo, monospace`;
     line('↑/W 가속   ↓/S 브레이크   ←→/AD 핸들', cx, cy - 6 * u, '#f4efe6', 'center');
-    line('SPACE 사이드브레이크로 드리프트', cx, cy + 16 * u, '#f4efe6', 'center');
-    line('아무 키나 누르면 시작 (소리 켜짐)', cx, cy + 50 * u, '#ffd36e', 'center');
+    line('SPACE 누른 채 핸들 = 드리프트', cx, cy + 16 * u, '#f4efe6', 'center');
+    line('드리프트로 게이지 100% → SHIFT 부스터', cx, cy + 38 * u, '#f4efe6', 'center');
+    line('아무 키나 누르면 시작 (소리 켜짐)', cx, cy + 72 * u, '#ffd36e', 'center');
   }
   sctx.restore();
+}
+
+function drawBoostGauge(ox, oy, scale, u, line) {
+  const W = VIEW_W * scale, H = VIEW_H * scale;
+  const bw = Math.round(220 * u), bh = Math.round(14 * u);
+  const bx = Math.round(ox + (W - bw) / 2), by = Math.round(oy + H - bh - 18 * u);
+  const ready = boost >= 100 && boostTime <= 0;
+  const active = boostTime > 0;
+  const fill = active ? boostTime / BOOST_DURATION : boost / 100;
+  const blink = Math.floor(performance.now() / 250) % 2 === 0;
+
+  sctx.fillStyle = '#14121c';
+  sctx.fillRect(bx - 3 * u, by - 3 * u, bw + 6 * u, bh + 6 * u);
+  sctx.fillStyle = '#2c2838';
+  sctx.fillRect(bx, by, bw, bh);
+  sctx.fillStyle = active ? '#ff7a2e' : ready ? (blink ? '#7ef0c8' : '#ffd36e') : '#4fb3ff';
+  sctx.fillRect(bx, by, Math.round(bw * fill), bh);
+  // tick marks every 25%
+  sctx.fillStyle = 'rgba(20,18,28,0.6)';
+  for (let i = 1; i < 4; i++) sctx.fillRect(bx + Math.round((bw * i) / 4), by, Math.max(1, u), bh);
+
+  sctx.font = `bold ${Math.round(11 * u)}px ui-monospace, Menlo, monospace`;
+  const label = active ? 'BOOST!' : ready ? 'BOOST READY' : `BOOST ${Math.floor(boost)}%`;
+  line(label, bx + bw / 2, by - 16 * u, active ? '#ff9a4a' : ready ? '#7ef0c8' : '#b9d8ff', 'center');
+
+  if (ready) {
+    sctx.font = `bold ${Math.round(24 * u)}px ui-monospace, Menlo, monospace`;
+    if (blink) line('BOOST READY!  SHIFT 키를 누르세요', ox + W / 2, oy + H * 0.62, '#7ef0c8', 'center');
+  }
+  if (active) {
+    // speed lines at the screen edges
+    sctx.fillStyle = 'rgba(255,246,194,0.35)';
+    for (let i = 0; i < 14; i++) {
+      const y = oy + ((i * 97 + performance.now() * 0.9) % H);
+      const len = (30 + (i * 37) % 60) * u;
+      sctx.fillRect(ox, y, len, Math.max(1, u));
+      sctx.fillRect(ox + W - len, oy + ((y - oy + H / 2) % H), len, Math.max(1, u));
+    }
+  }
 }
 
 // ---------- audio (all synthesized with Web Audio, no files) ----------
@@ -496,6 +592,40 @@ function thud(strength) {
   g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
   src.connect(lp); lp.connect(g); g.connect(sfxBus);
   src.start(t); src.stop(t + 0.3);
+}
+
+function readyChime() {
+  if (!ac) return;
+  const t = ac.currentTime;
+  [72, 76, 79, 84].forEach((n, i) => note(midi(n), t + i * 0.07, 0.18, 'square', 0.12, sfxBus, 6000));
+}
+
+function boostSound() {
+  if (!ac) return;
+  const t = ac.currentTime;
+  // rising whoosh: band-passed noise sweeping up
+  const src = ac.createBufferSource(); src.buffer = noiseBuf;
+  const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 3;
+  bp.frequency.setValueAtTime(300, t);
+  bp.frequency.exponentialRampToValueAtTime(3500, t + 0.6);
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.001, t);
+  g.gain.exponentialRampToValueAtTime(0.5, t + 0.08);
+  g.gain.setValueAtTime(0.5, t + BOOST_DURATION - 0.6);
+  g.gain.exponentialRampToValueAtTime(0.001, t + BOOST_DURATION);
+  src.connect(bp); bp.connect(g); g.connect(sfxBus);
+  src.start(t); src.stop(t + BOOST_DURATION + 0.05);
+  // jet tone underneath
+  const o = ac.createOscillator(); o.type = 'sawtooth';
+  o.frequency.setValueAtTime(90, t);
+  o.frequency.exponentialRampToValueAtTime(260, t + 0.5);
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1200;
+  const og = ac.createGain();
+  og.gain.setValueAtTime(0.12, t);
+  og.gain.setValueAtTime(0.12, t + BOOST_DURATION - 0.5);
+  og.gain.exponentialRampToValueAtTime(0.001, t + BOOST_DURATION);
+  o.connect(lp); lp.connect(og); og.connect(sfxBus);
+  o.start(t); o.stop(t + BOOST_DURATION + 0.05);
 }
 
 // chiptune loop: A minor, F, C, G at 132 bpm
