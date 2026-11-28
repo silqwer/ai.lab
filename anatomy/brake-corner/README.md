@@ -7,6 +7,9 @@
 | ![](previews/assembled.png) | ![](previews/braking-dark.png) | ![](previews/apart.png) |
 
 ## 열기
+배포 페이지: [다크](https://silqwer.github.io/ai.lab/anatomy/brake-corner/brake-corner.html) · [라이트](https://silqwer.github.io/ai.lab/anatomy/brake-corner/brake-corner-light.html)
+
+로컬에서 열기:
 ```bash
 open brake-corner.html
 ```

@@ -1,2 +1,15 @@
 # ai.lab
 ai 관련 실습 레포
+
+## 배포 페이지 (GitHub Pages)
+`main` 브랜치 루트가 https://silqwer.github.io/ai.lab/ 로 배포된다. 푸시하면 1~2분 뒤 반영된다.
+
+| 실습 | 페이지 |
+|---|---|
+| anatomy · 디스크 브레이크 코너 | [다크](https://silqwer.github.io/ai.lab/anatomy/brake-corner/brake-corner.html) · [라이트](https://silqwer.github.io/ai.lab/anatomy/brake-corner/brake-corner-light.html) |
+| sprite-stacking · 픽셀 자동차 | [뷰어](https://silqwer.github.io/ai.lab/sprite-stacking/car/viewer.html) |
+| sprite-stacking · 드리프트 게임 | [플레이](https://silqwer.github.io/ai.lab/sprite-stacking/drift-game/) |
+
+## 폴더
+- [anatomy/](anatomy/) · 기술 개념을 움직이는 아이소메트릭 기계로 설명하는 스킬 실습
+- [sprite-stacking/](sprite-stacking/) · 슬라이스를 쌓아 회전하는 픽셀 아트 실습

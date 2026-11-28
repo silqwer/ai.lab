@@ -2,9 +2,9 @@
 
 [Anatomy](https://github.com/wheresryan22/anatomy) 스킬 실습 폴더. 기술 개념을 화살표·박스 대신 **실제로 움직이는 기계**를 아이소메트릭 그림으로 만들어 설명하는 Claude Code 스킬이다(제작 @wheresryan22, MIT 라이선스).
 
-| 폴더 | 내용 |
-|---|---|
-| [brake-corner/](brake-corner/) | 자동차 디스크 브레이크 코너 분해도 + 제동 시뮬레이션 |
+| 폴더 | 내용 | 배포 페이지 |
+|---|---|---|
+| [brake-corner/](brake-corner/) | 자동차 디스크 브레이크 코너 분해도 + 제동 시뮬레이션 | [다크](https://silqwer.github.io/ai.lab/anatomy/brake-corner/brake-corner.html) · [라이트](https://silqwer.github.io/ai.lab/anatomy/brake-corner/brake-corner-light.html) |
 
 ![휠을 떼고 제동 중인 브레이크 코너](brake-corner/previews/braking-light.png)
 
