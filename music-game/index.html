@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tube Step</title>
+<link rel="stylesheet" href="shared/style.css">
+<style>
+  body { display: grid; place-items: center; min-height: 100vh; padding: 16px; }
+  main { max-width: 760px; width: 100%; display: flex; flex-direction: column; gap: 16px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .cards a { text-decoration: none; color: inherit; }
+  .cards .card { height: 100%; background: var(--panel); transition: border-color 0.15s; }
+  .cards a:hover .card { border-color: var(--accent); }
+  .cards h2 { color: var(--fg); font-size: 18px; }
+  ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tube Step <span class="tag">시험판</span></h1>
+  <p class="small">유튜브 링크로 플레이하는 4키 리듬게임. 노트를 어떻게 만드느냐에 따라 두 가지 컨셉을 비교해보세요.</p>
+  <div class="cards">
+    <a href="a-bpm/"><div class="card">
+      <h2>A · BPM 자동 패턴</h2>
+      <ul>
+        <li>BPM을 넣거나 박자를 찍으면 노트가 자동으로 깔림</li>
+        <li>아무 곡이나 바로 플레이</li>
+        <li>박자에는 맞지만 멜로디와는 따로 놂</li>
+      </ul>
+    </div></a>
+    <a href="b-record/"><div class="card">
+      <h2>B · 채보 녹화</h2>
+      <ul>
+        <li>노래를 들으며 키를 눌러 직접 채보를 만듦</li>
+        <li>곡과 정확히 맞는 손맛</li>
+        <li>링크 하나로 채보째 공유</li>
+      </ul>
+    </div></a>
+  </div>
+</main>
+</body>
+</html>

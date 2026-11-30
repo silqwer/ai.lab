@@ -9,7 +9,9 @@ ai 관련 실습 레포
 | anatomy · 디스크 브레이크 코너 | [다크](https://silqwer.github.io/ai.lab/anatomy/brake-corner/brake-corner.html) · [라이트](https://silqwer.github.io/ai.lab/anatomy/brake-corner/brake-corner-light.html) |
 | sprite-stacking · 픽셀 자동차 | [뷰어](https://silqwer.github.io/ai.lab/sprite-stacking/car/viewer.html) |
 | sprite-stacking · 드리프트 게임 | [플레이](https://silqwer.github.io/ai.lab/sprite-stacking/drift-game/) |
+| music-game · Tube Step (유튜브 리듬게임) | [A · BPM 자동](https://silqwer.github.io/ai.lab/music-game/a-bpm/) · [B · 채보 녹화](https://silqwer.github.io/ai.lab/music-game/b-record/) |
 
 ## 폴더
 - [anatomy/](anatomy/) · 기술 개념을 움직이는 아이소메트릭 기계로 설명하는 스킬 실습
 - [sprite-stacking/](sprite-stacking/) · 슬라이스를 쌓아 회전하는 픽셀 아트 실습
+- [music-game/](music-game/) · 유튜브 링크로 플레이하는 4키 리듬게임 시험판 (조사: [docs/research/](docs/research/))

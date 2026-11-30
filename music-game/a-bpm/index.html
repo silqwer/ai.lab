@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tube Step · A</title>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <h1>Tube Step <span class="tag">A · BPM 자동 패턴</span></h1>
+    <div class="video" id="video"><div class="empty">유튜브 링크를 불러오세요</div></div>
+
+    <form class="row" id="loadForm">
+      <input type="url" id="url" placeholder="https://youtu.be/..." required>
+      <button type="submit">불러오기</button>
+    </form>
+    <p class="status" id="status"></p>
+
+    <section class="card">
+      <h2>1. 박자 맞추기</h2>
+      <div class="row">
+        <label class="field">BPM <input type="number" id="bpm" min="40" max="300" step="0.1" placeholder="120"></label>
+        <label class="field">첫 박 위치(초) <input type="number" id="phase" min="0" step="0.001" value="0"></label>
+      </div>
+      <div class="row">
+        <button type="button" class="alt" id="tapBtn" disabled>박자 찍기 시작</button>
+        <label class="small"><input type="checkbox" id="metro"> 메트로놈으로 확인</label>
+      </div>
+      <p class="small" id="tapInfo">BPM을 모르면 "박자 찍기"를 누르고 노래에 맞춰 <kbd>Space</kbd>(모바일은 오른쪽 화면 탭)를 8번 이상 누르세요. BPM과 첫 박 위치가 자동으로 채워져요.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. 플레이</h2>
+      <div class="row">
+        <label class="field">난이도
+          <select id="level">
+            <option value="easy">쉬움</option>
+            <option value="normal" selected>보통</option>
+            <option value="hard">어려움</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <button type="button" id="startBtn" disabled>▶ 시작</button>
+        <button type="button" class="ghost" id="stopBtn">■ 그만</button>
+      </div>
+    </section>
+
+    <section class="card" id="settings"></section>
+
+    <p class="keys">조작: <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> (방향키도 가능) · 게임패드 · 터치</p>
+    <p class="small"><a href="../">← 컨셉 목록</a></p>
+  </aside>
+
+  <main class="stage">
+    <canvas id="game"></canvas>
+    <button type="button" class="stage-stop" id="stageStop">■ 그만</button>
+    <div class="overlay" id="overlay" hidden></div>
+  </main>
+</div>
+
+<script src="../shared/engine.js"></script>
+<script>
+'use strict';
+const { TubePlayer, StepGame, bindInput, runLoop, mountSettings, showResults, setPlaying, parseVideoId, hashStr, mulberry32 } = TubeStep;
+
+const $ = (id) => document.getElementById(id);
+const player = new TubePlayer($('video'));
+const game = new StepGame($('game'));
+const status = (msg, isError = false) => { $('status').textContent = msg; $('status').classList.toggle('error', isError); };
+mountSettings($('settings'), game);
+game.message = '유튜브 링크를 불러오세요';
+
+// ---------- 패턴 생성 ----------
+const LEVELS = {
+  easy:   { every: 2, beat: 0.8,  off: 0,    jump: 0,    stair: 0.08, rest: 0.12 },
+  normal: { every: 1, beat: 0.85, off: 0.12, jump: 0.18, stair: 0.12, rest: 0.08 },
+  hard:   { every: 1, beat: 0.95, off: 0.45, jump: 0.3,  stair: 0.2,  rest: 0.04 },
+};
+
+function generateChart({ bpm, phase, duration, level, seed }) {
+  const P = LEVELS[level];
+  const rng = mulberry32(seed);
+  const half = 30 / bpm; // 8분음표 간격
+  const start = 2.5;
+  const end = duration - 1.5;
+  const notes = [];
+  let last = -1;
+  let repeat = 0;
+  let restBar = false;
+  let stair = null;
+
+  const pickLane = () => {
+    let lanes = [0, 1, 2, 3];
+    if (last >= 0 && (repeat >= 1 || rng() < 0.7)) lanes = lanes.filter((l) => l !== last);
+    const lane = lanes[Math.floor(rng() * lanes.length)];
+    repeat = lane === last ? repeat + 1 : 0;
+    last = lane;
+    return lane;
+  };
+
+  for (let k = Math.ceil((start - phase) / half); ; k++) {
+    const t = phase + k * half;
+    if (t > end) break;
+    const onBeat = k % 2 === 0;
+    const beatNo = Math.floor(k / 2);
+    const barStart = onBeat && beatNo % 4 === 0;
+
+    if (barStart) {
+      restBar = rng() < P.rest;
+      stair = rng() < P.stair ? { seq: rng() < 0.5 ? [0, 1, 2, 3] : [3, 2, 1, 0], i: 0 } : null;
+    }
+    if (restBar) continue;
+
+    if (stair) {
+      if (!onBeat) continue;
+      const lane = stair.seq[stair.i++ % 4];
+      last = lane;
+      notes.push({ t, lane });
+      continue;
+    }
+
+    if (onBeat) {
+      if (beatNo % P.every !== 0 || rng() > P.beat) continue;
+    } else if (rng() > P.off) {
+      continue;
+    }
+
+    const lane = pickLane();
+    notes.push({ t, lane });
+    if (barStart && rng() < P.jump) {
+      const pair = [3, 2, 1, 0][lane]; // 반대편 키와 동시
+      notes.push({ t, lane: pair });
+    }
+  }
+  return notes;
+}
+
+// ---------- 박자 찍기 ----------
+let tapping = false;
+let taps = [];
+
+function estimateTempo(ts) {
+  if (ts.length < 4) return null;
+  const diffs = [];
+  for (let i = 1; i < ts.length; i++) {
+    const d = ts[i] - ts[i - 1];
+    if (d > 0.2 && d < 2) diffs.push(d);
+  }
+  if (diffs.length < 3) return null;
+  diffs.sort((a, b) => a - b);
+  const median = diffs[Math.floor(diffs.length / 2)];
+  const idx = ts.map((t) => Math.round((t - ts[0]) / median));
+  const n = ts.length;
+  const mi = idx.reduce((a, b) => a + b, 0) / n;
+  const mt = ts.reduce((a, b) => a + b, 0) / n;
+  let cov = 0;
+  let varI = 0;
+  for (let i = 0; i < n; i++) { cov += (idx[i] - mi) * (ts[i] - mt); varI += (idx[i] - mi) ** 2; }
+  const beat = cov / varI;
+  const a = mt - beat * mi;
+  let phase = a % beat;
+  if (phase < 0) phase += beat;
+  return { bpm: 60 / beat, phase };
+}
+
+function addTap() {
+  taps.push(player.precise());
+  const est = estimateTempo(taps);
+  $('tapInfo').textContent = est
+    ? `${taps.length}번 · BPM ${est.bpm.toFixed(1)} · 첫 박 ${est.phase.toFixed(3)}초`
+    : `${taps.length}번 찍었어요. 4번 이상 필요해요.`;
+}
+
+$('tapBtn').addEventListener('click', () => {
+  $('tapBtn').blur();
+  if (!tapping) {
+    tapping = true;
+    taps = [];
+    game.stop();
+    game.message = '노래에 맞춰 Space를 누르세요 (모바일: 화면 탭)';
+    $('tapBtn').textContent = '박자 찍기 끝';
+    $('tapInfo').textContent = '찍는 중...';
+    setPlaying(true);
+    player.play();
+    return;
+  }
+  tapping = false;
+  game.message = '';
+  $('tapBtn').textContent = '박자 찍기 시작';
+  setPlaying(false);
+  player.pause();
+  const est = estimateTempo(taps);
+  if (!est) { $('tapInfo').textContent = '탭이 부족하거나 간격이 고르지 않아요. 다시 해주세요.'; return; }
+  $('bpm').value = est.bpm.toFixed(1);
+  $('phase').value = est.phase.toFixed(3);
+  $('tapInfo').textContent = `BPM ${est.bpm.toFixed(1)} · 첫 박 ${est.phase.toFixed(3)}초 로 설정했어요. 메트로놈으로 맞는지 확인해보세요.`;
+});
+
+// ---------- 메트로놈 ----------
+let audioCtx = null;
+let lastBeat = null;
+function click(accent) {
+  if (!audioCtx) return;
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.frequency.value = accent ? 1500 : 1000;
+  g.gain.setValueAtTime(0.25, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+  o.connect(g).connect(audioCtx.destination);
+  o.start();
+  o.stop(audioCtx.currentTime + 0.06);
+}
+$('metro').addEventListener('change', () => {
+  if ($('metro').checked && !audioCtx) audioCtx = new AudioContext();
+  lastBeat = null;
+});
+
+function metronomeTick(t) {
+  if (!$('metro').checked || !player.playing) { lastBeat = null; return; }
+  const bpm = parseFloat($('bpm').value);
+  const phase = parseFloat($('phase').value) || 0;
+  if (!(bpm >= 40 && bpm <= 300)) return;
+  const beat = 60 / bpm;
+  const k = Math.floor((t - phase) / beat);
+  if (lastBeat !== null && k !== lastBeat && k >= 0) click(k % 4 === 0);
+  lastBeat = k;
+}
+
+// ---------- 불러오기 / 시작 ----------
+$('loadForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = parseVideoId($('url').value);
+  if (!id) { status('유튜브 링크를 인식하지 못했어요.', true); return; }
+  status('불러오는 중...');
+  try {
+    await player.load(id);
+    status('준비 완료. BPM을 정하고 시작하세요.');
+    game.message = '';
+    $('tapBtn').disabled = false;
+    $('startBtn').disabled = false;
+  } catch (err) {
+    status(err.message, true);
+  }
+});
+
+player.on('error', (msg) => status(msg, true));
+
+function start() {
+  const bpm = parseFloat($('bpm').value);
+  const phase = parseFloat($('phase').value) || 0;
+  if (!(bpm >= 40 && bpm <= 300)) { status('BPM을 40~300 사이로 입력하거나 박자를 찍어주세요.', true); return; }
+  const duration = player.duration();
+  if (!duration) { status('영상 길이를 알 수 없어요(라이브 영상은 안 돼요). 영상을 한 번 재생해보고 다시 시도하세요.', true); return; }
+  if (tapping) $('tapBtn').click();
+  const level = $('level').value;
+  const chart = generateChart({ bpm, phase, duration, level, seed: hashStr(`${player.videoId}|${level}|${bpm}`) });
+  game.setChart(chart);
+  game.beatGrid = { bpm, phase };
+  $('overlay').hidden = true;
+  status(`노트 ${chart.length}개 생성`);
+  setPlaying(true);
+  player.seek(0);
+  player.play();
+  game.startPlay();
+  document.activeElement.blur();
+}
+
+$('startBtn').addEventListener('click', start);
+function stopAll() {
+  game.stop();
+  game.message = '';
+  player.pause();
+  setPlaying(false);
+}
+$('stopBtn').addEventListener('click', () => { $('stopBtn').blur(); stopAll(); });
+$('stageStop').addEventListener('click', () => { if (tapping) $('tapBtn').click(); else stopAll(); });
+
+player.on('state', (s) => {
+  if (game.mode !== 'play') return;
+  if (s === 0) {
+    game.stop();
+    showResults($('overlay'), game.results(), { onRetry: start, onClose: () => setPlaying(false) });
+  }
+  game.message = s === 2 ? '일시정지 — 영상을 재생하면 이어져요' : s === 3 ? '버퍼링 중...' : '';
+});
+
+const poll = bindInput(game, player, {
+  onKey(e) {
+    if (e.code === 'Space' && tapping) { e.preventDefault(); if (!e.repeat) addTap(); }
+  },
+  onPointer() {
+    if (!tapping) return false;
+    addTap();
+    return true;
+  },
+});
+runLoop(player, game, poll, metronomeTick);
+</script>
+</body>
+</html>

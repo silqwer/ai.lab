@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tube Step · B</title>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <h1>Tube Step <span class="tag">B · 채보 녹화</span></h1>
+    <div class="video" id="video"><div class="empty">유튜브 링크를 불러오세요</div></div>
+
+    <form class="row" id="loadForm">
+      <input type="url" id="url" placeholder="https://youtu.be/..." required>
+      <button type="submit">불러오기</button>
+    </form>
+    <p class="status" id="status"></p>
+
+    <section class="card">
+      <h2>1. 채보 녹화</h2>
+      <p class="small">녹화를 누르면 영상이 처음부터 재생돼요. 노래에 맞춰 <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd>를 누르면 그 순간이 노트로 저장돼요. 영상이 끝나거나 ■를 누르면 녹화가 끝나요.</p>
+      <div class="row">
+        <button type="button" id="recBtn" disabled>● 녹화</button>
+        <button type="button" class="ghost" id="stopBtn">■ 멈춤</button>
+      </div>
+      <p class="small" id="chartInfo">채보 없음</p>
+    </section>
+
+    <section class="card">
+      <h2>2. 플레이 &amp; 공유</h2>
+      <div class="row">
+        <button type="button" class="alt" id="playBtn" disabled>▶ 플레이</button>
+        <button type="button" class="ghost" id="shareBtn" disabled>🔗 공유 링크 복사</button>
+      </div>
+      <input type="text" id="shareOut" readonly hidden>
+      <p class="small">공유 링크에는 영상과 채보가 모두 들어 있어서, 받은 사람은 링크만 열면 바로 플레이할 수 있어요.</p>
+    </section>
+
+    <section class="card" id="settings"></section>
+
+    <p class="keys">조작: <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> (방향키도 가능) · 게임패드 · 터치</p>
+    <p class="small"><a href="../">← 컨셉 목록</a></p>
+  </aside>
+
+  <main class="stage">
+    <canvas id="game"></canvas>
+    <button type="button" class="stage-stop" id="stageStop">■ 그만</button>
+    <div class="overlay" id="overlay" hidden></div>
+  </main>
+</div>
+
+<script src="../shared/engine.js"></script>
+<script>
+'use strict';
+const { TubePlayer, StepGame, bindInput, runLoop, mountSettings, showResults, setPlaying, parseVideoId, store } = TubeStep;
+
+const $ = (id) => document.getElementById(id);
+const player = new TubePlayer($('video'));
+const game = new StepGame($('game'));
+const status = (msg, isError = false) => { $('status').textContent = msg; $('status').classList.toggle('error', isError); };
+mountSettings($('settings'), game);
+game.message = '유튜브 링크를 불러오세요';
+
+let chart = [];
+
+// ---------- 채보 인코딩 (공유 링크용) ----------
+// 노트마다 (이전 노트와의 ms 차이 × 4 + 레인)을 36진수로 적고 '.'로 잇는다.
+function encodeChart(notes) {
+  let prev = 0;
+  return notes.map((n) => {
+    const ms = Math.max(0, Math.round(n.t * 1000));
+    const d = Math.max(0, ms - prev);
+    prev += d;
+    return (d * 4 + n.lane).toString(36);
+  }).join('.');
+}
+
+function decodeChart(str) {
+  let ms = 0;
+  const notes = [];
+  for (const part of str.split('.')) {
+    const v = parseInt(part, 36);
+    if (!Number.isFinite(v)) continue;
+    ms += Math.floor(v / 4);
+    notes.push({ t: ms / 1000, lane: v % 4 });
+  }
+  return notes;
+}
+
+function setChart(notes, note) {
+  chart = notes.slice().sort((a, b) => a.t - b.t);
+  const len = chart.length ? chart[chart.length - 1].t : 0;
+  $('chartInfo').textContent = chart.length
+    ? `노트 ${chart.length}개 · ${Math.floor(len / 60)}분 ${Math.round(len % 60)}초까지${note ? ` · ${note}` : ''}`
+    : '채보 없음';
+  $('playBtn').disabled = !chart.length || !player.ready;
+  $('shareBtn').disabled = !chart.length || !player.ready;
+  if (chart.length && player.videoId) store.set(`music-game.chart.${player.videoId}`, encodeChart(chart));
+}
+
+// ---------- 불러오기 ----------
+async function loadVideo(id, sharedChart) {
+  status('불러오는 중...');
+  try {
+    await player.load(id);
+    game.message = '';
+    $('recBtn').disabled = false;
+    if (sharedChart) {
+      setChart(decodeChart(sharedChart), '공유받은 채보');
+      status('공유받은 채보를 불러왔어요. ▶ 플레이를 누르세요.');
+    } else {
+      const saved = store.get(`music-game.chart.${id}`, null);
+      setChart(saved ? decodeChart(saved) : [], saved ? '이 브라우저에 저장된 채보' : '');
+      status(saved ? '이전에 녹화한 채보가 있어요.' : '준비 완료. ● 녹화로 채보를 만드세요.');
+    }
+  } catch (err) {
+    status(err.message, true);
+  }
+}
+
+$('loadForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const id = parseVideoId($('url').value);
+  if (!id) { status('유튜브 링크를 인식하지 못했어요.', true); return; }
+  history.replaceState(null, '', location.pathname);
+  loadVideo(id, null);
+});
+
+player.on('error', (msg) => status(msg, true));
+
+// ---------- 녹화 / 플레이 ----------
+function finishRecord() {
+  game.stop();
+  player.pause();
+  setPlaying(false);
+  setChart(game.recorded, '방금 녹화');
+  status(game.recorded.length ? '녹화 끝! ▶ 플레이로 해보세요.' : '녹화된 노트가 없어요.');
+}
+
+$('recBtn').addEventListener('click', () => {
+  $('recBtn').blur();
+  $('overlay').hidden = true;
+  game.message = '';
+  game.startRecord();
+  setPlaying(true);
+  player.seek(0);
+  player.play();
+  status('녹화 중... 노래에 맞춰 키를 누르세요.');
+});
+
+function stopAll() {
+  if (game.mode === 'record') { finishRecord(); return; }
+  game.stop();
+  game.message = '';
+  player.pause();
+  setPlaying(false);
+}
+$('stopBtn').addEventListener('click', () => { $('stopBtn').blur(); stopAll(); });
+$('stageStop').addEventListener('click', stopAll);
+
+function play() {
+  if (!chart.length) return;
+  $('overlay').hidden = true;
+  game.beatGrid = null;
+  game.setChart(chart);
+  game.message = '';
+  setPlaying(true);
+  player.seek(0);
+  player.play();
+  game.startPlay();
+  status('플레이 중');
+  document.activeElement.blur();
+}
+$('playBtn').addEventListener('click', play);
+
+player.on('state', (s) => {
+  if (game.mode === 'record' && s === 0) { finishRecord(); return; }
+  if (game.mode !== 'play') return;
+  if (s === 0) {
+    game.stop();
+    showResults($('overlay'), game.results(), { onRetry: play, onClose: () => setPlaying(false) });
+    status('');
+  }
+  game.message = s === 2 ? '일시정지 — 영상을 재생하면 이어져요' : s === 3 ? '버퍼링 중...' : '';
+});
+
+// ---------- 공유 ----------
+$('shareBtn').addEventListener('click', async () => {
+  $('shareBtn').blur();
+  const params = new URLSearchParams({ v: player.videoId, c: encodeChart(chart) });
+  const url = `${location.origin}${location.pathname}#${params}`;
+  history.replaceState(null, '', `#${params}`);
+  try {
+    await navigator.clipboard.writeText(url);
+    status('공유 링크를 복사했어요.');
+    $('shareOut').hidden = true;
+  } catch {
+    $('shareOut').value = url;
+    $('shareOut').hidden = false;
+    $('shareOut').select();
+    status('자동 복사가 막혀 있어요. 아래 링크를 직접 복사하세요.');
+  }
+});
+
+// ---------- 시작 ----------
+const shared = new URLSearchParams(location.hash.slice(1));
+if (shared.get('v')) {
+  $('url').value = `https://youtu.be/${shared.get('v')}`;
+  loadVideo(shared.get('v'), shared.get('c'));
+}
+
+const poll = bindInput(game, player);
+runLoop(player, game, poll);
+</script>
+</body>
+</html>
