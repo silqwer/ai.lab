@@ -289,20 +289,23 @@
     }
 
     setChart(notes) {
-      this.notes = notes.map((n) => ({ t: n.t, lane: n.lane, done: false })).sort((a, b) => a.t - b.t);
+      this.notes = notes.map((n) => ({ t: n.t, lane: n.lane, dur: n.dur || 0, done: false, judge: null }))
+        .sort((a, b) => a.t - b.t);
       this.cursor = 0;
+      this.holding = null;
       this.resetStats();
     }
 
     startPlay() {
-      this.notes.forEach((n) => { n.done = false; });
+      this.notes.forEach((n) => { n.done = false; n.judge = null; });
       this.cursor = 0;
+      this.holding = null;
       this.resetStats();
       this.mode = 'play';
     }
 
     startRecord() { this.recorded = []; this.mode = 'record'; }
-    stop() { this.mode = 'idle'; }
+    stop() { this.mode = 'idle'; this.holding = null; }
 
     press(lane, songTime) {
       this.held[lane] = true;
@@ -332,11 +335,24 @@
       best.done = true;
       const ms = bestD * 1000;
       const judge = JUDGES.find((j) => ms <= j.ms) || JUDGES[JUDGES.length - 1];
+      best.judge = judge;
+      if (best.dur) this.holding = { note: best, lane };
       this.applyJudge(judge, (t - best.t) * 1000);
-      this.addEffect(lane, judge.color);
+      this.addEffect(lane, judge.color, best);
     }
 
-    release(lane) { this.held[lane] = false; }
+    // 롱노트: 끝나기 전에 떼면 꼬리 MISS
+    release(lane) {
+      this.held[lane] = false;
+      const h = this.holding;
+      if (!h || h.lane !== lane || this.mode !== 'play') return;
+      const t = this.now - this.offsetMs / 1000;
+      if (t < h.note.t + h.note.dur - 0.12) {
+        this.holding = null;
+        h.note.broken = true;
+        this.applyJudge(MISS, null);
+      }
+    }
 
     applyJudge(judge, errMs) {
       const s = this.stats;
@@ -349,13 +365,13 @@
         s.combo++;
         s.maxCombo = Math.max(s.maxCombo, s.combo);
         s.score += Math.round(judge.score * (1 + Math.min(s.combo, 100) / 200));
-        s.errors.push(errMs);
+        if (errMs !== null) s.errors.push(errMs);
       }
       this.lastJudge = { judge, errMs, at: performance.now() };
     }
 
-    addEffect(lane, color) {
-      this.effects.push({ lane, color, at: performance.now() });
+    addEffect(lane, color, note = null) {
+      this.effects.push({ lane, color, note, at: performance.now() });
       if (this.effects.length > 24) this.effects.shift();
     }
 
@@ -366,7 +382,13 @@
       for (let i = this.cursor; i < this.notes.length; i++) {
         const n = this.notes[i];
         if (n.t > t - MISS_S) break;
-        if (!n.done) { n.done = true; this.applyJudge(MISS, null); }
+        if (!n.done) { n.done = true; n.judge = MISS; this.applyJudge(MISS, null); }
+      }
+      const h = this.holding;
+      if (h && t >= h.note.t + h.note.dur) {
+        this.holding = null;
+        this.applyJudge(JUDGES[0], null);
+        this.addEffect(h.lane, JUDGES[0].color, h.note);
       }
       while (this.cursor < this.notes.length && this.notes[this.cursor].done) this.cursor++;
     }
@@ -472,13 +494,23 @@
         ctx.globalAlpha = 1;
       }
 
+      this.drawCommon({ judgeY: ry - Math.min(150, h * 0.22), comboY: h * 0.3 });
+    }
+
+    // 콤보·판정·점수·안내 메시지 (모든 스타일 공통)
+    drawCommon({ judgeY, comboY }) {
+      const { ctx, w, h } = this;
+      const perf = performance.now();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
       // 콤보
       if (this.mode === 'play' && this.stats.combo >= 3) {
         ctx.fillStyle = 'rgba(255,255,255,0.14)';
         ctx.font = `800 ${Math.round(Math.min(110, w * 0.2))}px system-ui, sans-serif`;
-        ctx.fillText(String(this.stats.combo), w / 2, h * 0.3);
+        ctx.fillText(String(this.stats.combo), w / 2, comboY);
         ctx.font = '700 14px system-ui, sans-serif';
-        ctx.fillText('COMBO', w / 2, h * 0.3 + Math.min(64, w * 0.12));
+        ctx.fillText('COMBO', w / 2, comboY + Math.min(64, w * 0.12));
       }
 
       // 판정
@@ -486,7 +518,7 @@
         const age = (perf - this.lastJudge.at) / 600;
         if (age < 1) {
           const { judge, errMs } = this.lastJudge;
-          const jy = ry - Math.min(150, h * 0.22);
+          const jy = judgeY;
           const pop = 1 + Math.max(0, 0.25 - age) * 0.8;
           ctx.globalAlpha = 1 - age * age;
           ctx.fillStyle = judge.color;
@@ -562,9 +594,7 @@
     game.canvas.addEventListener('pointerup', up);
     game.canvas.addEventListener('pointercancel', up);
 
-    // 유튜브 영상(iframe)을 클릭하면 키 입력이 그쪽으로 가므로 안내
-    global.addEventListener('blur', () => { game.message = '게임 화면을 클릭해야 키 입력이 들어가요'; });
-    global.addEventListener('focus', () => { if (game.message.startsWith('게임 화면을')) game.message = ''; });
+    watchFocus(game);
 
     const prevPad = {};
     return function pollGamepads() {
@@ -583,6 +613,51 @@
           if (!state[l] && prev[l]) game.release(l);
         }
         prevPad[p.index] = state;
+      }
+    };
+  }
+
+  // 유튜브 영상(iframe)을 클릭하면 키 입력이 그쪽으로 가므로 안내
+  function watchFocus(game) {
+    global.addEventListener('blur', () => { game.message = '게임 화면을 클릭해야 키 입력이 들어가요'; });
+    global.addEventListener('focus', () => { if (game.message.startsWith('게임 화면을')) game.message = ''; });
+  }
+
+  // 원버튼: 아무 키·화면 아무 곳·게임패드 아무 버튼이 모두 같은 버튼(레인 0)
+  const ONE_KEYS = new Set(['Space', 'Enter', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyZ', 'KeyX',
+    'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']);
+  function bindOneButton(game, player, { onKey, onPointer } = {}) {
+    const down = new Set();
+    const press = (id) => { down.add(id); game.press(0, player.precise()); };
+    const release = (id) => { if (down.delete(id) && down.size === 0) game.release(0); };
+
+    global.addEventListener('keydown', (e) => {
+      if (e.target instanceof Element && e.target.matches('input, textarea, select')) return;
+      if (onKey && onKey(e)) return;
+      if (!ONE_KEYS.has(e.code)) return;
+      e.preventDefault();
+      if (!e.repeat) press(e.code);
+    });
+    global.addEventListener('keyup', (e) => release(e.code));
+    game.canvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (onPointer && onPointer(e)) return;
+      press(`p${e.pointerId}`);
+    });
+    const up = (e) => release(`p${e.pointerId}`);
+    game.canvas.addEventListener('pointerup', up);
+    game.canvas.addEventListener('pointercancel', up);
+    watchFocus(game);
+
+    const prevPad = {};
+    return function pollGamepads() {
+      const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+      for (const p of pads) {
+        if (!p) continue;
+        const on = p.buttons.some((b) => b.pressed);
+        if (on && !prevPad[p.index]) press(`g${p.index}`);
+        if (!on && prevPad[p.index]) release(`g${p.index}`);
+        prevPad[p.index] = on;
       }
     };
   }
@@ -663,7 +738,7 @@
   }
 
   global.TubeStep = {
-    TubePlayer, StepGame, bindInput, runLoop, mountSettings, showResults, setPlaying,
+    TubePlayer, StepGame, bindInput, bindOneButton, runLoop, roundRect, JUDGES, MISS, IS_TOUCH, mountSettings, showResults, setPlaying,
     parseVideoId, hashStr, mulberry32, store,
   };
 })(window);

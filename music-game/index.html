@@ -13,13 +13,34 @@
   .cards .card { height: 100%; background: var(--panel); transition: border-color 0.15s; }
   .cards a:hover .card { border-color: var(--accent); }
   .cards h2 { color: var(--fg); font-size: 18px; }
+  .group { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
   ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
 </style>
 </head>
 <body>
 <main>
   <h1>Tube Step <span class="tag">시험판</span></h1>
-  <p class="small">유튜브 링크로 플레이하는 4키 리듬게임. 노트를 어떻게 만드느냐에 따라 두 가지 컨셉을 비교해보세요.</p>
+  <p class="small">유튜브 링크로 플레이하는 리듬게임. 조작 방식과 노트 만드는 방식에 따라 컨셉을 비교해보세요.</p>
+  <h2 class="group">한 손 · 버튼 하나</h2>
+  <div class="cards">
+    <a href="c-orbit/"><div class="card">
+      <h2>C · 회전 궤도</h2>
+      <ul>
+        <li>공 하나가 다른 공을 축으로 빙글빙글 돌며 길을 따라감</li>
+        <li>다음 칸에 닿는 순간 탭. 길이 꺾이는 모양이 곧 리듬</li>
+        <li>BPM만 정하면 길이 자동으로 생김</li>
+      </ul>
+    </div></a>
+    <a href="d-runner/"><div class="card">
+      <h2>D · 박자 러너</h2>
+      <ul>
+        <li>박자에 맞춰 다가오는 장애물을 넘는 러너</li>
+        <li>짧게 탭하면 점프, 길게 누르면 슬라이드</li>
+        <li>BPM만 정하면 장애물이 자동으로 깔림</li>
+      </ul>
+    </div></a>
+  </div>
+  <h2 class="group">4키 · 떨어지는 노트</h2>
   <div class="cards">
     <a href="a-bpm/"><div class="card">
       <h2>A · BPM 자동 패턴</h2>
