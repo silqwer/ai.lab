@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>papercraft · 정비소 골목</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #cfc7b6; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .hint { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); font: 14px/1.4 "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+          color: #fff6e4; opacity: .9; letter-spacing: .02em; pointer-events: none; text-shadow: 0 1px 3px #4a3a2a; white-space: nowrap; }
+  .back { position: fixed; left: 14px; top: 12px; font: 13px/1 "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #3a2f2a; background: #f3ead8cc;
+          padding: 7px 10px; border-radius: 6px; text-decoration: none; }
+</style>
+<!-- "papercraft/" points at the folder holding lib/ -->
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "../kit/" } }</script>
+</head>
+<body>
+<a class="back" href="../../">← ai.lab</a>
+<script>if (location.search.includes('capture')) document.querySelector('.back').remove();</script>
+<div class="hint" id="hint">클릭: 접기 / 펼치기 · 드래그: 둘러보기 · ?mood=dusk 로 저녁</div>
+<!-- harness.js: papercraft 스킬의 popup-3d 하네스 그대로 / scene.js: 정비소 골목 월드
+     URL: ?mood=golden|dusk|night  ?size=1080x1920 (9:16)  ?test -->
+<script type="module" src="./scene.js"></script>
+</body>
+</html>

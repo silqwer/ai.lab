@@ -159,3 +159,8 @@ vite.config.ts.timestamp-*
 # Python
 .venv/
 __pycache__/
+
+# papercraft: local three.js for headless capture (the pages load it from the CDN)
+papercraft/.vendor/
+papercraft/**/frames/
+papercraft/**/index.local.html
