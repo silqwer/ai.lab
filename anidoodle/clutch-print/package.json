@@ -1,0 +1,14 @@
+{
+  "name": "clutchprint",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "scripts": {
+    "still": "node ../../.claude/skills/anidoodle/engine/tools/still.mjs clutchPrint",
+    "render": "node ../../.claude/skills/anidoodle/engine/tools/render.mjs clutchPrint",
+    "framecheck": "node ../../.claude/skills/anidoodle/engine/tools/framecheck.mjs clutchPrint",
+    "ship": "node ../../.claude/skills/anidoodle/engine/tools/ship.mjs clutchPrint"
+  }
+}

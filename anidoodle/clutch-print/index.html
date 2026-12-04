@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클러치 분해도 · anidoodle</title>
+<meta name="description" content="anidoodle 스킬의 청사진 화풍으로 그린 24초 영상. 클러치 어셈블리 분해 단면도가 펜으로 한 획씩 스스로 그려진다.">
+<style>
+  :root { --ground: #123a63; --ink: #f1f7fb; --cyan: #a7d8ec; --dim: #7fbcd8; --rule: rgba(167, 216, 236, .28); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 16px 64px; }
+  .kicker { margin: 0; color: var(--cyan); font-weight: 700; letter-spacing: .08em; font-size: 13px; }
+  h1 { margin: 6px 0 4px; font-size: clamp(26px, 4.4vw, 40px); line-height: 1.25; letter-spacing: -.01em; }
+  .lede { margin: 0 0 24px; color: var(--dim); }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0b2744; border: 1px solid var(--rule); }
+  h2 { margin: 36px 0 8px; font-size: 18px; }
+  ol, ul { margin: 0; padding-left: 1.25em; }
+  li + li { margin-top: 4px; }
+  .note { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--dim); font-size: 14px; }
+  a { color: var(--ink); text-decoration-color: var(--cyan); text-underline-offset: 3px; }
+  code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: rgba(241, 247, 251, .08); padding: 1px 4px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">ANIDOODLE · CYANOTYPE BLUEPRINT</p>
+  <h1>클러치 분해도가 스스로 그려지는 청사진</h1>
+  <p class="lede">파란 청사진 종이 위에 흰 잉크 펜이 클러치 어셈블리 분해 단면도를 한 획씩 그려 나간다. 24초, 1920×1080, 무음.</p>
+
+  <video src="media/clutch-print.mp4" poster="media/poster.jpg" controls autoplay muted loop playsinline preload="metadata"></video>
+
+  <h2>그려지는 순서</h2>
+  <ol>
+    <li>테두리와 표제란 칸, 모든 부품이 꿰이는 중심선</li>
+    <li>엔진 쪽부터 부품 단면: 크랭크축(참고) → 플라이휠과 링기어 → 클러치 디스크 → 압력판, 다이어프램 스프링, 커버 → 릴리스 베어링 → 변속기 입력축(참고)</li>
+    <li>단면 해칭: 맞닿는 부품은 반대 방향, 얇은 판은 검게 채움, 마찰재는 교차 해칭</li>
+    <li>조립 상태: 같은 부품을 축을 따라 제자리로 밀어 넣은 작은 그림</li>
+    <li>상세 A: 페이싱 리벳부와 마모 한계(리벳 머리 위 0.3 mm)</li>
+    <li>치수, 부품 번호, 부품표, 정비 기준, 주기, 그리고 마지막 획인 도면 제목</li>
+  </ol>
+
+  <h2>어떻게 만들었나</h2>
+  <ul>
+    <li><a href="https://github.com/alexgreensh/anidoodle">alexgreensh/anidoodle</a> 스킬(Apache-2.0)의 <b>청사진(blueprint)</b> 화풍. 자 대고 그은 선은 살짝 휘고, 컴퍼스 원은 정확히 둥글다. 화면이 움직이거나 흐려지는 일 없이 펜 끝만 움직인다.</li>
+    <li>모든 부품이 회전체라서 위쪽 반 단면 윤곽만 정의하고 축에 대칭으로 뒤집어 그린다. 단면 규칙(해칭 방향, 축·볼·리벳은 단면하지 않음, 참고 부품은 가상선)은 ISO 128 관례를 따랐다.</li>
+    <li>수치는 2리터급 승용차용 240 mm 클러치 기준이다. 전달 토크 0.27 × 5.2 kN × 101 mm × 2 ≈ 284 N·m, 링기어 132T 모듈 2.25(이끝원 Ø301.5).</li>
+    <li>한글은 폰트 파일 없이 획으로 조립했다 (<code>src/canvas-core/hangul.ts</code>).</li>
+  </ul>
+
+  <p class="note">특정 제조사의 도면이 아니라 일반적인 구조를 그린 예시 도면이다. 재질, 정비 기준 값, 도면번호는 설명용 예시이며 실제 차종의 정비 지침을 대신하지 않는다. 소스: <a href="https://github.com/silqwer/ai.lab/tree/main/anidoodle/clutch-print">anidoodle/clutch-print</a></p>
+</main>
+</body>
+</html>
