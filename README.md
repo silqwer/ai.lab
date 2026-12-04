@@ -10,10 +10,12 @@ ai 관련 실습 레포
 | sprite-stacking · 픽셀 자동차 | [뷰어](https://silqwer.github.io/ai.lab/sprite-stacking/car/viewer.html) |
 | sprite-stacking · 드리프트 게임 | [플레이](https://silqwer.github.io/ai.lab/sprite-stacking/drift-game/) |
 | papercraft · 정비소 골목 (종이 디오라마) | [보기](https://silqwer.github.io/ai.lab/papercraft/garage-street/) · [저녁](https://silqwer.github.io/ai.lab/papercraft/garage-street/?mood=dusk) |
+| anidoodle · 정비견적서가 데이터가 되는 순간 (신문 망점 영상) | [보기](https://silqwer.github.io/ai.lab/anidoodle/claim-dots/) |
 | music-game · Tube Step (유튜브 리듬게임) | [목록](https://silqwer.github.io/ai.lab/music-game/) · [A · BPM 자동](https://silqwer.github.io/ai.lab/music-game/a-bpm/) · [B · 채보 녹화](https://silqwer.github.io/ai.lab/music-game/b-record/) · [C · 회전 궤도](https://silqwer.github.io/ai.lab/music-game/c-orbit/) · [D · 박자 러너](https://silqwer.github.io/ai.lab/music-game/d-runner/) |
 
 ## 폴더
 - [anatomy/](anatomy/) · 기술 개념을 움직이는 아이소메트릭 기계로 설명하는 스킬 실습
 - [sprite-stacking/](sprite-stacking/) · 슬라이스를 쌓아 회전하는 픽셀 아트 실습
 - [papercraft/](papercraft/) · 팝업북 종이 디오라마 스킬 실습 (정비소 골목)
+- [anidoodle/](anidoodle/) · 코드로 그리는 결정론적 애니메이션 스킬 실습 (정비견적서 망점 영상)
 - [music-game/](music-game/) · 유튜브 링크로 플레이하는 리듬게임 시험판 (4키 A·B, 원버튼 C·D) (조사: [docs/research/](docs/research/))

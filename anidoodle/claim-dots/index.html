@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정비견적서가 데이터가 되는 순간 · anidoodle</title>
+<meta name="description" content="anidoodle 스킬의 신문 망점 화풍으로 그린 14초 영상. 인쇄된 정비견적서를 스캔 빛이 한 칸씩 읽어 데이터 태그로 옮긴다.">
+<style>
+  :root { --paper: #e6dfcc; --ink: #1d1a17; --spot: #e86a2c; --muted: #6b6257; --rule: #cfc6b0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 16px 64px; }
+  .kicker { margin: 0; color: var(--spot); font-weight: 700; letter-spacing: .08em; font-size: 13px; }
+  h1 { margin: 6px 0 4px; font-size: clamp(26px, 4.4vw, 40px); line-height: 1.25; letter-spacing: -.01em; }
+  .lede { margin: 0 0 24px; color: var(--muted); }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ink); border: 1px solid var(--rule); }
+  h2 { margin: 36px 0 8px; font-size: 18px; }
+  ol, ul { margin: 0; padding-left: 1.25em; }
+  li + li { margin-top: 4px; }
+  .note { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+  a { color: var(--ink); text-decoration-color: var(--spot); text-underline-offset: 3px; }
+  code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: rgba(29,26,23,.06); padding: 1px 4px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">ANIDOODLE · NEWSPRINT HALFTONE</p>
+  <h1>정비견적서가 데이터가 되는 순간</h1>
+  <p class="lede">책상 위 정비견적서를 찍은 신문 사진. 주황 스캔 빛이 한 칸씩 읽으면, 값이 점선을 따라 오른쪽 태그로 옮겨 적힌다. 14초, 1920×1080, 무음.</p>
+
+  <video src="media/claim-dots.mp4" poster="media/poster.jpg" controls autoplay muted loop playsinline preload="metadata"></video>
+
+  <h2>어떻게 만들었나</h2>
+  <ul>
+    <li><a href="https://github.com/alexgreensh/anidoodle">alexgreensh/anidoodle</a> 스킬(Apache-2.0)의 <b>신문 망점(halftone)</b> 화풍. 이미지 생성 없이 코드로 "사진"을 그린 뒤, 검정 45°·주황 15° 두 판의 망점으로 인쇄한다.</li>
+    <li>움직임은 이 화풍 고유의 <b>인쇄기 시동(make-ready)</b>: 0.5초마다 새 인쇄지가 더미 위로 던져진다. 처음 네 장은 잉크가 덜 올라 얼룩지고, 그다음부터 스캔 빛이 한 칸씩 읽는다.</li>
+    <li>한글은 폰트 파일 없이 <b>획으로 조립</b>했다. 음절을 초성·중성·종성으로 나눠 자리에 맞춰 그린다 (<code>src/canvas-core/hangul.ts</code>).</li>
+    <li>같은 코드는 언제 돌려도 같은 픽셀이 나온다 (결정론적 렌더).</li>
+  </ul>
+
+  <h2>읽히는 순서</h2>
+  <ol>
+    <li>주행거리 → 48,250 km</li>
+    <li>차대번호 → KNAPH81BDN7123456</li>
+    <li>작업 → 삼원 촉매장치 교환 (부품코드 A)</li>
+    <li>작업 → 산소센서(후방) 교환 (부품코드 A)</li>
+    <li>고장코드 → P0420 (촉매 효율 저하)</li>
+    <li>합계액 → 658,000원 (부가세 포함)</li>
+  </ol>
+
+  <p class="note">서식 구조는 자동차관리법 시행규칙 별지 제89호의3 「자동차점검·정비견적서」를 따랐고, 업체명(AI.LAB 모터스)·대표자(홍길동)·주소·번호·금액은 모두 지어낸 값이다. 소스: <a href="https://github.com/silqwer/ai.lab/tree/main/anidoodle/claim-dots">anidoodle/claim-dots</a></p>
+</main>
+</body>
+</html>
