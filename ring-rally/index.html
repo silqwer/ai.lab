@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a12">
+<title>Ring Rally</title>
+<style>
+  :root { --bg: #0b0a12; --panel: rgba(21,18,31,0.96); --card: #1c1829; --line: #2e2840; --fg: #f4efe6; --muted: #a39cb3; --accent: #ff6fae; --accent2: #5fd4ff; --gold: #ffd25e; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: none; background: var(--bg); color: var(--fg); font: 15px/1.45 system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  canvas { display: block; width: 100vw; height: 100dvh; touch-action: none; }
+  .overlay { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; background: rgba(5,4,10,0.6); overflow-y: auto; touch-action: pan-y; }
+  .overlay[hidden] { display: none; }
+  .box { width: min(380px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -0.03em; }
+  h1 span { color: var(--accent); }
+  h2 { margin: 0; font-size: 18px; }
+  p { margin: 0; color: var(--muted); font-size: 13px; }
+  .coins { font-weight: 800; color: var(--gold); background: #2a2312; border-radius: 99px; padding: 4px 10px; font-size: 14px; white-space: nowrap; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 12px 14px; background: var(--accent); color: #1a0a12; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+  button.alt { background: var(--accent2); color: #04141c; }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .mode { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; background: var(--card); color: var(--fg); border: 1px solid var(--line); padding: 12px 14px; }
+  .mode b { font-size: 16px; }
+  .mode small { color: var(--muted); font-weight: 500; font-size: 12px; }
+  .mode.main { background: linear-gradient(135deg, #ff6fae, #ff9a5f); color: #1a0a12; border: 0; }
+  .mode.main small { color: rgba(26,10,18,0.75); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .badge { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; border-radius: 99px; background: var(--gold); color: #1a0a12; font-size: 11px; line-height: 18px; }
+  .badge[hidden] { display: none; }
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .item { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .item .grow { flex: 1; min-width: 0; }
+  .item small { color: var(--muted); font-size: 12px; }
+  .item button { padding: 8px 12px; font-size: 13px; }
+  .bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.1); margin-top: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent2); }
+  .opp { width: 28px; height: 28px; border-radius: 50%; flex: none; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .tabs button { background: transparent; color: var(--fg); border: 1px solid var(--line); padding: 8px; }
+  .tabs button.on { background: var(--accent2); color: #04141c; border-color: var(--accent2); }
+  .shop { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .shop .cell { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+  .shop .cell.on { border-color: var(--gold); }
+  .swatch { height: 40px; border-radius: 10px; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .seg button { background: transparent; color: var(--fg); border: 1px solid var(--line); padding: 10px; }
+  .seg button.on { background: var(--accent2); color: #04141c; border-color: var(--accent2); }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+  input[type="range"] { width: 100%; }
+  .big { font-size: 46px; font-weight: 900; text-align: center; letter-spacing: -0.03em; line-height: 1.1; }
+  .center { text-align: center; }
+  .new { color: var(--gold); font-weight: 800; text-align: center; }
+  .gain { text-align: center; color: var(--gold); font-weight: 700; }
+  .done { color: #4fe0b6; font-size: 13px; text-align: center; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #2a2312; color: var(--gold); padding: 10px 16px; border-radius: 99px; font-weight: 700; font-size: 14px; z-index: 10; }
+  .toast[hidden] { display: none; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- 홈 -->
+<div class="overlay" id="home" hidden>
+  <div class="box">
+    <div class="top"><h1>Ring <span>Rally</span></h1><span class="coins" id="coins"></span></div>
+    <p>공이 오면 링이 좁혀져요. 링이 원에 닿을 때 탭! 딱 맞으면 스매시, 일찍 치면 왼쪽, 늦으면 오른쪽.</p>
+    <button class="mode main" data-mode="endless"><b>끝없는 랠리</b><small id="bestEndless"></small></button>
+    <div class="grid2">
+      <button class="mode" data-mode="daily"><b>오늘의 도전</b><small id="bestDaily"></small></button>
+      <button class="mode" data-mode="tour"><b>도장 깨기</b><small id="tourInfo"></small></button>
+    </div>
+    <button class="mode" data-mode="free"><b>자유 대결</b><small id="freeInfo"></small></button>
+    <div class="row3">
+      <button class="ghost" data-open="missions">미션<span class="badge" id="missionBadge" hidden></span></button>
+      <button class="ghost" data-open="shop">상점</button>
+      <button class="ghost" data-open="settings">설정</button>
+    </div>
+  </div>
+</div>
+
+<!-- 도장 깨기 상대 고르기 -->
+<div class="overlay" id="tour" hidden>
+  <div class="box">
+    <div class="top"><h2>도장 깨기</h2><button class="ghost" data-close>닫기</button></div>
+    <p>5점 먼저 내면 이겨요. 이기면 다음 상대가 열려요.</p>
+    <div class="list" id="tourList"></div>
+  </div>
+</div>
+
+<!-- 미션 -->
+<div class="overlay" id="missions" hidden>
+  <div class="box">
+    <div class="top"><h2>오늘의 미션</h2><button class="ghost" data-close>닫기</button></div>
+    <p>자정이 지나면 새 미션 3개가 나와요.</p>
+    <div class="list" id="missionList"></div>
+  </div>
+</div>
+
+<!-- 상점 -->
+<div class="overlay" id="shop" hidden>
+  <div class="box">
+    <div class="top"><h2>상점</h2><span class="coins" id="shopCoins"></span></div>
+    <div class="tabs" id="shopTabs">
+      <button data-kind="paddle" class="on">라켓</button><button data-kind="trail">공 꼬리</button><button data-kind="table">탁구대</button>
+    </div>
+    <div class="shop" id="shopGrid"></div>
+    <button class="ghost" data-close>닫기</button>
+  </div>
+</div>
+
+<!-- 설정 -->
+<div class="overlay" id="settings" hidden>
+  <div class="box">
+    <div class="top"><h2>설정</h2><button class="ghost" data-close>닫기</button></div>
+    <label>자유 대결 상대 실력
+      <div class="seg" id="level">
+        <button data-v="easy">쉬움</button><button data-v="normal">보통</button><button data-v="hard">어려움</button>
+      </div>
+    </label>
+    <label>판정 싱크 <span id="offsetVal"></span>
+      <input type="range" id="offset" min="-150" max="150" step="5">
+    </label>
+    <p>판정이 늘 "늦게" 나오면 +쪽으로, "일찍" 나오면 −쪽으로 옮기세요.</p>
+    <button class="ghost" id="replayTutorial">튜토리얼 다시 하기</button>
+  </div>
+</div>
+
+<!-- 일시정지 -->
+<div class="overlay" id="paused" hidden>
+  <div class="box"><div class="big">일시정지</div><button id="resumeBtn">계속하기</button><button class="ghost" id="quitBtn">그만두기</button></div>
+</div>
+
+<!-- 결과 -->
+<div class="overlay" id="result" hidden>
+  <div class="box">
+    <div class="big" id="resTitle"></div>
+    <p class="center" id="resInfo"></p>
+    <div class="new" id="resNew" hidden>🏆 최고 기록!</div>
+    <div class="gain" id="resGain"></div>
+    <div class="done" id="resMissions"></div>
+    <button id="resNext" class="alt" hidden>다음 상대</button>
+    <button id="resRetry">다시 하기</button>
+    <div class="grid2">
+      <button class="ghost" id="resShare">결과 공유</button>
+      <button class="ghost" id="resHome">메뉴</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="core.js"></script>
+<script src="meta.js"></script>
+<script src="game.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
