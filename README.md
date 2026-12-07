@@ -14,6 +14,7 @@ ai 관련 실습 레포
 | anidoodle · 클러치 분해도 (청사진 영상) | [보기](https://silqwer.github.io/ai.lab/anidoodle/clutch-print/) |
 | ring-rally · Ring Rally (탭 하나로 하는 탁구 스낵 게임) | [플레이](https://silqwer.github.io/ai.lab/ring-rally/) |
 | music-game · Tube Step (유튜브 리듬게임) | [목록](https://silqwer.github.io/ai.lab/music-game/) · [A · BPM 자동](https://silqwer.github.io/ai.lab/music-game/a-bpm/) · [B · 채보 녹화](https://silqwer.github.io/ai.lab/music-game/b-record/) · [C · 회전 궤도](https://silqwer.github.io/ai.lab/music-game/c-orbit/) · [D · 박자 러너](https://silqwer.github.io/ai.lab/music-game/d-runner/) |
+| extract-taste · shadcn 대시보드 디자인 규칙 캔버스와 A/B 비교 | [캔버스](https://silqwer.github.io/ai.lab/extract-taste/taste/dashboard/) · [A · 캔버스 없음](https://silqwer.github.io/ai.lab/extract-taste/a-no-canvas/) · [B · 캔버스 사용](https://silqwer.github.io/ai.lab/extract-taste/b-with-canvas/) |
 
 ## 폴더
 - [anatomy/](anatomy/) · 기술 개념을 움직이는 아이소메트릭 기계로 설명하는 스킬 실습
@@ -22,3 +23,4 @@ ai 관련 실습 레포
 - [anidoodle/](anidoodle/) · 코드로 그리는 결정론적 애니메이션 스킬 실습 (정비견적서 망점 영상, 클러치 분해도 청사진)
 - [ring-rally/](ring-rally/) · 좁혀지는 링에 맞춰 탭하는 탁구 스낵 게임 (끝없는 랠리·오늘의 도전·도장 깨기, 미션·상점) (설계: [docs/specs/](docs/specs/), 테스트: `node --test ring-rally/test/*.test.js`)
 - [music-game/](music-game/) · 유튜브 링크로 플레이하는 리듬게임 시험판 (4키 A·B, 원버튼 C·D) (조사: [docs/research/](docs/research/))
+- [extract-taste/](extract-taste/) · 화면 하나에서 디자인 규칙 캔버스를 뽑는 스킬 실습 (shadcn dashboard-01 → 관리자 설정 화면 A/B, 계산된 CSS 토큰 비교)

@@ -1,0 +1,96 @@
+{
+  "url": "a-no-canvas/index.html",
+  "title": "Settings · Relay",
+  "scheme": "normal",
+  "height": 900,
+  "tokens": {
+    "color": {
+      "#fafafa": 31,
+      "#171717": 3,
+      "#e5e5e5": 12,
+      "#a1a1a1": 28,
+      "#b3b3b3": 1
+    },
+    "background": {
+      "#171717": 10,
+      "#e5e5e5": 5,
+      "#151515": 3,
+      "#262626": 3,
+      "#404040": 2,
+      "#0a0a0a": 2,
+      "#2e2e2e": 1,
+      "#2f2f2f": 1,
+      "#ffffff/4.3%": 5,
+      "#ffffff/12.2%": 2,
+      "#fafafa": 2
+    },
+    "border": {
+      "1px #383838": 12,
+      "1px #222323": 2,
+      "1px #3a3a3a": 4,
+      "1px #ffffff/10.2%": 25,
+      "1px #ffffff/14.9%": 24,
+      "1px #262626": 3
+    },
+    "fontSize": {
+      "16px": 9,
+      "14px": 54,
+      "12px": 11,
+      "24px": 1
+    },
+    "fontWeight": {
+      "400": 41,
+      "500": 26,
+      "600": 8
+    },
+    "lineHeight": {
+      "24px": 5,
+      "20px": 46,
+      "16px": 15,
+      "32px": 1,
+      "14px": 4,
+      "21px": 4
+    },
+    "letterSpacing": {
+      "-0.4px": 1,
+      "0px": 73,
+      "-0.6px": 1
+    },
+    "fontFamily": {
+      "Geist": 75
+    },
+    "radius": {
+      "8px": 35,
+      "10px": 4,
+      "14px": 5,
+      "full": 9
+    },
+    "shadow": {
+      "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px": 20,
+      "rgb(255, 255, 255) 0px 0px 0px 0px inset, rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset": 1
+    },
+    "spacing": {
+      "18px": 2,
+      "16px": 26,
+      "8px": 114,
+      "4px": 17,
+      "20px": 4,
+      "24px": 52,
+      "6px": 13,
+      "12px": 11,
+      "32px": 1,
+      "3px": 4,
+      "36px": 3,
+      "40px": 2
+    },
+    "controlHeight": {
+      "32px": 2,
+      "48px": 1,
+      "28px": 1,
+      "30px": 4,
+      "36px": 7,
+      "34px": 1,
+      "18px": 4
+    }
+  }
+}

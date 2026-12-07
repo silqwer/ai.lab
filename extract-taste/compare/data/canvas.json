@@ -1,0 +1,88 @@
+{
+  "url": "taste/dashboard/index.html",
+  "title": "Taste · shadcn/ui dashboard-01 (dark)",
+  "scheme": "normal",
+  "height": 900,
+  "tokens": {
+    "color": {
+      "#a1a1a1": 54,
+      "#fafafa": 70,
+      "#171717": 5
+    },
+    "background": {
+      "#171717": 2,
+      "#0a0a0a": 5,
+      "#262626": 12,
+      "#404040": 4,
+      "#a1a1a1": 2,
+      "#fafafa": 2,
+      "#e5e5e5": 6,
+      "#00c950": 4,
+      "#ffffff/10.2%": 2,
+      "#ffffff/14.9%": 1,
+      "#e5e5e5/90.2%": 1,
+      "#ffffff/4.3%": 13,
+      "#ffffff/7.5%": 1
+    },
+    "border": {
+      "1px #ffffff/10.2%": 92,
+      "1px #737373": 16,
+      "1px #ffffff/14.9%": 54,
+      "1px #fafafa": 4
+    },
+    "fontSize": {
+      "12px": 59,
+      "112px": 1,
+      "14px": 57,
+      "20px": 3,
+      "30px": 4,
+      "16px": 5
+    },
+    "fontWeight": {
+      "400": 70,
+      "500": 50,
+      "600": 9
+    },
+    "lineHeight": {
+      "16px": 57,
+      "89.6px": 1,
+      "20px": 51,
+      "28px": 3,
+      "16.8px": 4,
+      "36px": 4,
+      "24px": 4,
+      "14px": 5
+    },
+    "letterSpacing": {
+      "0px": 129
+    },
+    "fontFamily": {
+      "Geist": 129
+    },
+    "radius": {
+      "14px": 8,
+      "4px": 13,
+      "full": 16,
+      "8px": 27
+    },
+    "shadow": {
+      "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px": 1,
+      "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px": 15,
+      "rgba(115, 115, 115, 0.5) 0px 0px 0px 3px": 4
+    },
+    "spacing": {
+      "10px": 8,
+      "12px": 34,
+      "24px": 87,
+      "20px": 2,
+      "16px": 51,
+      "8px": 137,
+      "6px": 17,
+      "2px": 22,
+      "4px": 34
+    },
+    "controlHeight": {
+      "14px": 21
+    }
+  }
+}
