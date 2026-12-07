@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · language-learning iOS app (2 highlight frames)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap">
+<style>
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  /* The taste's values, named by role. 1 CSS px = 1 iOS pt (393-wide phone). */
+  :root {
+    --taste-ground: #ffffff;
+    --taste-ink: #4b4b4b;            /* titles, chip words */
+    --taste-ink-soft: #afafaf;       /* icons, locked, placeholders */
+    --taste-line: #e5e5e5;           /* 2px lines, neutral ledges, empty slots */
+    --taste-go: #63d400;             /* go / correct */
+    --taste-go-ledge: #5aa800;
+    --taste-path: #22b8f5;           /* path, current unit */
+    --taste-path-ledge: #189ad3;
+    --taste-hard: #ff545a;           /* hard / wrong */
+    --taste-sans: 'Nunito', ui-rounded, system-ui, sans-serif;
+    --taste-radius: 12px;            /* buttons, chips; cards 16 */
+    --taste-ledge: 4px;              /* the solid bottom every pressable stands on */
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · language-learning iOS app
+Source:   Mobbin, two "Highlight" screens of a language-learning iOS app (393×852 pt), frames of its key-screen videos,
+          captured 2026-12-07 at 725×1568 px (≈1.845 px per pt). source.png is the reference: not committed, remove it before sharing
+Feels:    toy-like and loud; pure white ground, flat saturated colour per role, every button a chunky block you press down
+Rules:    - Every pressable stands on a 4pt solid ledge one shade darker (go #63d400 on #5aa800); pressed = ledge gone, face drops 4pt
+          - Neutral controls: white, 2pt #e5e5e5 border, 4pt #e5e5e5 ledge; radius 12 on buttons and chips, 16 on cards; no blur shadows
+          - Type round and heavy: title 24/30 800 #4b4b4b; buttons 15 800 caps +0.06em; tags 13 800 caps +0.04em; words 19 500
+          - One colour per role at full saturation (≈100% sat): green go, blue path, red hard, orange progress; never tinted greys
+          - Phone grid: 16pt side margins; main button full width, 48 tall with its ledge; lines 2pt, never 1
+Swaps:    the app's own rounded display and text faces are proprietary → Nunito 800 / 500–700 (OFL), read by eye
+Avoid:    drop shadows and blur, weights under 500 for UI, 1px hairlines, grey-filled buttons, gradients (except the light band on bars)
+Eyed:     ≈ every colour: read from compressed video frames, so each may sit a few steps off the app's true value; ≈ all sizes (from px ÷ 1.845)
+-->
+
+<template id="source" data-name="Source · two highlight frames, home path and exercise" data-w="560">
+  <style>
+    :host { display: block; background: #141414; color: #a1a1a1; font: 12px/16px system-ui, sans-serif; }
+    img { display: block; width: 100%; height: auto; }
+    p { margin: 0; padding: 10px 12px; }
+  </style>
+  <img src="source.png" alt="Two phone screens: a learning path of round blue buttons under a blue unit banner, and a translate exercise with word chips and a green check button">
+  <p>Mobbin key-screen videos, frames at 725×1568 px (iOS 393×852 pt) · captured 2026-12-07</p>
+</template>
+
+<template id="palette" data-name="Palette · white ground, one colour per role" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 600 12px/16px var(--taste-sans); }
+    .wrap { padding: 24px; }
+    .strip { display: flex; height: 104px; border-radius: 16px; overflow: hidden; border: 2px solid var(--taste-line); }
+    .keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 16px; margin-top: 20px; }
+    .keys i { display: block; width: 18px; height: 18px; border-radius: 6px; margin-bottom: 8px; box-shadow: inset 0 0 0 2px rgb(0 0 0 / .06); }
+    .role { color: #777; font-weight: 500; }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:75;background:#fff"></div><div style="flex:9;background:#22b8f5"></div><div style="flex:6;background:#e5e5e5"></div><div style="flex:4;background:#63d400"></div><div style="flex:2;background:#4b4b4b"></div><div style="flex:2;background:#fea201"></div><div style="flex:1.2;background:#ff545a"></div><div style="flex:.8;background:#dfffc4"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#fff"></i>#ffffff<div class="role">ground · ≈75%</div></div>
+      <div><i style="background:#22b8f5"></i>≈#22b8f5<div class="role">path, current unit; ledge #189ad3</div></div>
+      <div><i style="background:#e5e5e5"></i>≈#e5e5e5<div class="role">lines, neutral ledges, slots</div></div>
+      <div><i style="background:#63d400"></i>≈#63d400<div class="role">go, correct; ledge #5aa800</div></div>
+      <div><i style="background:#4b4b4b"></i>≈#4b4b4b<div class="role">ink · titles, words</div></div>
+      <div><i style="background:#afafaf"></i>≈#afafaf<div class="role">icons, locked</div></div>
+      <div><i style="background:#fea201"></i>≈#fea201<div class="role">progress fill</div></div>
+      <div><i style="background:#ff545a"></i>≈#ff545a<div class="role">hard, wrong</div></div>
+      <div><i style="background:#dfffc4"></i>≈#dfffc4<div class="role">correct banner ground</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · Nunito, round and heavy" data-w="520">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .card { padding: 24px; display: grid; grid-template-columns: auto 1fr; gap: 8px 24px; align-items: end; }
+    .aa { font-size: 112px; line-height: .8; font-weight: 800; }
+    .set { font-size: 15px; line-height: 22px; font-weight: 600; color: #777; word-break: break-all; }
+    .weights { grid-column: 1 / -1; margin-top: 20px; border-top: 2px solid var(--taste-line); }
+    .weights div { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 2px solid var(--taste-line); font-size: 20px; }
+    .weights span { font-size: 12px; font-weight: 600; color: #777; }
+    .name { grid-column: 1 / -1; margin-top: 12px; font-size: 12px; font-weight: 600; color: #777; }
+  </style>
+  <div class="card">
+    <div class="aa">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="weights">
+      <div style="font-weight:800">Keep the streak <span>800 · titles, buttons, tags, numbers</span></div>
+      <div style="font-weight:700">Keep the streak <span>700 · banner lines, card text</span></div>
+      <div style="font-weight:500">Keep the streak <span>500 · word chips, prompts</span></div>
+    </div>
+    <div class="name">Nunito (OFL) stands in for the app's proprietary rounded faces</div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · title to tag" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: 1fr 200px; align-items: baseline; gap: 16px; padding: 12px 24px; border-top: 2px solid var(--taste-line); }
+    .row:first-child { border-top: 0; padding-top: 24px; }
+    .row:last-child { padding-bottom: 24px; }
+    .label { font: 600 12px/16px var(--taste-sans); color: #777; }
+  </style>
+  <div class="row"><span style="font: 800 24px/30px var(--taste-sans)">Match the pairs</span><span class="label">title · 800 · 24/30</span></div>
+  <div class="row"><span style="font: 500 19px/24px var(--taste-sans)">la tortuga verde</span><span class="label">word chip · 500 · 19/24</span></div>
+  <div class="row"><span style="font: 700 18px/24px var(--taste-sans)">Evening: ordering at a café</span><span class="label">banner line · 700 · 18/24</span></div>
+  <div class="row"><span style="font: 500 17px/24px var(--taste-sans)">The turtle is green.</span><span class="label">prompt · 500 · 17/24</span></div>
+  <div class="row"><span style="font: 800 15px/20px var(--taste-sans); text-transform: uppercase; letter-spacing: .06em">Continue</span><span class="label">button · 800 · 15/20 · caps +0.06em</span></div>
+  <div class="row"><span style="font: 800 13px/16px var(--taste-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--taste-hard)">Tricky round</span><span class="label">tag · 800 · 13/16 · caps +0.04em</span></div>
+</template>
+
+<template id="signature" data-name="Signature · learning path under its unit banner" data-w="393">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); color: #fff; padding: 16px 16px 24px; }
+    .banner { display: flex; border-radius: 16px; background: var(--taste-path); box-shadow: 0 var(--taste-ledge) 0 var(--taste-path-ledge); overflow: hidden; }
+    .banner .txt { flex: 1; padding: 14px 16px; }
+    .banner small { display: block; font: 800 13px/16px var(--taste-sans); letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+    .banner b { display: block; font: 700 18px/24px var(--taste-sans); margin-top: 4px; }
+    .banner .side { width: 56px; display: grid; place-items: center; border-left: 2px solid var(--taste-path-ledge); }
+    .path { position: relative; height: 420px; }
+    .node { position: absolute; width: 70px; height: 58px; border-radius: 50%; background: var(--taste-path); box-shadow: 0 8px 0 var(--taste-path-ledge); display: grid; place-items: center; }
+    .node::after { content: ''; position: absolute; inset: 6px 14px auto auto; width: 22px; height: 12px; border-radius: 50%; background: rgb(255 255 255 / .25); transform: rotate(-30deg); }
+    .lock { background: var(--taste-line); box-shadow: 0 8px 0 #c4c4c4; }
+    .ring { outline: 6px solid #9fdcf8; outline-offset: 6px; }
+    .node svg { width: 28px; height: 28px; }
+    .stars { position: absolute; display: flex; gap: 4px; }
+  </style>
+  <div class="banner">
+    <div class="txt"><small>Part 3 · Lesson 12</small><b>Evening: ordering<br>at a café</b></div>
+    <div class="side"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M8 7h12M8 13h12M8 19h12"/><circle cx="4" cy="7" r="1.2" fill="#fff"/><circle cx="4" cy="13" r="1.2" fill="#fff"/><circle cx="4" cy="19" r="1.2" fill="#fff"/></svg></div>
+  </div>
+  <div class="path">
+    <div class="node" style="left:146px;top:28px"><svg viewBox="0 0 28 28"><path d="M14 3l3.3 6.9 7.5 1-5.5 5.2 1.4 7.5L14 20l-6.7 3.6 1.4-7.5L3.2 10.9l7.5-1z" fill="#fff"/></svg></div>
+    <div class="node" style="left:96px;top:110px"><svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><rect x="10" y="4" width="8" height="13" rx="4" fill="#fff" stroke="none"/><path d="M6 14a8 8 0 0 0 16 0M14 22v3"/></svg></div>
+    <div class="node" style="left:76px;top:192px"><svg viewBox="0 0 28 28"><path d="M14 3l3.3 6.9 7.5 1-5.5 5.2 1.4 7.5L14 20l-6.7 3.6 1.4-7.5L3.2 10.9l7.5-1z" fill="#fff"/></svg></div>
+    <div class="node ring" style="left:146px;top:280px"><svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h15l-4-4M23 17H8l4 4"/></svg></div>
+    <div class="node lock" style="left:196px;top:366px"><svg viewBox="0 0 28 28" fill="none" stroke="#afafaf" stroke-width="3" stroke-linecap="round"><path d="M6 17v-3a8 8 0 0 1 16 0v3"/><rect x="4" y="16" width="5" height="8" rx="2" fill="#afafaf"/><rect x="19" y="16" width="5" height="8" rx="2" fill="#afafaf"/></svg></div>
+    <div class="stars" style="left:244px;top:236px"><svg width="18" height="18" viewBox="0 0 28 28"><path d="M14 3l3.3 6.9 7.5 1-5.5 5.2 1.4 7.5L14 20l-6.7 3.6 1.4-7.5L3.2 10.9l7.5-1z" fill="#ffc800"/></svg><svg width="18" height="18" viewBox="0 0 28 28"><path d="M14 3l3.3 6.9 7.5 1-5.5 5.2 1.4 7.5L14 20l-6.7 3.6 1.4-7.5L3.2 10.9l7.5-1z" fill="#e5e5e5"/></svg><svg width="18" height="18" viewBox="0 0 28 28"><path d="M14 3l3.3 6.9 7.5 1-5.5 5.2 1.4 7.5L14 20l-6.7 3.6 1.4-7.5L3.2 10.9l7.5-1z" fill="#e5e5e5"/></svg></div>
+  </div>
+</template>
+
+<template id="buttons" data-name="Button · go, neutral and locked, rest and pressed" data-w="440">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; padding: 24px 16px 28px; }
+    .label { font: 600 12px/16px var(--taste-sans); color: #777; }
+    button { width: 100%; height: 44px; border-radius: var(--taste-radius); border: 0; font: 800 15px/20px var(--taste-sans); letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+             transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
+    .go { background: var(--taste-go); color: #fff; box-shadow: 0 var(--taste-ledge) 0 var(--taste-go-ledge); }
+    .neutral { background: #fff; color: var(--taste-path); border: 2px solid var(--taste-line); box-shadow: 0 var(--taste-ledge) 0 var(--taste-line); }
+    .off { background: var(--taste-line); color: var(--taste-ink-soft); box-shadow: none; cursor: default; }
+    button:not(.off):active, .is-press { transform: translateY(var(--taste-ledge)); box-shadow: none !important; }
+    button:focus-visible { outline: 3px solid var(--taste-path); outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+  <div class="grid">
+    <span class="label">rest</span><span class="label">pressed</span>
+    <button class="go" type="button">Check</button><button class="go is-press" type="button">Check</button>
+    <button class="neutral" type="button">Skip for now</button><button class="neutral is-press" type="button">Skip for now</button>
+    <button class="off" type="button" disabled>Check</button><span></span>
+  </div>
+</template>
+
+<template id="chips" data-name="Chip · word bank, picked slot and correct" data-w="440">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); color: var(--taste-ink); }
+    .wrap { padding: 24px 16px 28px; display: grid; gap: 18px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+    .chip { height: 40px; padding: 0 14px; border-radius: var(--taste-radius); border: 2px solid var(--taste-line); box-shadow: 0 var(--taste-ledge) 0 var(--taste-line); background: #fff;
+            font: 500 19px/24px var(--taste-sans); color: var(--taste-ink); cursor: pointer; transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
+    .chip:active { transform: translateY(var(--taste-ledge)); box-shadow: none; }
+    .chip:focus-visible { outline: 3px solid var(--taste-path); outline-offset: 3px; }
+    .slot { height: 40px; border-radius: var(--taste-radius); background: var(--taste-line); }
+    .ok { border-color: #a5ed6e; box-shadow: 0 var(--taste-ledge) 0 #a5ed6e; background: #dfffc4; color: #3c8c00; }
+    .line { height: 2px; background: var(--taste-line); }
+    @media (prefers-reduced-motion: reduce) { .chip { transition: none; } }
+  </style>
+  <div class="wrap">
+    <div class="row"><button class="chip ok" type="button">La</button><button class="chip ok" type="button">tortuga</button><button class="chip ok" type="button">es</button><button class="chip ok" type="button">verde</button></div>
+    <div class="line"></div>
+    <div class="row"><button class="chip" type="button">mañana</button><button class="chip" type="button">ellos</button><button class="chip" type="button">perro</button><button class="chip" type="button">y</button></div>
+    <div class="row"><span class="slot" style="width:56px"></span><span class="slot" style="width:110px"></span><span class="slot" style="width:70px"></span><span class="slot" style="width:64px"></span></div>
+  </div>
+</template>
+
+<template id="topbar" data-name="Progress bar · close, fill and the hard tag" data-w="393">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); padding: 16px 16px 20px; }
+    .top { display: flex; align-items: center; gap: 16px; }
+    .x { width: 28px; height: 28px; flex: none; }
+    .bar { flex: 1; height: 16px; border-radius: 999px; background: var(--taste-line); overflow: hidden; }
+    .fill { height: 100%; width: 72%; border-radius: 999px; background: #fea201; position: relative; }
+    .fill::after { content: ''; position: absolute; left: 8px; right: 8px; top: 4px; height: 4px; border-radius: 999px; background: rgb(255 255 255 / .25); }
+    .tag { display: flex; align-items: center; gap: 8px; margin-top: 18px; font: 800 13px/16px var(--taste-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--taste-hard); }
+    .tag i { width: 24px; height: 24px; border-radius: 50%; background: var(--taste-hard); display: grid; place-items: center; }
+    h3 { margin: 10px 0 0; font: 800 24px/30px var(--taste-sans); color: var(--taste-ink); }
+  </style>
+  <div class="top">
+    <svg class="x" viewBox="0 0 28 28" stroke="#afafaf" stroke-width="3" stroke-linecap="round"><path d="M6 6l16 16M22 6L6 22"/></svg>
+    <div class="bar"><div class="fill"></div></div>
+  </div>
+  <div class="tag"><i><svg width="14" height="14" viewBox="0 0 14 14" fill="#fff"><path d="M7 1l1.6 4H13l-3.5 2.6L11 12 7 9.3 3 12l1.5-4.4L1 5h4.4z"/></svg></i>Tricky round</div>
+  <h3>Build the sentence</h3>
+</template>
+
+<template id="feedback" data-name="Feedback · correct answer sheet" data-w="393">
+  <style>
+    :host { display: block; background: #dfffc4; font-family: var(--taste-sans); padding: 18px 16px 24px; }
+    .head { display: flex; align-items: center; gap: 10px; font: 800 22px/28px var(--taste-sans); color: #3c8c00; }
+    .head i { width: 30px; height: 30px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+    p { margin: 4px 0 16px 40px; font: 700 15px/20px var(--taste-sans); color: #3c8c00; }
+    button { width: 100%; height: 44px; border-radius: var(--taste-radius); border: 0; background: var(--taste-go); color: #fff; box-shadow: 0 var(--taste-ledge) 0 var(--taste-go-ledge);
+             font: 800 15px/20px var(--taste-sans); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
+    button:active { transform: translateY(var(--taste-ledge)); box-shadow: none; }
+    button:focus-visible { outline: 3px solid var(--taste-path); outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+  <div class="head"><i><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#63d400" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></i>Nicely done!</div>
+  <p>You built it with no slips.</p>
+  <button type="button">Continue</button>
+</template>
+
+<template id="tabbar" data-name="Tab bar · current tab boxed in light blue" data-w="393">
+  <style>
+    :host { display: block; background: var(--taste-ground); border-top: 2px solid var(--taste-line); }
+    nav { display: flex; justify-content: space-between; padding: 10px 12px 26px; }
+    a { width: 48px; height: 44px; border-radius: var(--taste-radius); display: grid; place-items: center; border: 2px solid transparent; }
+    a[aria-current] { background: #e5f6ff; border-color: #b7eaff; }
+    a:focus-visible { outline: 3px solid var(--taste-path); outline-offset: 2px; }
+    svg { width: 28px; height: 28px; }
+  </style>
+  <nav>
+    <a href="#" aria-current="page" aria-label="Path"><svg viewBox="0 0 28 28"><path d="M4 13L14 4l10 9v11H4z" fill="#ffc800"/><path d="M2 13.5L14 3l12 10.5" stroke="#ff545a" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="16" r="3" fill="#a0521d"/></svg></a>
+    <a href="#" aria-label="Practice"><svg viewBox="0 0 28 28"><rect x="3" y="6" width="22" height="17" rx="4" fill="#22b8f5"/><path d="M9 14.5h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></a>
+    <a href="#" aria-label="Leagues"><svg viewBox="0 0 28 28"><path d="M7 4h14v7a7 7 0 0 1-14 0z" fill="#ffc800"/><rect x="10" y="21" width="8" height="4" rx="1.5" fill="#e0a000"/><path d="M14 18v3" stroke="#e0a000" stroke-width="3"/></svg></a>
+    <a href="#" aria-label="Friends"><svg viewBox="0 0 28 28"><path d="M14 24s-9-5.4-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.6-9 12-9 12z" fill="#ff86d0"/></svg></a>
+    <a href="#" aria-label="More"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11" fill="#ce82ff"/><circle cx="9" cy="14" r="1.8" fill="#fff"/><circle cx="14" cy="14" r="1.8" fill="#fff"/><circle cx="19" cy="14" r="1.8" fill="#fff"/></svg></a>
+  </nav>
+</template>
+
+<template id="application" data-name="Application · lesson summary card" data-w="393">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); color: var(--taste-ink); padding: 24px 16px 28px; }
+    h3 { margin: 0 0 16px; font: 800 24px/30px var(--taste-sans); text-align: center; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
+    .stat { border-radius: 16px; border: 2px solid; overflow: hidden; text-align: center; }
+    .stat small { display: block; padding: 4px 0; font: 800 12px/16px var(--taste-sans); letter-spacing: .04em; text-transform: uppercase; color: #fff; }
+    .stat b { display: block; padding: 10px 0 12px; font: 800 20px/24px var(--taste-sans); background: #fff; }
+    .y { border-color: #ffc800; } .y small { background: #ffc800; } .y b { color: #e0a000; }
+    .g { border-color: var(--taste-go); } .g small { background: var(--taste-go); } .g b { color: var(--taste-go-ledge); }
+    .b { border-color: var(--taste-path); } .b small { background: var(--taste-path); } .b b { color: var(--taste-path-ledge); }
+    button { width: 100%; height: 44px; border-radius: var(--taste-radius); border: 0; background: var(--taste-path); color: #fff; box-shadow: 0 var(--taste-ledge) 0 var(--taste-path-ledge);
+             font: 800 15px/20px var(--taste-sans); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
+    button:active { transform: translateY(var(--taste-ledge)); box-shadow: none; }
+    button:focus-visible { outline: 3px solid var(--taste-path); outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+  <h3>Lesson finished</h3>
+  <div class="stats">
+    <div class="stat y"><small>Points</small><b>24</b></div>
+    <div class="stat g"><small>Accuracy</small><b>92%</b></div>
+    <div class="stat b"><small>Time</small><b>3:41</b></div>
+  </div>
+  <button type="button">Claim points</button>
+</template>
+</body>
+</html>

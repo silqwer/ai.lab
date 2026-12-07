@@ -1,0 +1,99 @@
+{
+  "url": "mobile-b-with-canvas/index.html",
+  "title": "Tandi · Settings",
+  "scheme": "normal",
+  "height": 1471,
+  "tokens": {
+    "color": {
+      "#000000": 1,
+      "#4b4b4b": 12,
+      "#afafaf": 12,
+      "#ffffff": 2,
+      "#22b8f5": 2,
+      "#189ad3": 2
+    },
+    "background": {
+      "#ffffff": 19,
+      "#22b8f5": 2,
+      "#e5f6ff": 1,
+      "#63d400": 5,
+      "#e5e5e5": 1
+    },
+    "border": {
+      "2px #e5e5e5": 53,
+      "2px #b7eaff": 4,
+      "2px #22b8f5": 4
+    },
+    "fontSize": {
+      "17px": 10,
+      "19px": 1,
+      "13px": 9,
+      "20px": 2,
+      "18px": 1,
+      "15px": 8
+    },
+    "fontWeight": {
+      "500": 1,
+      "600": 4,
+      "700": 10,
+      "800": 16
+    },
+    "lineHeight": {
+      "22px": 10,
+      "24px": 3,
+      "16px": 5,
+      "20px": 8,
+      "18px": 3,
+      "26px": 1,
+      "21px": 1
+    },
+    "letterSpacing": {
+      "0px": 22,
+      "0.52px": 6,
+      "0.4px": 1,
+      "0.9px": 2
+    },
+    "fontFamily": {
+      "Nunito": 31
+    },
+    "radius": {
+      "12px": 8,
+      "16px": 4,
+      "full": 19
+    },
+    "shadow": {
+      "rgb(24, 154, 211) 0px 4px 0px 0px": 1,
+      "rgb(229, 229, 229) 0px 4px 0px 0px": 5,
+      "rgb(183, 234, 255) 0px 4px 0px 0px": 1,
+      "rgb(90, 168, 0) 0px 4px 0px 0px": 5,
+      "rgb(196, 196, 196) 0px 4px 0px 0px": 1
+    },
+    "spacing": {
+      "6px": 10,
+      "30px": 1,
+      "40px": 1,
+      "8px": 4,
+      "1px": 6,
+      "20px": 3,
+      "16px": 12,
+      "10px": 15,
+      "14px": 29,
+      "4px": 6,
+      "28px": 4,
+      "12px": 10,
+      "3px": 8,
+      "5px": 4,
+      "24px": 1,
+      "22px": 1,
+      "18px": 1,
+      "34px": 1
+    },
+    "controlHeight": {
+      "44px": 2,
+      "36px": 1,
+      "13px": 4,
+      "32px": 5,
+      "48px": 1
+    }
+  }
+}

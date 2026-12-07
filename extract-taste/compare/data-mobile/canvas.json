@@ -1,0 +1,117 @@
+{
+  "url": "taste/learning-app/index.html",
+  "title": "Taste · language-learning iOS app (2 highlight frames)",
+  "scheme": "normal",
+  "height": 900,
+  "tokens": {
+    "color": {
+      "#a1a1a1": 1,
+      "#4b4b4b": 24,
+      "#777777": 22,
+      "#ff545a": 2,
+      "#ffffff": 9,
+      "#22b8f5": 2,
+      "#afafaf": 1,
+      "#3c8c00": 6,
+      "#e0a000": 1,
+      "#5aa800": 1,
+      "#189ad3": 1
+    },
+    "background": {
+      "#ffffff": 12,
+      "#22b8f5": 9,
+      "#e5e5e5": 10,
+      "#63d400": 6,
+      "#4b4b4b": 2,
+      "#fea201": 3,
+      "#ff545a": 3,
+      "#dfffc4": 6,
+      "#afafaf": 1,
+      "#e5f6ff": 1,
+      "#ffc800": 1
+    },
+    "border": {
+      "2px #e5e5e5": 38,
+      "2px #189ad3": 1,
+      "2px #a5ed6e": 16,
+      "2px #b7eaff": 4,
+      "2px #ffc800": 4,
+      "2px #63d400": 4,
+      "2px #22b8f5": 4
+    },
+    "fontSize": {
+      "12px": 34,
+      "112px": 1,
+      "15px": 10,
+      "20px": 6,
+      "24px": 3,
+      "19px": 9,
+      "18px": 2,
+      "17px": 1,
+      "13px": 3,
+      "22px": 1
+    },
+    "fontWeight": {
+      "400": 1,
+      "500": 20,
+      "600": 22,
+      "700": 4,
+      "800": 23
+    },
+    "lineHeight": {
+      "16px": 33,
+      "89.6px": 1,
+      "22px": 1,
+      "28px": 4,
+      "16.8px": 4,
+      "30px": 3,
+      "24px": 15,
+      "20px": 9
+    },
+    "letterSpacing": {
+      "0px": 56,
+      "0.9px": 8,
+      "0.52px": 3,
+      "0.48px": 3
+    },
+    "fontFamily": {
+      "system-ui": 1,
+      "Nunito": 69
+    },
+    "radius": {
+      "16px": 5,
+      "6px": 9,
+      "full": 9,
+      "12px": 24
+    },
+    "shadow": {
+      "rgba(0, 0, 0, 0.06) 0px 0px 0px 2px inset": 9,
+      "rgb(24, 154, 211) 0px 4px 0px 0px": 2,
+      "rgb(24, 154, 211) 0px 8px 0px 0px": 4,
+      "rgb(196, 196, 196) 0px 8px 0px 0px": 1,
+      "rgb(90, 168, 0) 0px 4px 0px 0px": 2,
+      "rgb(229, 229, 229) 0px 4px 0px 0px": 5,
+      "rgb(165, 237, 110) 0px 4px 0px 0px": 4
+    },
+    "spacing": {
+      "10px": 20,
+      "12px": 19,
+      "24px": 25,
+      "20px": 3,
+      "16px": 25,
+      "8px": 15,
+      "14px": 18,
+      "4px": 10,
+      "28px": 2,
+      "1px": 14,
+      "6px": 14,
+      "18px": 3,
+      "40px": 1,
+      "26px": 1
+    },
+    "controlHeight": {
+      "23px": 7,
+      "21px": 8
+    }
+  }
+}

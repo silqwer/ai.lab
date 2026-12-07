@@ -1,6 +1,6 @@
 // 페이지의 계산된(computed) CSS 값을 토큰 단위로 뽑는다. Node 22 + 로컬 Chrome.
 //
-//   node tokens.mjs <url|file> <out.json> [--shadow-only] [--shot out.png] [--full out.png] [--find "text" --find-shot out.png]
+//   node tokens.mjs <url|file> <out.json> [--shadow-only] [--shot out.png] [--full out.png] [--find "text" --find-shot out.png] [--w 1440 --h 900 --dpr 1]
 //
 // --shadow-only: shadow root 안의 요소만 센다 (taste 캔버스의 조각들만, 캔버스 UI 제외)
 import { spawn } from 'node:child_process'
@@ -87,7 +87,8 @@ try {
   })
   const send = (method, params = {}) => new Promise((ok) => { pending.set(++id, ok); ws.send(JSON.stringify({ id, method, params })) })
   await send('Page.enable')
-  await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false })
+  const W = Number(opt('w') ?? 1440), H = Number(opt('h') ?? 900), DPR = Number(opt('dpr') ?? 1)
+  await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: DPR, mobile: W < 768 })
   const loaded = new Promise((ok) => waits.set('Page.loadEventFired', ok))
   await send('Page.navigate', { url })
   await Promise.race([loaded, sleep(30000)])
@@ -100,7 +101,7 @@ try {
   if (shot) writeFileSync(shot, Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).result.data, 'base64'))
   if (full) {
     const h = Math.min(data.height, 4000)
-    writeFileSync(full, Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: 1440, height: h, scale: 1 } })).result.data, 'base64'))
+    writeFileSync(full, Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: W, height: h, scale: 1 } })).result.data, 'base64'))
   }
   const find = opt('find'), findShot = opt('find-shot')
   if (find && findShot) {

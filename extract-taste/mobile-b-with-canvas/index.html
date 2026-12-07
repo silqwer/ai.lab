@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tandi · Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap">
+<style>
+  /* Taste values, copied as is from the canvas. 1 CSS px = 1 iOS pt (393-wide phone). */
+  :root {
+    --taste-ground: #ffffff;
+    --taste-ink: #4b4b4b;            /* titles, chip words */
+    --taste-ink-soft: #afafaf;       /* icons, locked, placeholders */
+    --taste-line: #e5e5e5;           /* 2px lines, neutral ledges, empty slots */
+    --taste-go: #63d400;             /* go / correct */
+    --taste-go-ledge: #5aa800;
+    --taste-path: #22b8f5;           /* path, current unit */
+    --taste-path-ledge: #189ad3;
+    --taste-hard: #ff545a;           /* hard / wrong */
+    --taste-sans: 'Nunito', ui-rounded, system-ui, sans-serif;
+    --taste-radius: 12px;            /* buttons, chips; cards 16 */
+    --taste-ledge: 4px;              /* the solid bottom every pressable stands on */
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--taste-ground); }
+  body { font-family: var(--taste-sans); color: var(--taste-ink); -webkit-font-smoothing: antialiased; }
+  button, input { font: inherit; }
+
+  .phone { width: 393px; min-height: 852px; margin: 0 auto; background: var(--taste-ground); position: relative; }
+
+  /* Status bar + top bar */
+  .status { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 40px; font: 700 17px/22px var(--taste-sans); color: #000; }
+  .status .icons { display: flex; gap: 6px; align-items: center; }
+  .topbar { position: sticky; top: 0; z-index: 5; height: 52px; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; padding: 0 8px; background: var(--taste-ground); border-bottom: 2px solid var(--taste-line); }
+  .topbar h1 { margin: 0; text-align: center; font: 800 19px/24px var(--taste-sans); }
+  .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; border-radius: var(--taste-radius); cursor: pointer; }
+  .icon-btn:focus-visible { outline: 3px solid var(--taste-path); outline-offset: 2px; }
+
+  main { padding: 20px 16px 132px; }
+  section + section { margin-top: 28px; }
+  .label { margin: 0 0 10px; font: 800 13px/16px var(--taste-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--taste-ink-soft); }
+
+  /* Cards: 2pt line, 16 radius, no blur shadow */
+  .card { border: 2px solid var(--taste-line); border-radius: 16px; background: #fff; }
+
+  /* Profile row */
+  .profile { display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 14px; }
+  .avatar { width: 56px; height: 56px; flex: none; border-radius: 50%; background: var(--taste-path); box-shadow: 0 var(--taste-ledge) 0 var(--taste-path-ledge); display: grid; place-items: center; color: #fff; font: 800 20px/24px var(--taste-sans); letter-spacing: .02em; margin-bottom: 4px; }
+  .who { flex: 1; min-width: 0; }
+  .who b { display: block; font: 800 18px/24px var(--taste-sans); }
+  .who span { display: block; font: 600 15px/20px var(--taste-sans); color: var(--taste-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Buttons (canvas: buttons piece) */
+  .btn { height: 44px; border-radius: var(--taste-radius); border: 0; font: 800 15px/20px var(--taste-sans); letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+         transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
+  .btn.go { background: var(--taste-go); color: #fff; box-shadow: 0 var(--taste-ledge) 0 var(--taste-go-ledge); }
+  .btn.neutral { background: #fff; color: var(--taste-path); border: 2px solid var(--taste-line); box-shadow: 0 var(--taste-ledge) 0 var(--taste-line); }
+  .btn.small { height: 36px; padding: 0 14px; font-size: 13px; letter-spacing: .04em; }
+  .btn.full { width: 100%; }
+  .btn:active { transform: translateY(var(--taste-ledge)); box-shadow: none; }
+  .btn:focus-visible { outline: 3px solid var(--taste-path); outline-offset: 4px; }
+
+  /* Daily goal picker: chips that stand on a ledge; picked = boxed in light blue */
+  .goals { display: grid; gap: 12px; border: 0; margin: 0; padding: 0; }
+  .goal { position: relative; display: block; cursor: pointer; }
+  .goal input { position: absolute; opacity: 0; pointer-events: none; }
+  .goal .face { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; border-radius: var(--taste-radius); border: 2px solid var(--taste-line); background: #fff;
+                box-shadow: 0 var(--taste-ledge) 0 var(--taste-line); transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
+  .goal:active .face { transform: translateY(var(--taste-ledge)); box-shadow: none; }
+  .goal .name { flex: 1; font: 800 17px/22px var(--taste-sans); }
+  .goal .mins { font: 700 15px/20px var(--taste-sans); color: var(--taste-ink-soft); }
+  .goal .dot { width: 24px; height: 24px; flex: none; border-radius: 50%; border: 2px solid var(--taste-line); display: grid; place-items: center; }
+  .goal .dot svg { opacity: 0; }
+  .goal input:checked + .face { background: #e5f6ff; border-color: #b7eaff; box-shadow: 0 var(--taste-ledge) 0 #b7eaff; }
+  .goal input:checked + .face .name, .goal input:checked + .face .mins { color: var(--taste-path-ledge); }
+  .goal input:checked + .face .dot { background: var(--taste-path); border-color: var(--taste-path); }
+  .goal input:checked + .face .dot svg { opacity: 1; }
+  .goal input:focus-visible + .face { outline: 3px solid var(--taste-path); outline-offset: 3px; }
+
+  /* Switch rows */
+  .rows > .row + .row { border-top: 2px solid var(--taste-line); }
+  .row { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 14px; cursor: pointer; }
+  .row svg.ic { width: 28px; height: 28px; flex: none; }
+  .row .txt { flex: 1; min-width: 0; }
+  .row .txt b { display: block; font: 700 17px/22px var(--taste-sans); }
+  .row .txt span { display: block; font: 600 13px/18px var(--taste-sans); color: var(--taste-ink-soft); }
+
+  /* Switch: a pressable, so it stands on a 4pt ledge too */
+  .switch { position: relative; width: 56px; height: 32px; flex: none; margin-bottom: 4px; }
+  .switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+  .switch .track { position: absolute; inset: 0; border-radius: 999px; background: var(--taste-line); box-shadow: 0 var(--taste-ledge) 0 #c4c4c4; transition: background 120ms ease-out, box-shadow 120ms ease-out; }
+  .switch .knob { position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform 120ms ease-out; }
+  .switch input:checked ~ .track { background: var(--taste-go); box-shadow: 0 var(--taste-ledge) 0 var(--taste-go-ledge); }
+  .switch input:checked ~ .knob { transform: translateX(24px); }
+  .switch input:focus-visible ~ .track { outline: 3px solid var(--taste-path); outline-offset: 3px; }
+
+  /* Friends empty state */
+  .empty { padding: 24px 20px 22px; text-align: center; }
+  .empty svg { display: block; margin: 0 auto 12px; }
+  .empty h3 { margin: 0; font: 800 20px/26px var(--taste-sans); }
+  .empty p { margin: 6px 8px 18px; font: 500 15px/21px var(--taste-sans); }
+
+  /* Bottom action band */
+  .bottom { position: fixed; left: 50%; bottom: 0; width: 393px; transform: translateX(-50%); padding: 14px 16px 34px; background: var(--taste-ground); border-top: 2px solid var(--taste-line); z-index: 6; }
+  .bottom .btn { height: 48px; }
+
+  @media (prefers-reduced-motion: reduce) { .btn, .goal .face, .switch .track, .switch .knob { transition: none; } }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="icons">
+      <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#000"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#000"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#000"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#000"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0M4 7a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.2" fill="#000" stroke="none"/></svg>
+      <svg width="27" height="13" viewBox="0 0 27 13"><rect x="1" y="1" width="22" height="11" rx="3.5" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="1.5"/><rect x="3" y="3" width="18" height="7" rx="2" fill="#000"/><rect x="24.5" y="4.5" width="1.8" height="4" rx=".9" fill="#000" fill-opacity=".4"/></svg>
+    </span>
+  </div>
+
+  <header class="topbar">
+    <button class="icon-btn" type="button" aria-label="Back">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#afafaf" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6l-8 8 8 8"/></svg>
+    </button>
+    <h1>Settings</h1>
+    <span></span>
+  </header>
+
+  <main>
+    <section aria-labelledby="h-profile">
+      <h2 class="label" id="h-profile">Profile</h2>
+      <div class="card profile">
+        <div class="avatar" aria-hidden="true">MR</div>
+        <div class="who">
+          <b>Maya Reyes</b>
+          <span>maya@example.com</span>
+        </div>
+        <button class="btn neutral small" type="button" aria-label="Edit profile">Edit</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-goal">
+      <h2 class="label" id="h-goal">Daily goal</h2>
+      <fieldset class="goals" aria-labelledby="h-goal">
+        <label class="goal"><input type="radio" name="goal" value="5"><span class="face"><span class="dot"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5l2.6 2.6L11 4.5"/></svg></span><span class="name">Casual</span><span class="mins">5 min / day</span></span></label>
+        <label class="goal"><input type="radio" name="goal" value="10" checked><span class="face"><span class="dot"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5l2.6 2.6L11 4.5"/></svg></span><span class="name">Regular</span><span class="mins">10 min / day</span></span></label>
+        <label class="goal"><input type="radio" name="goal" value="15"><span class="face"><span class="dot"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5l2.6 2.6L11 4.5"/></svg></span><span class="name">Serious</span><span class="mins">15 min / day</span></span></label>
+        <label class="goal"><input type="radio" name="goal" value="20"><span class="face"><span class="dot"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5l2.6 2.6L11 4.5"/></svg></span><span class="name">Intense</span><span class="mins">20 min / day</span></span></label>
+      </fieldset>
+    </section>
+
+    <section aria-labelledby="h-notif">
+      <h2 class="label" id="h-notif">Notifications</h2>
+      <div class="card rows">
+        <label class="row">
+          <svg class="ic" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4a7 7 0 0 0-7 7v5l-2.5 3.5h19L21 16v-5a7 7 0 0 0-7-7z" fill="#afafaf"/><path d="M11 22.5a3 3 0 0 0 6 0" stroke="#afafaf" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+          <span class="txt"><b>Practice reminder</b><span>A nudge at 7:00 PM</span></span>
+          <span class="switch"><input type="checkbox" role="switch" checked aria-label="Practice reminder"><span class="track"></span><span class="knob"></span></span>
+        </label>
+        <label class="row">
+          <svg class="ic" viewBox="0 0 28 28" aria-hidden="true"><circle cx="10.5" cy="9.5" r="4.5" fill="#afafaf"/><path d="M2.5 23a8 8 0 0 1 16 0z" fill="#afafaf"/><circle cx="20" cy="10.5" r="3.5" fill="#afafaf"/><path d="M19 15.6A6.5 6.5 0 0 1 26 22h-5.5" fill="#afafaf"/></svg>
+          <span class="txt"><b>Friend activity</b><span>When friends finish a lesson</span></span>
+          <span class="switch"><input type="checkbox" role="switch" aria-label="Friend activity"><span class="track"></span><span class="knob"></span></span>
+        </label>
+        <label class="row">
+          <svg class="ic" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="15" width="5" height="9" rx="2" fill="#afafaf"/><rect x="11.5" y="9" width="5" height="15" rx="2" fill="#afafaf"/><rect x="19" y="4" width="5" height="20" rx="2" fill="#afafaf"/></svg>
+          <span class="txt"><b>Weekly report</b><span>Your progress every Sunday</span></span>
+          <span class="switch"><input type="checkbox" role="switch" checked aria-label="Weekly report"><span class="track"></span><span class="knob"></span></span>
+        </label>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-feel">
+      <h2 class="label" id="h-feel">Sound &amp; touch</h2>
+      <div class="card rows">
+        <label class="row">
+          <svg class="ic" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 11h4.5L14 6v16l-5.5-5H4z" fill="#afafaf"/><path d="M18 10.5a5 5 0 0 1 0 7M21.5 7a10 10 0 0 1 0 14" stroke="#afafaf" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+          <span class="txt"><b>Sound effects</b></span>
+          <span class="switch"><input type="checkbox" role="switch" checked aria-label="Sound effects"><span class="track"></span><span class="knob"></span></span>
+        </label>
+        <label class="row">
+          <svg class="ic" viewBox="0 0 28 28" aria-hidden="true"><rect x="9" y="3.5" width="10" height="21" rx="3" fill="#afafaf"/><path d="M4.5 10v8M23.5 10v8" stroke="#afafaf" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <span class="txt"><b>Haptics</b></span>
+          <span class="switch"><input type="checkbox" role="switch" checked aria-label="Haptics"><span class="track"></span><span class="knob"></span></span>
+        </label>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-friends">
+      <h2 class="label" id="h-friends">Friends</h2>
+      <div class="card empty">
+        <svg width="112" height="72" viewBox="0 0 112 72" aria-hidden="true">
+          <rect x="6" y="62" width="100" height="6" rx="3" fill="#e5e5e5"/>
+          <circle cx="38" cy="22" r="13" fill="#22b8f5"/>
+          <path d="M16 62a22 22 0 0 1 44 0z" fill="#22b8f5"/>
+          <circle cx="74" cy="26" r="11" fill="none" stroke="#e5e5e5" stroke-width="3" stroke-dasharray="5 5"/>
+          <path d="M56 62a18 18 0 0 1 36 0" fill="none" stroke="#e5e5e5" stroke-width="3" stroke-dasharray="5 5"/>
+          <circle cx="92" cy="14" r="10" fill="#63d400"/>
+          <path d="M92 9v10M87 14h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <h3>No friends yet</h3>
+        <p>Practice is easier with company. Add friends to follow their streaks and cheer each other on.</p>
+        <button class="btn neutral full" type="button">Find friends</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom">
+    <button class="btn go full" type="button">Save</button>
+  </div>
+</div>
+</body>
+</html>
