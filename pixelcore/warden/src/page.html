@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>반딧불 파수꾼 · Pixelcore 서바이버 시안</title>
+<meta name="description" content="Pixelcore 스킬로 만든 탑다운 서바이버류(뱀서라이크) 픽셀 미니게임 프로토타입">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<style>
+  :root { --night: #0c1220; --ink: #070a12; --paper: #f2e6b8; --text: #e8e2cc; --muted: #9aa0b8; --fire: #ff8a2a; --fire-2: #ffc860; --fly: #d0f060; --hp: #e04050; --line: #2e3a54; --px: 4px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--night); color: var(--text); overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+  body { font-family: 'Galmuri11', 'Galmuri9', ui-monospace, monospace; font-size: 14px; line-height: 1.6; -webkit-font-smoothing: none;
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 16px; gap: 12px; }
+  h1 { margin: 4px 0 0; font-family: 'Galmuri14', 'Galmuri11', monospace; font-size: clamp(22px, 5vw, 32px); color: var(--paper); text-shadow: 3px 3px 0 #8a3a14, 5px 5px 0 var(--ink); text-align: center; }
+  .stage { position: relative; width: 100%; max-width: 1280px; background: var(--ink); box-shadow: 0 0 0 var(--px) var(--line), 0 0 0 calc(var(--px) * 2) var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; overflow: hidden; }
+  .stage canvas { display: block; width: 100%; aspect-ratio: 16 / 9; outline: none; image-rendering: pixelated; image-rendering: crisp-edges; }
+  /* HUD: 위쪽 경험치 띠, 그 아래 HP·레벨·시간·처치 */
+  .hud { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; font-family: 'Galmuri9', monospace; font-size: 12px; color: var(--paper); text-shadow: 2px 2px 0 var(--ink); }
+  .xp { height: 6px; background: rgba(7, 10, 18, .8); box-shadow: 0 2px 0 var(--ink); }
+  .xp i { display: block; height: 100%; width: 0; background: var(--fire-2); }
+  .row { display: flex; align-items: center; gap: 14px; padding: 6px 10px; }
+  .hp { width: 90px; height: 8px; background: rgba(7, 10, 18, .85); box-shadow: 0 0 0 2px var(--ink); }
+  .hp i { display: block; height: 100%; width: 100%; background: var(--hp); }
+  .row b { color: var(--fire-2); }
+  .clock { margin-left: auto; }
+  .hurt { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 40px 10px rgba(224, 64, 80, .55); opacity: 0; transition: opacity .25s steps(3); }
+  .hurt.on { opacity: 1; transition: none; }
+  .overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(7, 10, 18, .6); text-align: center; padding: 12px; }
+  .overlay[hidden] { display: none; }
+  .panel { background: var(--ink); padding: 14px 20px; box-shadow: 0 0 0 2px var(--fire); max-width: 400px; }
+  .panel p { margin: 4px 0; }
+  .panel .big { font-size: 18px; color: var(--paper); }
+  .panel small { color: var(--muted); }
+  .btn { font: inherit; font-size: 16px; color: var(--ink); background: var(--fire); border: 0; padding: 10px 22px; margin-top: 8px; cursor: pointer;
+    box-shadow: 0 var(--px) 0 0 #a84a20, 0 0 0 var(--px) var(--ink); }
+  .btn:active { transform: translateY(2px); }
+  .btn:focus-visible, .card:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+  /* 레벨업 카드 셋 */
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(100%, 640px); }
+  .cards h2 { grid-column: 1 / -1; margin: 0 0 2px; font-size: 18px; color: var(--fire-2); text-shadow: 2px 2px 0 var(--ink); }
+  .card { font: inherit; text-align: left; color: var(--text); background: var(--ink); border: 0; padding: 10px; cursor: pointer; box-shadow: 0 0 0 2px var(--line); display: flex; flex-direction: column; gap: 4px; }
+  .card:hover, .card:focus-visible { box-shadow: 0 0 0 2px var(--fire); }
+  .card b { color: var(--paper); font-size: 14px; }
+  .card span { color: var(--muted); font-size: 12px; line-height: 1.4; }
+  .card em { font-style: normal; color: var(--fly); font-size: 11px; }
+  .card kbd { font: inherit; font-size: 11px; color: var(--ink); background: var(--fire-2); padding: 0 5px; align-self: flex-start; }
+  .toast { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 6px 12px; box-shadow: 0 0 0 2px var(--hp); font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .3s steps(3); white-space: nowrap; }
+  .toast.on { opacity: 1; }
+  /* 터치 조이스틱: 누른 자리에 생긴다 */
+  .joy { position: fixed; z-index: 4; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(242, 230, 184, .5); pointer-events: none; display: none; }
+  .joy i { position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: rgba(255, 200, 96, .7); }
+  /* 조작 패드: 터치 기기에서만, 무대 아래 남는 자리를 채운다 */
+  .pad { display: none; width: 100%; flex: 1 1 auto; min-height: 160px; touch-action: none; user-select: none; -webkit-user-select: none;
+    background: repeating-linear-gradient(45deg, rgba(46, 58, 84, .25) 0 8px, transparent 8px 16px); box-shadow: inset 0 0 0 2px var(--line);
+    align-items: center; justify-content: center; color: var(--muted); font-size: 13px; }
+  .pad.on span { opacity: 0; }
+  @media (hover: none), (pointer: coarse) {
+    .pad { display: flex; }
+    body { height: 100svh; min-height: 0; overflow: hidden; padding: 10px 10px max(10px, env(safe-area-inset-bottom)); gap: 8px; }
+    h1 { font-size: 20px; margin: 0; }
+    .help, footer { display: none; }
+  }
+  /* 가로로 눕힌 휴대폰: 게임 화면만 꽉 채운다 */
+  @media (orientation: landscape) and (max-height: 520px) {
+    .overlay { position: fixed; z-index: 5; background: rgba(7, 10, 18, .86); }
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body { padding: 4px; gap: 0; justify-content: center; }
+    h1, .pad, .help, footer { display: none; }
+  }
+  .help { max-width: 720px; color: var(--muted); font-size: 13px; text-align: center; margin: 0; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; }
+  #err { position: fixed; left: 8px; bottom: 8px; color: #e66; font: 12px/1.4 monospace; white-space: pre-wrap; }
+  @media (max-width: 640px) {
+    /* 휴대폰: 무대가 작아서 고르기·시작·끝 창은 화면 전체에 띄운다 */
+    .overlay { position: fixed; z-index: 5; background: rgba(7, 10, 18, .86); }
+    .cards { grid-template-columns: 1fr; gap: 10px; }
+    .row { gap: 8px; padding: 4px 6px; font-size: 11px; }
+    .hp { width: 56px; }
+    .panel { padding: 10px 12px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<h1>반딧불 파수꾼</h1>
+<div class="stage" id="stage">
+  <canvas id="view" tabindex="0" aria-label="게임 화면: 등불을 든 파수꾼이 밤의 풀밭에서 몰려오는 그림자를 버티는 서바이버 게임"></canvas>
+  <div class="hurt" id="hurt"></div>
+  <div class="hud" aria-live="off">
+    <div class="xp"><i id="xp"></i></div>
+    <div class="row"><span class="hp"><i id="hp"></i></span><span>Lv <b id="lv">1</b></span><span>처치 <b id="kills">0</b></span><span class="clock">새벽까지 <b id="left">3:00</b></span></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="overlay" id="ready"><div class="panel"><p class="big">새벽까지 등불을 지켜요</p><p>WASD · 방향키 = 이동<br>휴대폰은 화면(세로일 땐 아래 패드도)을 누른 채 끌기<br>공격은 저절로 나가요</p><small>그림자는 등불 빛 안에서만 모습이 보여요. 불씨를 주워 레벨을 올리고, 셋 중 하나를 골라 강해지세요. 3분을 버티면 승리.</small><br><button class="btn" type="button" id="go">시작</button></div></div>
+  <div class="overlay" id="pick" hidden><div class="cards" id="cards"></div></div>
+  <div class="overlay" id="end" hidden><div class="panel"><p class="big" id="result">새벽이 왔어요!</p><p id="detail"></p><button class="btn" type="button" id="again">다시 하기</button></div></div>
+</div>
+<div class="pad" id="pad" aria-hidden="true"><span>여기를 누른 채 끌면 이동</span></div>
+<div class="joy" id="joy"><i id="knob"></i></div>
+<p class="help">오리지널 서바이버류 시안이에요. 화면의 빛은 주인공이 든 등불이 실시간으로 내요. 바위와 그루터기 뒤로 그림자가 지고, '등불 키우기'를 고르면 보이는 범위가 넓어져요.</p>
+<footer>ai.lab Pixelcore 실습 · 화면은 이미지 생성 모델 없이 Pixelcore 엔진(WebGL2)으로 계산해 그렸어요.</footer>
+<pre id="err"></pre>
+<script>
+  addEventListener('error', (e) => { document.getElementById('err').textContent = String(e.message || e); });
+  addEventListener('unhandledrejection', (e) => { document.getElementById('err').textContent = String(e.reason && e.reason.stack || e.reason); });
+  const $ = (id) => document.getElementById(id);
+  const W = () => globalThis.__warden;
+  const demo = !!new URLSearchParams(location.search).get('demo');
+  if (demo) $('ready').hidden = true;
+  // 시작
+  $('go').addEventListener('click', () => { $('ready').hidden = true; $('view').focus(); if (W()) W().pad.start = true; });
+  addEventListener('warden:start', () => { $('ready').hidden = true; });
+  // 레벨업: 카드 셋 (클릭 · 1/2/3 키)
+  addEventListener('warden:levelup', (e) => {
+    const box = $('cards');
+    box.innerHTML = `<h2>레벨 ${e.detail.level}! 하나를 골라요</h2>`;
+    e.detail.choices.forEach((c, i) => {
+      const b = document.createElement('button');
+      b.className = 'card'; b.type = 'button';
+      b.innerHTML = `<kbd>${i + 1}</kbd><b>${c.name}</b><span>${c.desc}</span><em>${c.level === 1 && /fly|pulse/.test(c.id) ? '새 무기' : `Lv ${c.level} / ${c.max}`}</em>`;
+      b.addEventListener('click', () => { W()?.choose(i); });
+      box.appendChild(b);
+    });
+    $('pick').hidden = false;
+    box.querySelector('.card')?.focus();
+  });
+  addEventListener('warden:chosen', () => { $('pick').hidden = true; $('view').focus(); });
+  addEventListener('keydown', (e) => {
+    if ($('pick').hidden) return;
+    const i = ['1', '2', '3'].indexOf(e.key);
+    if (i >= 0) { e.preventDefault(); W()?.choose(i); }
+  });
+  // 끝
+  addEventListener('warden:end', (e) => {
+    const { win, seconds, level, kills } = e.detail;
+    const m = Math.floor(seconds / 60), s = String(Math.floor(seconds % 60)).padStart(2, '0');
+    $('result').textContent = win ? '새벽이 왔어요! 등불을 지켜냈어요' : '등불이 꺼졌어요';
+    $('detail').textContent = `버틴 시간 ${m}:${s} · 레벨 ${level} · 그림자 ${kills}마리`;
+    $('end').hidden = false; $('again').focus();
+  });
+  $('again').addEventListener('click', () => { W()?.restart(); $('end').hidden = true; $('pick').hidden = true; $('ready').hidden = demo; if (demo) W().pad.start = true; });
+  // 알림
+  let toastTimer = 0;
+  const say = (text) => { const t = $('toast'); t.textContent = text; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2200); };
+  addEventListener('warden:wave', () => say('나방 떼가 에워싸요!'));
+  addEventListener('warden:boss', () => say('큰 그림자가 다가와요'));
+  addEventListener('warden:hurt', () => { const h = $('hurt'); h.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => h.classList.remove('on'))); });
+  // 터치·마우스 조이스틱: 화면을 누른 자리에서 끄는 방향으로 걷는다
+  // 조이스틱: 게임 화면이나 아래 조작 패드를 누른 자리에서 끄는 방향으로 걷는다 (마우스로도 된다)
+  let origin = null;
+  const joy = $('joy'), knob = $('knob'), stage = $('stage'), padEl = $('pad');
+  const onDown = (e) => {
+    if (e.target.closest('.overlay:not([hidden]), button')) return;
+    e.preventDefault();
+    origin = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    joy.style.left = `${e.clientX}px`; joy.style.top = `${e.clientY}px`; joy.style.display = 'block';
+    knob.style.transform = 'translate(0, 0)';
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    padEl.classList.add('on');
+    if (W()) { W().pad.start = true; $('ready').hidden = true; }
+  };
+  const onMove = (e) => {
+    if (!origin || e.pointerId !== origin.id || !W()) return;
+    let dx = e.clientX - origin.x, dy = e.clientY - origin.y;
+    const d = Math.hypot(dx, dy), max = 36;
+    if (d > max) { dx = dx / d * max; dy = dy / d * max; }
+    knob.style.transform = `translate(${dx}px, ${dy}px)`;
+    W().pad.x = d > 5 ? dx / max : 0; W().pad.y = d > 5 ? dy / max : 0;
+  };
+  const release = () => { origin = null; joy.style.display = 'none'; padEl.classList.remove('on'); if (W()) { W().pad.x = 0; W().pad.y = 0; } };
+  for (const el of [stage, padEl]) {
+    el.addEventListener('pointerdown', onDown);
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerup', release);
+    el.addEventListener('pointercancel', release);
+  }
+  addEventListener('blur', release);
+  // 맞으면 휴대폰이 짧게 떤다 (지원하는 기기만)
+  addEventListener('warden:hurt', () => navigator.vibrate?.(40));
+  // HUD: 엔진 상태를 프레임마다 읽는다
+  const hud = () => {
+    const s = W()?.state();
+    if (s) {
+      $('hp').style.width = `${Math.max(0, s.hp / s.maxHp * 100)}%`;
+      $('xp').style.width = `${Math.min(100, s.xp / s.next * 100)}%`;
+      $('lv').textContent = s.level; $('kills').textContent = s.kills;
+      const left = Math.ceil(s.left); $('left').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+    }
+    requestAnimationFrame(hud);
+  };
+  requestAnimationFrame(hud);
+  // 엔진은 320×180 프레임을 정수배로만 키운다: 무대 폭을 320의 정수배(기기 px)로 맞춘다
+  const fit = () => {
+    const touch = matchMedia('(hover: none), (pointer: coarse)').matches, flat = matchMedia('(orientation: landscape) and (max-height: 520px)').matches;
+    const dpr = devicePixelRatio || 1, availW = document.documentElement.clientWidth - (touch ? 28 : 40), availH = innerHeight - (flat ? 8 : touch ? 260 : 150);
+    const max = Math.min(availW, Math.max(180, availH) * 16 / 9, 1280), k = Math.max(1, Math.floor((max * dpr) / 320));
+    $('stage').style.maxWidth = `${Math.min(availW, (k * 320) / dpr)}px`;
+  };
+  addEventListener('resize', fit); fit();
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -7,10 +7,13 @@ Threads 소개 글(조회 10.8만)은 "이미지 생성 모델 없이 코드만�
 |---|---|
 | 솔빛 운하 등불 야시장 (가상의 이벤트 페이지, 8초 루프 히어로) | [보기](https://silqwer.github.io/ai.lab/pixelcore/event/) |
 | 등불지기 달리기 (오리지널 원버튼 미니게임) | [플레이](https://silqwer.github.io/ai.lab/pixelcore/game/) · [자동 조종 데모](https://silqwer.github.io/ai.lab/pixelcore/game/?demo=1) |
+| 반딧불 파수꾼 (탑다운 서바이버류, 모바일 조작 지원) | [플레이](https://silqwer.github.io/ai.lab/pixelcore/warden/) · [자동 조종 데모](https://silqwer.github.io/ai.lab/pixelcore/warden/?demo=1) |
 
 ![이벤트 페이지 히어로 루프](event/media/loop.gif)
 
 ![미니게임 자동 조종 데모](game/media/demo.gif)
+
+![서바이버류 자동 조종 데모](warden/media/demo.gif)
 
 ## 스킬이 하는 일
 
@@ -104,6 +107,28 @@ cp -R .claude/skills/pixelcore/assets/engine pixelcore/game/src/engine
 | ![375](game/media/shot-375.png) | ![play](game/media/shot-1280-play.png) |
 
 **확인:** 헤드리스 Chrome(스킬의 `harness.mjs --strict`)으로 확인했어. 이벤트·게임 모두 375 / 1280 에서 콘솔 메시지 0, 예외 0, 실패한 요청 0, Galmuri 폰트 로드 OK. 게임은 시작 버튼을 누르고 스페이스를 10번 눌러 봤는데 `run` 상태로 들어가 등불 3개를 켜고 한 번 빠졌어. 데모 모드는 `mode: end, lit: 10/10` 까지 갔고, 결과 패널도 떴어.
+
+### (c) 반딧불 파수꾼: 탑다운 서바이버류 (후속 실습)
+
+"요즘 인기 있는 스타일로 하나 더" 해서 서바이버류(이른바 뱀서라이크)로 정했어. 장르 규칙만 가져왔고, 특정 게임의 이름·캐릭터·그림·무기는 쓰지 않았어.
+
+- **규칙:** 등불을 든 파수꾼이 밤 풀밭(3×3 화면, 960×540)을 돌아다녀. 플레이어는 이동만 하고 공격은 저절로 나가. 그림자 나방, 40초부터 먹물 덩이, 60·95·125·165초엔 둥글게 에워싸는 나방 떼, 150초엔 큰 그림자가 와. 쓰러뜨리면 불씨(경험치)가 떨어지고, 레벨업마다 업그레이드 셋 중 하나를 골라(불씨 화살 +1, 뜨거운 불씨, 빠른 손, 반딧불, 빛 파동, 등불 키우기, 가벼운 발, 따뜻한 차). 3분을 버티면 새벽이 와서 이겨.
+- **Pixelcore 다운 점:** 등불이 이 밤의 주된 빛이야(`r.addLight` point). 바위·그루터기·숲 가장자리가 그 빛을 가려서 **주인공이 움직이면 그림자 쐐기가 같이 돌아**. 적 몸은 조명을 받는 `r.batch` 로 그려서, 어둠 속에선 눈(발광 fx)만 보이다가 빛 안에 들어와야 몸이 드러나. "등불 키우기"가 곧 시야 업그레이드가 되는 이유야.
+- **조작:** PC 는 WASD·방향키, 레벨업은 클릭이나 1/2/3. 휴대폰은 화면을 누른 채 끄는 가상 조이스틱이야. 세로 화면에선 무대 아래 남는 공간 전체가 조작 패드가 되고, 가로로 눕히면 제목·설명을 숨기고 게임 화면이 꽉 차(812×375 에서 640×360). 레벨업·시작·결과 창은 휴대폰에서 화면 전체에 띄우고, 두 손가락 확대·스크롤로 화면이 밀리지 않게 막았어. 맞으면 지원하는 기기는 짧게 떨려.
+- **밸런스(브라우저 없이 `node-run.mjs` 로 3분씩 돌림):** 자동 조종이 시드 5개 중 4개에서 이기고(HP 22–100 남김, 레벨 20 안팎, 약 700마리), 1개에서 120초에 졌어. 기본 시드 데모는 HP 84 로 이겨. 처음엔 HP 100 그대로 이길 만큼 쉬워서 등장 곡선(`0.7 + t/45 + (t/100)²` 마리/초), 적 체력·속도 증가, 포위 웨이브를 넣어 조였어.
+- 파일: [`warden/index.html`](warden/index.html)(단일 파일 2.6 MB), 소스 [`warden/src/`](warden/src/)(게임 규칙 `main.js` 약 450줄, 손으로 씀)
+
+| 1280 · 시작 | 1280 · 레벨업 | 1280 · 데모 |
+|---|---|---|
+| ![ready](warden/media/shot-1280-ready.png) | ![levelup](warden/media/shot-1280-levelup.png) | ![demo](warden/media/shot-1280-demo.png) |
+
+| 큰 그림자 (150초) | 휴대폰 세로 | 휴대폰 가로 |
+|---|---|---|
+| ![boss](warden/media/shot-boss.png) | ![portrait](warden/media/shot-mobile-portrait.jpg) | ![landscape](warden/media/shot-mobile-landscape.jpg) |
+
+**확인:** 빌드본을 `harness.mjs --strict` 로 375·1280 에서 돌렸어. 시작 → WASD 로 10초 이동 → 레벨업 창 → `2` 키로 선택 → 데모 모드 25초까지 갔고, 콘솔 에러 0, 예외 0, 실패한 요청 0 이었어. 휴대폰은 앱 내장 브라우저의 모바일 에뮬레이션(375×812 터치, 812×375)으로 확인했어. 패드를 끌면 주인공이 움직이고, 레이아웃도 위에 적은 대로 나와. 실제 폰에서는 아직 안 눌러 봤어.
+
+**새로 걸린 점:** 탑다운은 스킬이 가정하는 그림(뒤쪽 평면·하늘·시차)과 달라서, 평면 몫·walks-through·opening-view 경고가 구조적으로 계속 떠. 바닥 relief 도 이벤트 때처럼 normal 2 % 에서 안 올라가(FLAT PLANE). 첫 페이지(`game.js`)는 플랫포머 전용이라 탑다운 이동·적·무기·레벨업은 전부 직접 썼어. 그래도 빛·그림자·바위 가림·주인공 피겨는 엔진이 다 해 줬어. 스킬 시계로는 60분 중 18분에서 `--handover --early` 로 넘겼어(NOT DONE, 12개 항목 열림, `warden/src/shots/LOG.md`).
 
 ## 잘된 점
 
