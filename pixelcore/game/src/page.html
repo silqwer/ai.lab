@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>등불지기 달리기 · Pixelcore 미니게임 시안</title>
+<meta name="description" content="Pixelcore 스킬로 만든 원버튼 픽셀 미니게임 프로토타입">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<style>
+  :root { --night: #101830; --ink: #0a0c18; --paper: #f2e6b8; --text: #e8e2cc; --muted: #9aa0b8; --lantern: #ffa040; --lantern-2: #ffd890; --line: #34405e; --px: 4px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--night); color: var(--text); }
+  body { font-family: 'Galmuri11', 'Galmuri9', ui-monospace, monospace; font-size: 14px; line-height: 1.6; -webkit-font-smoothing: none;
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 16px; gap: 12px; }
+  h1 { margin: 4px 0 0; font-family: 'Galmuri14', 'Galmuri11', monospace; font-size: clamp(22px, 5vw, 32px); color: var(--paper); text-shadow: 3px 3px 0 #8a3a24, 5px 5px 0 var(--ink); text-align: center; }
+  .stage { position: relative; width: 100%; max-width: min(1280px, calc((100vh - 190px) * 16 / 9)); background: var(--ink); box-shadow: 0 0 0 var(--px) var(--line), 0 0 0 calc(var(--px) * 2) var(--ink); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .stage canvas { display: block; width: 100%; aspect-ratio: 16 / 9; outline: none; image-rendering: pixelated; image-rendering: crisp-edges; }
+  .hud { position: absolute; left: 0; right: 0; top: 0; display: flex; gap: 16px; padding: 8px 12px; font-family: 'Galmuri9', monospace; font-size: 13px; color: var(--paper); text-shadow: 2px 2px 0 var(--ink); pointer-events: none; }
+  .hud b { color: var(--lantern-2); }
+  .overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(10, 12, 24, .55); text-align: center; padding: 12px; }
+  .overlay[hidden] { display: none; }
+  .panel { background: var(--ink); padding: 14px 20px; box-shadow: 0 0 0 2px var(--lantern); max-width: 360px; }
+  .panel p { margin: 4px 0; }
+  .panel .big { font-size: 18px; color: var(--paper); }
+  .panel small { color: var(--muted); }
+  .btn { font: inherit; font-size: 16px; color: var(--ink); background: var(--lantern); border: 0; padding: 10px 22px; margin-top: 8px; cursor: pointer;
+    box-shadow: 0 var(--px) 0 0 #a84a20, 0 0 0 var(--px) var(--ink); }
+  .btn:active { transform: translateY(2px); }
+  .btn:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+  .tap { width: 100%; max-width: min(1280px, calc((100vh - 190px) * 16 / 9)); padding: 16px; font-size: 18px; }
+  .help { max-width: 720px; color: var(--muted); font-size: 13px; text-align: center; margin: 0; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; }
+  #err { position: fixed; left: 8px; bottom: 8px; color: #e66; font: 12px/1.4 monospace; white-space: pre-wrap; }
+  @media (hover: hover) and (pointer: fine) and (min-width: 641px) { .tap { display: none; } }
+</style>
+</head>
+<body>
+<h1>등불지기 달리기</h1>
+<div class="stage" id="stage">
+  <canvas id="view" tabindex="0" aria-label="게임 화면: 부두를 달리며 점프로 등불을 켜는 원버튼 게임"></canvas>
+  <div class="hud" aria-live="polite"><span>등불 <b id="lit">0</b>/<span id="total">10</span></span><span>풍덩 <b id="falls">0</b></span><span>시간 <b id="time">0.0</b>s</span></div>
+  <div class="overlay" id="ready"><div class="panel"><p class="big">버튼 하나로 등불을 켜요</p><p>스페이스 · 화면 누르기 = 점프<br>길게 누르면 더 높이</p><small>머리로 꺼진 등불을 건드리면 불이 켜지고, 그 자리가 체크포인트가 돼요.</small><br><button class="btn" type="button" id="go">시작</button></div></div>
+  <div class="overlay" id="end" hidden><div class="panel"><p class="big" id="result">완주!</p><p id="detail"></p><button class="btn" type="button" id="again">다시 하기</button></div></div>
+</div>
+<button class="btn tap" type="button" id="tap" aria-label="점프 (길게 누르면 더 높이)">점프 (길게 누르면 더 높이)</button>
+<p class="help">오리지널 원버튼 시안이에요. 주인공은 저절로 달리고, 플레이어는 점프만 해요. 운하에 빠지면 마지막으로 켠 등불로 돌아가요.</p>
+<footer>ai.lab Pixelcore 실습 · 화면은 이미지 생성 모델 없이 Pixelcore 엔진(WebGL2)으로 계산해 그렸어요.</footer>
+<pre id="err"></pre>
+<script>
+  addEventListener('error', (e) => { document.getElementById('err').textContent = String(e.message || e); });
+  addEventListener('unhandledrejection', (e) => { document.getElementById('err').textContent = String(e.reason && e.reason.stack || e.reason); });
+  const $ = (id) => document.getElementById(id);
+  const press = (on) => { if (globalThis.__lamp) globalThis.__lamp.button.down = on; };
+  // 키보드: 스페이스·위·엔터·W (스크롤 막음). 엔진의 기본 점프키(Z, 스페이스)도 그대로 먹는다.
+  const KEYS = new Set([' ', 'Spacebar', 'ArrowUp', 'Enter', 'w', 'W']);
+  addEventListener('keydown', (e) => { if (KEYS.has(e.key) && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); press(true); } });
+  addEventListener('keyup', (e) => { if (KEYS.has(e.key)) press(false); });
+  // 포인터: 화면이나 큰 버튼을 누르는 동안 점프
+  for (const el of [$('view'), $('tap')]) {
+    el.addEventListener('pointerdown', (e) => { e.preventDefault(); el.setPointerCapture?.(e.pointerId); press(true); });
+    el.addEventListener('pointerup', () => press(false));
+    el.addEventListener('pointercancel', () => press(false));
+  }
+  $('go').addEventListener('click', () => { $('ready').hidden = true; $('view').focus(); press(true); setTimeout(() => press(false), 60); });
+  $('again').addEventListener('click', () => { globalThis.__lamp?.restart(); $('end').hidden = true; $('ready').hidden = false; });
+  addEventListener('lamp:start', () => { $('ready').hidden = true; });
+  addEventListener('lamp:end', (e) => {
+    const { lit, total, falls, seconds } = e.detail;
+    $('result').textContent = lit === total ? '등불을 모두 켰어요!' : `등불 ${lit}개를 켰어요`;
+    $('detail').textContent = `켠 등불 ${lit}/${total} · 풍덩 ${falls}번 · ${seconds}초`;
+    $('end').hidden = false; $('again').focus();
+  });
+  // HUD: 엔진 상태를 프레임마다 읽는다 (가볍다: 숫자 넷)
+  const hud = () => {
+    const s = globalThis.__lamp?.state();
+    if (s) { $('lit').textContent = s.lit; $('total').textContent = s.total; $('falls').textContent = s.falls; $('time').textContent = s.seconds.toFixed(1); }
+    requestAnimationFrame(hud);
+  };
+  requestAnimationFrame(hud);
+  // 엔진은 320×180 프레임을 정수배로만 키운다. 남는 폭이 검은 테두리가 되지 않게 무대 폭을 320의 정수배(기기 px)로 맞춘다.
+  const fit = () => {
+    const dpr = devicePixelRatio || 1, availW = document.documentElement.clientWidth - 40, availH = innerHeight - 190;
+    const max = Math.min(availW, Math.max(180, availH) * 16 / 9, 1280), k = Math.max(1, Math.floor((max * dpr) / 320));
+    const w = Math.min(availW, (k * 320) / dpr);
+    for (const el of [$('stage'), $('tap')]) el.style.maxWidth = `${w}px`;
+  };
+  addEventListener('resize', fit); fit();
+  // ?demo=1 은 자동 조종: 시작 화면을 건너뛴다
+  if (new URLSearchParams(location.search).get('demo')) $('ready').hidden = true;
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

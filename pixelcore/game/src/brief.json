@@ -1,0 +1,986 @@
+{
+ "size": [
+  320,
+  180
+ ],
+ "scene": [
+  6,
+  1
+ ],
+ "start": [
+  0.03,
+  1
+ ],
+ "planes": [
+  "mid",
+  "far"
+ ],
+ "backdrop": true,
+ "shapes": [
+  {
+   "id": "sky",
+   "plane": "sky",
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "tone": "#2c3a6c",
+   "form": "flat"
+  },
+  {
+   "id": "moon",
+   "plane": "sky",
+   "kind": "ellipse",
+   "box": [
+    0.14,
+    0.08,
+    0.06,
+    0.11
+   ],
+   "tone": "#f0e4b4",
+   "form": {
+    "kind": "round",
+    "of": "sphere"
+   },
+   "role": "light",
+   "emis": 100
+  },
+  {
+   "id": "hills",
+   "plane": "far",
+   "outline": [
+    [
+     0,
+     0.5
+    ],
+    [
+     0.08,
+     0.38
+    ],
+    [
+     0.18,
+     0.46
+    ],
+    [
+     0.3,
+     0.34
+    ],
+    [
+     0.42,
+     0.44
+    ],
+    [
+     0.55,
+     0.32
+    ],
+    [
+     0.68,
+     0.42
+    ],
+    [
+     0.8,
+     0.33
+    ],
+    [
+     0.92,
+     0.43
+    ],
+    [
+     1,
+     0.36
+    ],
+    [
+     1,
+     0.72
+    ],
+    [
+     0,
+     0.72
+    ]
+   ],
+   "tone": "#3a4878",
+   "form": "relief"
+  },
+  {
+   "id": "town",
+   "plane": "mid",
+   "outline": [
+    [
+     0,
+     0.6
+    ],
+    [
+     0.04,
+     0.52
+    ],
+    [
+     0.08,
+     0.58
+    ],
+    [
+     0.13,
+     0.5
+    ],
+    [
+     0.19,
+     0.57
+    ],
+    [
+     0.25,
+     0.49
+    ],
+    [
+     0.31,
+     0.56
+    ],
+    [
+     0.37,
+     0.5
+    ],
+    [
+     0.43,
+     0.57
+    ],
+    [
+     0.5,
+     0.48
+    ],
+    [
+     0.56,
+     0.56
+    ],
+    [
+     0.62,
+     0.5
+    ],
+    [
+     0.69,
+     0.57
+    ],
+    [
+     0.75,
+     0.49
+    ],
+    [
+     0.82,
+     0.56
+    ],
+    [
+     0.88,
+     0.5
+    ],
+    [
+     0.94,
+     0.57
+    ],
+    [
+     1,
+     0.52
+    ],
+    [
+     1,
+     0.86
+    ],
+    [
+     0,
+     0.86
+    ]
+   ],
+   "tone": "#241a2c",
+   "form": "relief",
+   "pattern": {
+    "kind": "boards",
+    "cell": 0.04
+   }
+  },
+  {
+   "id": "quay1",
+   "plane": "play",
+   "box": [
+    0,
+    0.87,
+    0.2,
+    0.13
+   ],
+   "tone": "#6a6470",
+   "form": "flat",
+   "pattern": "courses",
+   "role": "mass",
+   "cast": "slab"
+  },
+  {
+   "id": "quay2",
+   "plane": "play",
+   "box": [
+    0.216,
+    0.87,
+    0.18400000000000002,
+    0.13
+   ],
+   "tone": "#6a6470",
+   "form": "flat",
+   "pattern": "courses",
+   "role": "mass",
+   "cast": "slab"
+  },
+  {
+   "id": "quay3",
+   "plane": "play",
+   "box": [
+    0.418,
+    0.87,
+    0.16199999999999998,
+    0.13
+   ],
+   "tone": "#6a6470",
+   "form": "flat",
+   "pattern": "courses",
+   "role": "mass",
+   "cast": "slab"
+  },
+  {
+   "id": "quay4",
+   "plane": "play",
+   "box": [
+    0.6,
+    0.87,
+    0.16000000000000003,
+    0.13
+   ],
+   "tone": "#6a6470",
+   "form": "flat",
+   "pattern": "courses",
+   "role": "mass",
+   "cast": "slab"
+  },
+  {
+   "id": "quay5",
+   "plane": "play",
+   "box": [
+    0.78,
+    0.87,
+    0.21999999999999997,
+    0.13
+   ],
+   "tone": "#6a6470",
+   "form": "flat",
+   "pattern": "courses",
+   "role": "mass",
+   "cast": "slab"
+  },
+  {
+   "id": "post1",
+   "plane": "play",
+   "box": [
+    0.0685,
+    0.508,
+    0.003,
+    0.362
+   ],
+   "tone": "#4a3428",
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "group": "post",
+   "cast": "none"
+  },
+  {
+   "id": "arm1",
+   "plane": "play",
+   "box": [
+    0.0685,
+    0.508,
+    0.012,
+    0.02
+   ],
+   "tone": "#4a3428",
+   "form": "flat",
+   "group": "arm",
+   "cast": "none"
+  },
+  {
+   "id": "post2",
+   "plane": "play",
+   "box": [
+    0.1335,
+    0.508,
+    0.003,
+    0.362
+   ],
+   "tone": "#4a3428",
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "group": "post",
+   "cast": "none"
+  },
+  {
+   "id": "arm2",
+   "plane": "play",
+   "box": [
+    0.1335,
+    0.508,
+    0.012,
+    0.02
+   ],
+   "tone": "#4a3428",
+   "form": "flat",
+   "group": "arm",
+   "cast": "none"
+  },
+  {
+   "id": "post3",
+   "plane": "play",
+   "box": [
+    0.2585,
+    0.508,
+    0.003,
+    0.362
+   ],
+   "tone": "#4a3428",
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "group": "post",
+   "cast": "none"
+  },
+  {
+   "id": "arm3",
+   "plane": "play",
+   "box": [
+    0.2585,
+    0.508,
+    0.012,
+    0.02
+   ],
+   "tone": "#4a3428",
+   "form": "flat",
+   "group": "arm",
+   "cast": "none"
+  },
+  {
+   "id": "post4",
+   "plane": "play",
+   "box": [
+    0.3285,
+    0.508,
+    0.003,
+    0.362
+   ],
+   "tone": "#4a3428",
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "group": "post",
+   "cast": "none"
+  },
+  {
+   "id": "arm4",
+   "plane": "play",
+   "box": [
+    0.3285,
+    0.508,
+    0.012,
+    0.02
+   ],
+   "tone": "#4a3428",
+   "form": "flat",
+   "group": "arm",
+   "cast": "none"
+  },
+  {
+   "id": "post5",
+   "plane": "play",
+   "box": [
+    0.4585,
+    0.508,
+    0.003,
+    0.362
+   ],
+   "tone": "#4a3428",
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "group": "post",
+   "cast": "none"
+  },
+  {
+   "id": "arm5",
+   "plane": "play",
+   "box": [
+    0.4585,
+    0.508,
+    0.012,
+    0.02
+   ],
+   "tone": "#4a3428",
+   "form": "flat",
+   "group": "arm",
+   "cast": "none"
+  },
+  {
+   "id": "post6",
+   "plane": "play",
+   "box": [
+    0.5285000000000001,
+    0.508,
+    0.003,
+    0.362
+   ],
+   "tone": "#4a3428",
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "group": "post",
+   "cast": "none"
+  },
+  {
+   "id": "arm6",
+   "plane": "play",
+   "box": [
+    0.5285000000000001,
+    0.508,
+    0.012,
+    0.02
+   ],
+   "tone": "#4a3428",
+   "form": "flat",
+   "group": "arm",
+   "cast": "none"
+  },
+  {
+   "id": "post7",
+   "plane": "play",
+   "box": [
+    0.6585000000000001,
+    0.508,
+    0.003,
+    0.362
+   ],
+   "tone": "#4a3428",
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "group": "post",
+   "cast": "none"
+  },
+  {
+   "id": "arm7",
+   "plane": "play",
+   "box": [
+    0.6585000000000001,
+    0.508,
+    0.012,
+    0.02
+   ],
+   "tone": "#4a3428",
+   "form": "flat",
+   "group": "arm",
+   "cast": "none"
+  },
+  {
+   "id": "post8",
+   "plane": "play",
+   "box": [
+    0.7185,
+    0.508,
+    0.003,
+    0.362
+   ],
+   "tone": "#4a3428",
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "group": "post",
+   "cast": "none"
+  },
+  {
+   "id": "arm8",
+   "plane": "play",
+   "box": [
+    0.7185,
+    0.508,
+    0.012,
+    0.02
+   ],
+   "tone": "#4a3428",
+   "form": "flat",
+   "group": "arm",
+   "cast": "none"
+  },
+  {
+   "id": "post9",
+   "plane": "play",
+   "box": [
+    0.8385,
+    0.508,
+    0.003,
+    0.362
+   ],
+   "tone": "#4a3428",
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "group": "post",
+   "cast": "none"
+  },
+  {
+   "id": "arm9",
+   "plane": "play",
+   "box": [
+    0.8385,
+    0.508,
+    0.012,
+    0.02
+   ],
+   "tone": "#4a3428",
+   "form": "flat",
+   "group": "arm",
+   "cast": "none"
+  },
+  {
+   "id": "post10",
+   "plane": "play",
+   "box": [
+    0.9085000000000001,
+    0.508,
+    0.003,
+    0.362
+   ],
+   "tone": "#4a3428",
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "group": "post",
+   "cast": "none"
+  },
+  {
+   "id": "arm10",
+   "plane": "play",
+   "box": [
+    0.9085000000000001,
+    0.508,
+    0.012,
+    0.02
+   ],
+   "tone": "#4a3428",
+   "form": "flat",
+   "group": "arm",
+   "cast": "none"
+  },
+  {
+   "id": "bollard",
+   "plane": "fore",
+   "outline": [
+    [
+     0.0,
+     0.72
+    ],
+    [
+     0.012,
+     0.7
+    ],
+    [
+     0.02,
+     0.74
+    ],
+    [
+     0.02,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "tone": "#1c1820",
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   }
+  },
+  {
+   "id": "win0",
+   "plane": "mid",
+   "box": [
+    0.02,
+    0.614,
+    0.006,
+    0.045
+   ],
+   "tone": "#ffc070",
+   "role": "light",
+   "emis": 100,
+   "group": "window"
+  },
+  {
+   "id": "win1",
+   "plane": "mid",
+   "box": [
+    0.056,
+    0.656,
+    0.006,
+    0.035
+   ],
+   "tone": "#ffc070",
+   "role": "light",
+   "emis": 90,
+   "group": "window"
+  },
+  {
+   "id": "win2",
+   "plane": "mid",
+   "box": [
+    0.095,
+    0.639,
+    0.01,
+    0.045
+   ],
+   "tone": "#ffd080",
+   "role": "light",
+   "emis": 90,
+   "group": "window"
+  },
+  {
+   "id": "win3",
+   "plane": "mid",
+   "box": [
+    0.136,
+    0.713,
+    0.006,
+    0.055
+   ],
+   "tone": "#ffc070",
+   "role": "light",
+   "emis": 90,
+   "group": "window"
+  },
+  {
+   "id": "win4",
+   "plane": "mid",
+   "box": [
+    0.172,
+    0.721,
+    0.008,
+    0.055
+   ],
+   "tone": "#ffc070",
+   "role": "light",
+   "emis": 90,
+   "group": "window"
+  },
+  {
+   "id": "win5",
+   "plane": "mid",
+   "box": [
+    0.236,
+    0.654,
+    0.008,
+    0.055
+   ],
+   "tone": "#ffd080",
+   "role": "light",
+   "emis": 90,
+   "group": "window"
+  },
+  {
+   "id": "win6",
+   "plane": "mid",
+   "box": [
+    0.276,
+    0.732,
+    0.008,
+    0.035
+   ],
+   "tone": "#ffe0a0",
+   "role": "light",
+   "emis": 100,
+   "group": "window"
+  },
+  {
+   "id": "win7",
+   "plane": "mid",
+   "box": [
+    0.306,
+    0.699,
+    0.008,
+    0.055
+   ],
+   "tone": "#ffc070",
+   "role": "light",
+   "emis": 110,
+   "group": "window"
+  },
+  {
+   "id": "win8",
+   "plane": "mid",
+   "box": [
+    0.344,
+    0.64,
+    0.008,
+    0.055
+   ],
+   "tone": "#ffc070",
+   "role": "light",
+   "emis": 90,
+   "group": "window"
+  },
+  {
+   "id": "win9",
+   "plane": "mid",
+   "box": [
+    0.383,
+    0.611,
+    0.008,
+    0.035
+   ],
+   "tone": "#ffc070",
+   "role": "light",
+   "emis": 110,
+   "group": "window"
+  },
+  {
+   "id": "win10",
+   "plane": "mid",
+   "box": [
+    0.453,
+    0.691,
+    0.01,
+    0.055
+   ],
+   "tone": "#ffe0a0",
+   "role": "light",
+   "emis": 100,
+   "group": "window"
+  },
+  {
+   "id": "win11",
+   "plane": "mid",
+   "box": [
+    0.489,
+    0.609,
+    0.01,
+    0.035
+   ],
+   "tone": "#ffd080",
+   "role": "light",
+   "emis": 110,
+   "group": "window"
+  },
+  {
+   "id": "win12",
+   "plane": "mid",
+   "box": [
+    0.544,
+    0.65,
+    0.008,
+    0.035
+   ],
+   "tone": "#ffe0a0",
+   "role": "light",
+   "emis": 110,
+   "group": "window"
+  },
+  {
+   "id": "win13",
+   "plane": "mid",
+   "box": [
+    0.587,
+    0.727,
+    0.01,
+    0.035
+   ],
+   "tone": "#ffd080",
+   "role": "light",
+   "emis": 90,
+   "group": "window"
+  },
+  {
+   "id": "win14",
+   "plane": "mid",
+   "box": [
+    0.645,
+    0.686,
+    0.008,
+    0.055
+   ],
+   "tone": "#ffd080",
+   "role": "light",
+   "emis": 90,
+   "group": "window"
+  },
+  {
+   "id": "win15",
+   "plane": "mid",
+   "box": [
+    0.689,
+    0.664,
+    0.006,
+    0.045
+   ],
+   "tone": "#ffd080",
+   "role": "light",
+   "emis": 100,
+   "group": "window"
+  },
+  {
+   "id": "win16",
+   "plane": "mid",
+   "box": [
+    0.747,
+    0.695,
+    0.008,
+    0.055
+   ],
+   "tone": "#ffc070",
+   "role": "light",
+   "emis": 90,
+   "group": "window"
+  },
+  {
+   "id": "win17",
+   "plane": "mid",
+   "box": [
+    0.789,
+    0.709,
+    0.008,
+    0.035
+   ],
+   "tone": "#ffc070",
+   "role": "light",
+   "emis": 110,
+   "group": "window"
+  },
+  {
+   "id": "win18",
+   "plane": "mid",
+   "box": [
+    0.847,
+    0.686,
+    0.006,
+    0.045
+   ],
+   "tone": "#ffc070",
+   "role": "light",
+   "emis": 100,
+   "group": "window"
+  },
+  {
+   "id": "win19",
+   "plane": "mid",
+   "box": [
+    0.882,
+    0.735,
+    0.008,
+    0.055
+   ],
+   "tone": "#ffc070",
+   "role": "light",
+   "emis": 110,
+   "group": "window"
+  },
+  {
+   "id": "win20",
+   "plane": "mid",
+   "box": [
+    0.912,
+    0.624,
+    0.006,
+    0.045
+   ],
+   "tone": "#ffc070",
+   "role": "light",
+   "emis": 100,
+   "group": "window"
+  },
+  {
+   "id": "win21",
+   "plane": "mid",
+   "box": [
+    0.965,
+    0.659,
+    0.008,
+    0.035
+   ],
+   "tone": "#ffd080",
+   "role": "light",
+   "emis": 90,
+   "group": "window"
+  },
+  {
+   "id": "water",
+   "plane": "mid",
+   "box": [
+    0,
+    0.86,
+    1,
+    0.14
+   ],
+   "tone": "#18243e",
+   "form": {
+    "kind": "plane",
+    "pitch": 70,
+    "horizon": 0.2
+   },
+   "pattern": {
+    "kind": "streaks",
+    "cell": 0.02
+   }
+  }
+ ],
+ "light": {
+  "key": {
+   "azimuth": 110,
+   "elevation": 40,
+   "behind": false,
+   "color": "#a8bce8",
+   "intensity": 1.0
+  },
+  "fill": {
+   "near": 0.42,
+   "far": 0.55
+  },
+  "haze": {
+   "color": "#2a3658",
+   "from": 0.1,
+   "to": 0.4
+  },
+  "lamps": [],
+  "mirrors": []
+ },
+ "motion": [],
+ "regions": [
+  {
+   "name": "quay",
+   "box": [
+    0,
+    0.86,
+    0.2,
+    0.14
+   ],
+   "shape": "quay1"
+  },
+  {
+   "name": "town",
+   "box": [
+    0,
+    0.48,
+    0.2,
+    0.38
+   ],
+   "shape": "town"
+  }
+ ]
+}
