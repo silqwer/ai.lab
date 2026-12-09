@@ -1,0 +1,114 @@
+[
+  {
+    "judge": 1,
+    "id": "C1",
+    "kind": "instagram",
+    "X": "a2",
+    "Y": "b2"
+  },
+  {
+    "judge": 1,
+    "id": "C2",
+    "kind": "instagram",
+    "X": "a1",
+    "Y": "b1"
+  },
+  {
+    "judge": 1,
+    "id": "C3",
+    "kind": "appstore",
+    "X": "a1",
+    "Y": "b1"
+  },
+  {
+    "judge": 1,
+    "id": "C4",
+    "kind": "threads",
+    "X": "b2",
+    "Y": "a2"
+  },
+  {
+    "judge": 1,
+    "id": "C5",
+    "kind": "appstore",
+    "X": "b2",
+    "Y": "a2"
+  },
+  {
+    "judge": 1,
+    "id": "C6",
+    "kind": "threads",
+    "X": "a1",
+    "Y": "b1"
+  },
+  {
+    "judge": 1,
+    "id": "C7",
+    "kind": "landing",
+    "X": "a2",
+    "Y": "b2"
+  },
+  {
+    "judge": 1,
+    "id": "C8",
+    "kind": "landing",
+    "X": "a1",
+    "Y": "b1"
+  },
+  {
+    "judge": 2,
+    "id": "C1",
+    "kind": "instagram",
+    "X": "b2",
+    "Y": "a2"
+  },
+  {
+    "judge": 2,
+    "id": "C2",
+    "kind": "instagram",
+    "X": "b1",
+    "Y": "a1"
+  },
+  {
+    "judge": 2,
+    "id": "C3",
+    "kind": "appstore",
+    "X": "b1",
+    "Y": "a1"
+  },
+  {
+    "judge": 2,
+    "id": "C4",
+    "kind": "threads",
+    "X": "a2",
+    "Y": "b2"
+  },
+  {
+    "judge": 2,
+    "id": "C5",
+    "kind": "appstore",
+    "X": "a2",
+    "Y": "b2"
+  },
+  {
+    "judge": 2,
+    "id": "C6",
+    "kind": "threads",
+    "X": "b1",
+    "Y": "a1"
+  },
+  {
+    "judge": 2,
+    "id": "C7",
+    "kind": "landing",
+    "X": "b2",
+    "Y": "a2"
+  },
+  {
+    "judge": 2,
+    "id": "C8",
+    "kind": "landing",
+    "X": "b1",
+    "Y": "a1"
+  }
+]
