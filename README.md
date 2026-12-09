@@ -18,7 +18,6 @@ ai 관련 실습 레포
 | extract-taste 2차 · 학습 앱 이미지에서 뽑은 모바일 캔버스와 A/B 비교 | [캔버스](https://silqwer.github.io/ai.lab/extract-taste/taste/learning-app/) · [A · 캔버스 없음](https://silqwer.github.io/ai.lab/extract-taste/mobile-a-no-canvas/) · [B · 캔버스 사용](https://silqwer.github.io/ai.lab/extract-taste/mobile-b-with-canvas/) |
 | pixelcore · 솔빛 운하 등불 야시장 (픽셀 이벤트 페이지) · 등불지기 달리기 (원버튼 미니게임) | [이벤트](https://silqwer.github.io/ai.lab/pixelcore/event/) · [게임](https://silqwer.github.io/ai.lab/pixelcore/game/) · [게임 데모](https://silqwer.github.io/ai.lab/pixelcore/game/?demo=1) |
 | pixelcore · 반딧불 파수꾼 (탑다운 서바이버류 픽셀 게임, 모바일 조작) | [플레이](https://silqwer.github.io/ai.lab/pixelcore/warden/) · [데모](https://silqwer.github.io/ai.lab/pixelcore/warden/?demo=1) |
-| promo-skills · 홍보용 Claude 스킬 4종 A/B (랜딩·Threads·인스타·앱스토어 문구 블라인드 심사) | [비교](https://silqwer.github.io/ai.lab/promo-skills/) |
 | nano-banana-parallax · 등대 여름밤 패럴랙스 원페이지, 스킬 없이/스킬 따라 A/B | [비교](https://silqwer.github.io/ai.lab/nano-banana-parallax/) · [A · 스킬 없음](https://silqwer.github.io/ai.lab/nano-banana-parallax/a-no-skill/) · [B · 스킬 사용](https://silqwer.github.io/ai.lab/nano-banana-parallax/b-with-skill/) |
 
 ## 폴더
