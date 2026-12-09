@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nano-banana-parallax A/B</title>
+  <meta name="description" content="구글 nano-banana-parallax 스킬을 쓰고 안 쓰고 만든 패럴랙스 페이지 비교">
+  <style>
+    :root {
+      --bg: #f6f4ef; --fg: #22212a; --muted: #5d5b66; --line: #dcd8cf; --card: #fffdf8;
+      --a: #9a5a2c; --b: #2d5a8a; --good: #2f6b3a; --bad: #9b3328;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #16161b; --fg: #ecebf0; --muted: #a8a6b2; --line: #34333c; --card: #1e1e25;
+        --a: #e0a172; --b: #8bb6e6; --good: #8fd09a; --bad: #f09a8f;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #16161b; --fg: #ecebf0; --muted: #a8a6b2; --line: #34333c; --card: #1e1e25;
+      --a: #e0a172; --b: #8bb6e6; --good: #8fd09a; --bad: #f09a8f;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; word-break: keep-all; overflow-wrap: anywhere; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+    main { max-width: 1040px; margin: 0 auto; padding: 40px 16px 80px; }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.25; margin: 0 0 8px; }
+    h2 { font-size: 1.25rem; margin: 48px 0 12px; }
+    p { margin: 0 0 12px; }
+    .lead { color: var(--muted); max-width: 70ch; }
+    a { color: var(--b); }
+    .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 24px 0; }
+    .links a { display: block; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); text-decoration: none; color: var(--fg); }
+    .links strong { display: block; font-size: 1.05rem; }
+    .links span { color: var(--muted); font-size: .9rem; }
+    .tag-a { color: var(--a); } .tag-b { color: var(--b); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+    table { width: 100%; border-collapse: collapse; font-size: .93rem; min-width: 560px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    th { font-weight: 600; color: var(--muted); }
+    td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .good { color: var(--good); font-weight: 600; } .bad { color: var(--bad); font-weight: 600; }
+    .pairs { display: grid; gap: 24px; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pair figure { margin: 0; }
+    .pair img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); }
+    figcaption { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+    .mobile { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+    .mobile img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); display: block; }
+    .row-label { font-weight: 600; margin: 16px 0 6px; }
+    .note { font-size: .9rem; color: var(--muted); }
+    @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } .mobile { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>nano-banana-parallax: 스킬 없이 vs 스킬 따라</h1>
+  <p class="lead">구글 <a href="https://github.com/google-gemini/demolab/tree/main/skills/nano-banana-parallax">google-gemini/demolab</a> 의 패럴랙스 스킬 실습. 같은 브리프와 같은 레이어 그림 12장을 주고, 에이전트 두 개가 각각 스킬 없이(A) / 스킬을 따라(B) 한 페이지를 만들었다. Gemini API 키가 없어 Nano Banana 3 이미지 생성은 못 했고, 그림은 SVG 로 그린 대체 레이어를 스킬 파이프라인에 태워 썼다.</p>
+
+  <div class="links">
+    <a href="a-no-skill/"><strong class="tag-a">A · 스킬 없이</strong><span>sticky 카드 쌓기 + 요약 카드</span></a>
+    <a href="b-with-skill/"><strong class="tag-b">B · 스킬 따라</strong><span>고정 무대 + 소품 뒤로 숨는 카메라 전환</span></a>
+    <a href="https://github.com/silqwer/ai.lab/blob/main/nano-banana-parallax/brief.md"><strong>공통 브리프</strong><span>가상 행사 「물안개곶 등대 여름밤 개방」</span></a>
+  </div>
+
+  <h2>숫자 (같은 측정기, 실제 스크롤 21지점)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>항목</th><th class="tag-a">A · 스킬 없이</th><th class="tag-b">B · 스킬 따라</th></tr></thead>
+      <tbody>
+        <tr><td>글자 대비 통과 (WCAG 픽셀 검사, 1440x900 + 1366x768)</td><td class="num">516/621 · <span class="bad">83%</span></td><td class="num">296/308 · <span class="good">96%</span></td></tr>
+        <tr><td>커버에서 120px 스크롤할 때 평면별 이동 (배경 / 중경 / 근경)</td><td class="num">2.2 / 2.0 / 3.7px</td><td class="num">5.7 / 6.2 / 18.8px</td></tr>
+        <tr><td>근경 ÷ 배경 속도 (스킬 권장 2~3배)</td><td class="num">1.7배</td><td class="num">3.3배</td></tr>
+        <tr><td>한 화면에 동시에 보이는 4K 레이어 최대 (스킬 권장 6 이하)</td><td class="num">9</td><td class="num">6</td></tr>
+        <tr><td>콘솔 에러 · 실패 요청 (3개 화면 크기)</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td>동작 줄이기 설정 시 레이어 이동</td><td class="num">0 (꺼짐)</td><td class="num">0 (꺼짐)</td></tr>
+        <tr><td>스킬의 qa_capture.mjs</td><td>못 돌림 (QA 훅 없음, 대기 시간 초과)</td><td>39장 캡처 · 대비 14/14 · 오류 0</td></tr>
+        <tr><td>스킬 "피할 것" 목록 위반 (장 번호 02·03, 대시, 순백·순흑, 스크롤 안내, 장 이동 링크)</td><td class="num">장 번호 3 · 대시 1 · #fff/#000 9 · 스크롤 안내 1 · 이동 링크 10</td><td class="num">0</td></tr>
+        <tr><td>맨 위에서 Tab 한 번</td><td>"신청 안내로 바로 가기" (보임)</td><td><span class="bad">아무 데도 안 감</span> (상단 바를 숨기며 inert)</td></tr>
+        <tr><td>만드는 데 든 것 (에이전트)</td><td class="num">16만 토큰 · 도구 23회 · 9.6분</td><td class="num">26만 토큰 · 도구 50회 · 17.6분</td></tr>
+        <tr><td>코드 크기 (HTML+CSS+JS)</td><td class="num">27KB</td><td class="num">36KB</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">B 의 대비 실패 12건은 모두 p=0.10, 0.25 (장면 전환 직전·직후)에서 나왔다. B 가 직접 돌린 qa_capture 는 장면이 멈춘 지점만 재서 여기를 못 봤다. A 실패는 커버 본문, 상단 메뉴, 새벽 장면의 정보 칩에 퍼져 있다.</p>
+
+  <h2>데스크톱 (1440x900) 스크롤 위치별</h2>
+  <div class="pairs">
+    <div class="pair"><figure><img src="compare/a-no-skill/desktop-p000.jpg" alt="A 커버" loading="lazy"><figcaption>A · p=0 커버</figcaption></figure><figure><img src="compare/b-with-skill/desktop-p000.jpg" alt="B 커버" loading="lazy"><figcaption>B · p=0 커버 (제목이 솔가지 뒤에 끼워짐, 상단 바 숨김)</figcaption></figure></div>
+    <div class="pair"><figure><img src="compare/a-no-skill/desktop-p015.jpg" alt="A 전환" loading="lazy"><figcaption>A · p=0.15 다음 장면이 아래서 덮어 올라옴</figcaption></figure><figure><img src="compare/b-with-skill/desktop-p015.jpg" alt="B 전환 직전" loading="lazy"><figcaption>B · p=0.15 커버 끝자락</figcaption></figure></div>
+    <div class="pair"><figure><img src="compare/a-no-skill/desktop-p035.jpg" alt="A 포구" loading="lazy"><figcaption>A · p=0.35 포구</figcaption></figure><figure><img src="compare/b-with-skill/desktop-p035.jpg" alt="B 포구" loading="lazy"><figcaption>B · p=0.35 포구</figcaption></figure></div>
+    <div class="pair"><figure><img src="compare/a-no-skill/desktop-p055.jpg" alt="A 등명실" loading="lazy"><figcaption>A · p=0.55 등명실 (반투명 카드)</figcaption></figure><figure><img src="compare/b-with-skill/desktop-p055.jpg" alt="B 등명실" loading="lazy"><figcaption>B · p=0.55 등명실 (창 너머에 글)</figcaption></figure></div>
+    <div class="pair"><figure><img src="compare/a-no-skill/desktop-p075.jpg" alt="A 새벽" loading="lazy"><figcaption>A · p=0.75 새벽</figcaption></figure><figure><img src="compare/b-with-skill/desktop-p075.jpg" alt="B 새벽 전환" loading="lazy"><figcaption>B · p=0.75 새벽으로 넘어가는 중</figcaption></figure></div>
+    <div class="pair"><figure><img src="compare/a-no-skill/desktop-p100.jpg" alt="A 끝" loading="lazy"><figcaption>A · p=1 그림 없는 요약 카드</figcaption></figure><figure><img src="compare/b-with-skill/desktop-p100.jpg" alt="B 끝" loading="lazy"><figcaption>B · p=1 새벽 장면 위 피날레</figcaption></figure></div>
+  </div>
+
+  <h2>모바일 (390x844)</h2>
+  <p class="row-label tag-a">A</p>
+  <div class="mobile">
+    <img src="compare/a-no-skill/mobile-p000.jpg" alt="A 모바일 0" loading="lazy"><img src="compare/a-no-skill/mobile-p015.jpg" alt="A 모바일 0.15" loading="lazy"><img src="compare/a-no-skill/mobile-p035.jpg" alt="A 모바일 0.35" loading="lazy"><img src="compare/a-no-skill/mobile-p055.jpg" alt="A 모바일 0.55" loading="lazy"><img src="compare/a-no-skill/mobile-p075.jpg" alt="A 모바일 0.75" loading="lazy"><img src="compare/a-no-skill/mobile-p100.jpg" alt="A 모바일 1" loading="lazy">
+  </div>
+  <p class="row-label tag-b">B</p>
+  <div class="mobile">
+    <img src="compare/b-with-skill/mobile-p000.jpg" alt="B 모바일 0" loading="lazy"><img src="compare/b-with-skill/mobile-p015.jpg" alt="B 모바일 0.15" loading="lazy"><img src="compare/b-with-skill/mobile-p035.jpg" alt="B 모바일 0.35" loading="lazy"><img src="compare/b-with-skill/mobile-p055.jpg" alt="B 모바일 0.55" loading="lazy"><img src="compare/b-with-skill/mobile-p075.jpg" alt="B 모바일 0.75" loading="lazy"><img src="compare/b-with-skill/mobile-p100.jpg" alt="B 모바일 1" loading="lazy">
+  </div>
+  <p class="note">A 는 마지막 요약 화면에서 상단 바가 카드 제목 위에 겹친다. 둘 다 가로 넘침은 없다.</p>
+
+  <h2>못 본 것</h2>
+  <p>글이 내세운 핵심인 "Nano Banana 3 의 투명 배경 생성"은 Gemini API 키가 있어야 해서 시험하지 못했다. 여기서 본 것은 스킬의 나머지 절반, 즉 레이어 정리 스크립트·무대 설계 규칙·Playwright 대비 QA 가 결과를 얼마나 바꾸는지다.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>물안개곶 등대 여름밤 개방</title>
+  <meta name="description" content="7월 매주 토요일 밤, 물안개곶 등대가 문을 엽니다. 포구 야식 골목, 등명실 관람, 새벽 일출 산책 안내.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="stage" aria-hidden="true">
+    <div id="frame">
+      <!-- Scene 1: dusk cape (cover) -->
+      <img class="layer" data-layer="s1-scene" src="../assets/layers/s1-scene-3840.webp" width="3840" height="2160" alt="" fetchpriority="high">
+      <img class="layer" data-layer="s1-mid" src="../assets/layers/s1-mid-3840.webp" width="3840" height="2160" alt="" fetchpriority="high">
+      <div class="cover-text" id="cover-text">
+        <h1 class="cover-title" data-qa="cover-title"><span>물안개곶 등대</span><span>여름밤 개방</span></h1>
+        <p class="cover-sub" data-qa="cover-sub">7월 매주 토요일, 밤 8시부터 다음 날 새벽 6시까지 등대 문이 열려 있어요. 포구에서 저녁을 먹고, 등대에 올랐다가, 해 뜨는 걸 보고 돌아가세요.</p>
+      </div>
+      <img class="layer" data-layer="s1-near" src="../assets/layers/s1-near-3840.webp" width="3840" height="2160" alt="" fetchpriority="high">
+
+      <!-- Scene 2: night harbour village -->
+      <img class="layer" data-layer="s2-scene" src="../assets/layers/s2-scene-3840.webp" width="3840" height="2160" alt="">
+      <img class="layer" data-layer="s2-mid" src="../assets/layers/s2-mid-3840.webp" width="3840" height="2160" alt="">
+      <img class="layer" data-layer="s2-near" src="../assets/layers/s2-near-3840.webp" width="3840" height="2160" alt="">
+
+      <!-- Scene 3: lantern room -->
+      <img class="layer" data-layer="s3-scene" src="../assets/layers/s3-scene-3840.webp" width="3840" height="2160" alt="">
+      <img class="layer" data-layer="s3-mid" src="../assets/layers/s3-mid-3840.webp" width="3840" height="2160" alt="">
+      <img class="layer" data-layer="s3-near" src="../assets/layers/s3-near-3840.webp" width="3840" height="2160" alt="">
+
+      <!-- Scene 4: dawn dunes -->
+      <img class="layer" data-layer="s4-scene" src="../assets/layers/s4-scene-3840.webp" width="3840" height="2160" alt="">
+      <img class="layer" data-layer="s4-mid" src="../assets/layers/s4-mid-3840.webp" width="3840" height="2160" alt="">
+      <img class="layer" data-layer="s4-near" src="../assets/layers/s4-near-3840.webp" width="3840" height="2160" alt="">
+    </div>
+  </div>
+
+  <div id="stage-loader" aria-hidden="true"><span class="loader-lamp"></span></div>
+
+  <header id="topbar" class="is-hidden" inert>
+    <a class="brand" href="#top" data-action="top" data-qa="brand">물안개곶 등대</a>
+    <div class="topbar-actions">
+      <button class="btn btn--ghost-dark" type="button" data-dialog="schedule-dialog" data-qa="nav-schedule">일정 보기</button>
+      <button class="btn btn--cream" type="button" data-dialog="apply-dialog" data-qa="nav-apply">관람 신청</button>
+    </div>
+  </header>
+
+  <main id="copy">
+    <section class="beat beat--harbor" data-beat="2" aria-labelledby="harbor-h">
+      <h2 id="harbor-h" data-qa="harbor-headline">등대에 오르기 전, 포구에서 야식부터</h2>
+      <p data-qa="harbor-body">등대 바로 아래 포구 골목에 포장마차가 줄지어 불을 켭니다. 구운 생선이나 따끈한 어묵 국물로 배를 채우고, 불 밝힌 어선들이 들어오는 걸 구경하세요.</p>
+      <ul class="facts">
+        <li><span class="facts-k" data-qa="harbor-k1">운영</span><span class="facts-v" data-qa="harbor-v1">밤 8시~자정</span></li>
+        <li><span class="facts-k" data-qa="harbor-k2">결제</span><span class="facts-v" data-qa="harbor-v2">입장 무료, 음식값은 현장 결제</span></li>
+      </ul>
+    </section>
+
+    <section class="beat beat--lamp" data-beat="3" aria-labelledby="lamp-h">
+      <h2 id="lamp-h" data-qa="lamp-headline">불빛이 바다를 건너가는 걸 바로 옆에서</h2>
+      <p data-qa="lamp-body">등대 꼭대기 등명실에는 한 번에 12명만 올라갑니다. 20분 동안 렌즈 곁에 서서, 빛줄기가 밤바다 위를 돌아 나가는 걸 창 너머로 지켜보세요.</p>
+      <ul class="facts">
+        <li><span class="facts-k" data-qa="lamp-k1">관람</span><span class="facts-v" data-qa="lamp-v1">회차당 12명, 20분</span></li>
+        <li><span class="facts-k" data-qa="lamp-k2">참가비</span><span class="facts-v" data-qa="lamp-v2">5,000원, 사전 신청</span></li>
+      </ul>
+    </section>
+
+    <section class="beat beat--dawn" data-beat="4" aria-labelledby="dawn-h">
+      <h2 id="dawn-h" data-qa="dawn-headline">새벽 5시, 해 뜨는 쪽으로 함께 걸어요</h2>
+      <p data-qa="dawn-body">밤을 보낸 사람들이 등대 앞에 모여 40분 동안 곶 둘레를 걷습니다. 해가 수평선 위로 올라오면 그날 개방이 끝나요.</p>
+      <dl class="plan">
+        <div><dt data-qa="dawn-k1">기간</dt><dd data-qa="dawn-v1">7월 매주 토요일, 밤 8시부터 다음 날 새벽 6시까지</dd></div>
+        <div><dt data-qa="dawn-k2">등명실 관람</dt><dd data-qa="dawn-v2">회차당 12명, 20분, 5,000원, 사전 신청</dd></div>
+        <div><dt data-qa="dawn-k3">포구 야식 골목</dt><dd data-qa="dawn-v3">밤 8시~자정, 현장 결제</dd></div>
+        <div><dt data-qa="dawn-k4">새벽 일출 산책</dt><dd data-qa="dawn-v4">새벽 5시 등대 앞 출발, 40분, 무료</dd></div>
+      </dl>
+      <div class="actions">
+        <button class="btn btn--ink" type="button" data-dialog="apply-dialog" data-qa="dawn-apply">등명실 관람 신청하기</button>
+        <button class="btn btn--line-ink" type="button" data-dialog="schedule-dialog" data-qa="dawn-schedule">전체 일정 보기</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="scroll-track" id="top" aria-hidden="true"></div>
+
+  <dialog id="apply-dialog" class="sheet" aria-labelledby="apply-title">
+    <form method="dialog">
+      <h2 id="apply-title">등명실 관람 신청 안내</h2>
+      <p>등명실은 좁은 계단을 올라야 해서 회차마다 12명까지만 받습니다. 아래 내용을 확인하고 신청해 주세요.</p>
+      <ul>
+        <li>한 회차는 20분이고, 관람료는 1인 5,000원입니다.</li>
+        <li>사전 신청한 분만 등명실에 오를 수 있어요.</li>
+        <li>포구 야식 골목과 새벽 일출 산책은 신청 없이 무료로 참여할 수 있어요.</li>
+      </ul>
+      <p class="sheet-note">이 페이지는 행사 소개용 예시라 실제 신청서는 받지 않아요.</p>
+      <div class="sheet-actions">
+        <button class="btn btn--ink" value="ok" autofocus>확인했어요</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="schedule-dialog" class="sheet" aria-labelledby="schedule-title">
+    <form method="dialog">
+      <h2 id="schedule-title">여름밤 개방 일정</h2>
+      <dl class="sheet-plan">
+        <div><dt>기간</dt><dd>7월 매주 토요일, 밤 8시부터 다음 날 새벽 6시까지</dd></div>
+        <div><dt>포구 야식 골목</dt><dd>밤 8시~자정, 현장 결제</dd></div>
+        <div><dt>등명실 관람</dt><dd>회차당 12명, 20분, 사전 신청, 5,000원</dd></div>
+        <div><dt>새벽 일출 산책</dt><dd>새벽 5시 등대 앞 출발, 40분</dd></div>
+        <div><dt>참가비</dt><dd>등명실 관람 5,000원, 나머지는 모두 무료</dd></div>
+      </dl>
+      <div class="sheet-actions">
+        <button class="btn btn--line-ink" type="button" data-dialog="apply-dialog">관람 신청 안내</button>
+        <button class="btn btn--ink" value="close" autofocus>닫기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
