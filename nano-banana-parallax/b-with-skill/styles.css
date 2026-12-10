@@ -110,7 +110,7 @@ body {
 
 .cover-title {
   position: absolute;
-  left: 21vw;
+  left: 33vw;
   top: 12.5dvh;
   margin: 0;
   font-family: var(--font-display);
@@ -118,7 +118,7 @@ body {
   font-size: clamp(3rem, min(7.4vw, 13dvh), 9.5rem);
   line-height: 1.06;
   letter-spacing: -0.02em;
-  color: var(--ink-light);
+  color: var(--ink-dark);
   white-space: nowrap;
 }
 
@@ -274,6 +274,21 @@ body {
   font-weight: 700;
 }
 
+.facts-v { font-weight: 500; }
+
+/* 실제 그림으로 바꾼 뒤 1366x768 에서 마지막 줄이 붓질 밝은 부분에 걸려 대비가 모자랐다.
+   스킬 규칙대로 상자 끝이 보이지 않게 퍼지는 옅은 radial-gradient 를 깐다. */
+.facts { position: relative; isolation: isolate; }
+
+.facts::before {
+  content: '';
+  position: absolute;
+  inset: -55% -18%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(14, 22, 38, 0.42), rgba(14, 22, 38, 0));
+  pointer-events: none;
+}
+
 .beat--harbor {
   left: calc(var(--fx0) + var(--fw) * 0.52);
   top: calc(var(--fy0) + var(--fh) * 0.145);
@@ -402,6 +417,7 @@ body {
     width: auto;
     bottom: 9dvh;
     font-size: 1rem;
+    color: var(--ink-dark);
   }
 
   #topbar { padding: 16px 5vw 0; }

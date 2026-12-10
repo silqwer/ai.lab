@@ -55,7 +55,7 @@
 <body>
 <main>
   <h1>nano-banana-parallax: 스킬 없이 vs 스킬 따라</h1>
-  <p class="lead">구글 <a href="https://github.com/google-gemini/demolab/tree/main/skills/nano-banana-parallax">google-gemini/demolab</a> 의 패럴랙스 스킬 실습. 같은 브리프와 같은 레이어 그림 12장을 주고, 에이전트 두 개가 각각 스킬 없이(A) / 스킬을 따라(B) 한 페이지를 만들었다. Gemini API 키가 없어 Nano Banana 3 이미지 생성은 못 했고, 그림은 SVG 로 그린 대체 레이어를 스킬 파이프라인에 태워 썼다.</p>
+  <p class="lead">구글 <a href="https://github.com/google-gemini/demolab/tree/main/skills/nano-banana-parallax">google-gemini/demolab</a> 의 패럴랙스 스킬 실습. 같은 브리프와 같은 레이어 그림 12장을 주고, 에이전트 두 개가 각각 스킬 없이(A) / 스킬을 따라(B) 한 페이지를 만들었다. Gemini API 키가 없어 처음엔 SVG 대체 레이어로 쟀고, 지금은 제미나이 앱(Nano Banana)으로 같은 구도의 그림을 받아 바꿔 끼운 상태다. 그림을 바꾼 뒤 B 만 스킬 순서대로 QA 가 통과할 때까지 고쳤다(CSS 세 군데).</p>
 
   <div class="links">
     <a href="a-no-skill/"><strong class="tag-a">A · 스킬 없이</strong><span>sticky 카드 쌓기 + 요약 카드</span></a>
@@ -68,25 +68,26 @@
     <table>
       <thead><tr><th>항목</th><th class="tag-a">A · 스킬 없이</th><th class="tag-b">B · 스킬 따라</th></tr></thead>
       <tbody>
-        <tr><td>글자 대비 통과 (WCAG 픽셀 검사, 1440x900 + 1366x768)</td><td class="num">516/621 · <span class="bad">83%</span></td><td class="num">296/308 · <span class="good">96%</span></td></tr>
+        <tr><td>글자 대비 통과 (WCAG 픽셀 검사, 1440x900 + 1366x768)</td><td class="num">458/621 · <span class="bad">74%</span><br><small>SVG 때 83%</small></td><td class="num">286/308 · <span class="good">93%</span><br><small>SVG 때 96%</small></td></tr>
         <tr><td>커버에서 120px 스크롤할 때 평면별 이동 (배경 / 중경 / 근경)</td><td class="num">2.2 / 2.0 / 3.7px</td><td class="num">5.7 / 6.2 / 18.8px</td></tr>
         <tr><td>근경 ÷ 배경 속도 (스킬 권장 2~3배)</td><td class="num">1.7배</td><td class="num">3.3배</td></tr>
         <tr><td>한 화면에 동시에 보이는 4K 레이어 최대 (스킬 권장 6 이하)</td><td class="num">9</td><td class="num">6</td></tr>
         <tr><td>콘솔 에러 · 실패 요청 (3개 화면 크기)</td><td class="num">0</td><td class="num">0</td></tr>
         <tr><td>동작 줄이기 설정 시 레이어 이동</td><td class="num">0 (꺼짐)</td><td class="num">0 (꺼짐)</td></tr>
-        <tr><td>스킬의 qa_capture.mjs</td><td>못 돌림 (QA 훅 없음, 대기 시간 초과)</td><td>39장 캡처 · 대비 14/14 · 오류 0</td></tr>
+        <tr><td>스킬의 qa_capture.mjs</td><td>못 돌림 (QA 훅 없음, 대기 시간 초과)</td><td>39장 캡처 · 대비 14/14 · 오류 0<br><small>그림 교체 직후 10/14 → CSS 세 군데 고쳐 14/14</small></td></tr>
         <tr><td>스킬 "피할 것" 목록 위반 (장 번호 02·03, 대시, 순백·순흑, 스크롤 안내, 장 이동 링크)</td><td class="num">장 번호 3 · 대시 1 · #fff/#000 9 · 스크롤 안내 1 · 이동 링크 10</td><td class="num">0</td></tr>
         <tr><td>맨 위에서 Tab 한 번</td><td>"신청 안내로 바로 가기" (보임)</td><td><span class="bad">아무 데도 안 감</span> (상단 바를 숨기며 inert)</td></tr>
-        <tr><td>만드는 데 든 것 (에이전트)</td><td class="num">16만 토큰 · 도구 23회 · 9.6분</td><td class="num">26만 토큰 · 도구 50회 · 17.6분</td></tr>
+        <tr><td>만드는 데 든 것 (처음 만든 에이전트)</td><td class="num">16만 토큰 · 도구 23회 · 9.6분</td><td class="num">26만 토큰 · 도구 50회 · 17.6분</td></tr>
         <tr><td>코드 크기 (HTML+CSS+JS)</td><td class="num">27KB</td><td class="num">36KB</td></tr>
+        <tr><td>레이어 12장 용량</td><td class="num" colspan="2">4.1MB (SVG 때 630KB)</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note">B 의 대비 실패 12건은 모두 p=0.10, 0.25 (장면 전환 직전·직후)에서 나왔다. B 가 직접 돌린 qa_capture 는 장면이 멈춘 지점만 재서 여기를 못 봤다. A 실패는 커버 본문, 상단 메뉴, 새벽 장면의 정보 칩에 퍼져 있다.</p>
+  <p class="note">제미나이 노을 하늘이 SVG 보다 훨씬 밝아서 둘 다 대비가 떨어졌다. B 의 남은 실패 22건은 모두 p=0.05~0.25, 커버에서 포구로 넘어가는 중에 나왔다(밝은 하늘 위 상단 바 이름, 반쯤 나타난 포구 글). 스킬 qa_capture 는 장면이 멈춘 지점만 재서 여기를 못 본다. A 실패는 커버 제목·본문·상단 메뉴와 정보 칩에 퍼져 있다.</p>
 
   <h2>데스크톱 (1440x900) 스크롤 위치별</h2>
   <div class="pairs">
-    <div class="pair"><figure><img src="compare/a-no-skill/desktop-p000.jpg" alt="A 커버" loading="lazy"><figcaption>A · p=0 커버</figcaption></figure><figure><img src="compare/b-with-skill/desktop-p000.jpg" alt="B 커버" loading="lazy"><figcaption>B · p=0 커버 (제목이 솔가지 뒤에 끼워짐, 상단 바 숨김)</figcaption></figure></div>
+    <div class="pair"><figure><img src="compare/a-no-skill/desktop-p000.jpg" alt="A 커버" loading="lazy"><figcaption>A · p=0 커버</figcaption></figure><figure><img src="compare/b-with-skill/desktop-p000.jpg" alt="B 커버" loading="lazy"><figcaption>B · p=0 커버 (바위와 솔가지 사이 제목, 상단 바 숨김)</figcaption></figure></div>
     <div class="pair"><figure><img src="compare/a-no-skill/desktop-p015.jpg" alt="A 전환" loading="lazy"><figcaption>A · p=0.15 다음 장면이 아래서 덮어 올라옴</figcaption></figure><figure><img src="compare/b-with-skill/desktop-p015.jpg" alt="B 전환 직전" loading="lazy"><figcaption>B · p=0.15 커버 끝자락</figcaption></figure></div>
     <div class="pair"><figure><img src="compare/a-no-skill/desktop-p035.jpg" alt="A 포구" loading="lazy"><figcaption>A · p=0.35 포구</figcaption></figure><figure><img src="compare/b-with-skill/desktop-p035.jpg" alt="B 포구" loading="lazy"><figcaption>B · p=0.35 포구</figcaption></figure></div>
     <div class="pair"><figure><img src="compare/a-no-skill/desktop-p055.jpg" alt="A 등명실" loading="lazy"><figcaption>A · p=0.55 등명실 (반투명 카드)</figcaption></figure><figure><img src="compare/b-with-skill/desktop-p055.jpg" alt="B 등명실" loading="lazy"><figcaption>B · p=0.55 등명실 (창 너머에 글)</figcaption></figure></div>
@@ -105,8 +106,8 @@
   </div>
   <p class="note">A 는 마지막 요약 화면에서 상단 바가 카드 제목 위에 겹친다. 둘 다 가로 넘침은 없다.</p>
 
-  <h2>못 본 것</h2>
-  <p>글이 내세운 핵심인 "Nano Banana 3 의 투명 배경 생성"은 Gemini API 키가 있어야 해서 시험하지 못했다. 여기서 본 것은 스킬의 나머지 절반, 즉 레이어 정리 스크립트·무대 설계 규칙·Playwright 대비 QA 가 결과를 얼마나 바꾸는지다.</p>
+  <h2>그림은 어떻게 만들었나</h2>
+  <p>스킬의 <code>generate --background transparent</code> 는 API 키가 있어야 해서 못 돌렸다. 대신 제미나이 앱에 <a href="https://github.com/silqwer/ai.lab/blob/main/nano-banana-parallax/gemini/PROMPT.md">프롬프트</a>와 SVG 레이어에서 뽑은 참고 이미지를 주고 12장을 받았다. 앱은 투명 PNG 를 주지 않아서 전경은 자홍색 바탕으로 받았고, 자홍색을 투명으로 빼고 워터마크를 지운 뒤 스킬 파이프라인(<code>export-base</code>·<code>clean-rgba</code>)으로 4K WebP 를 만들었다. API 경로라면 이 손질은 대부분 필요 없을 텐데, 그건 확인하지 못했다.</p>
 </main>
 </body>
 </html>

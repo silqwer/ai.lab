@@ -29,4 +29,4 @@ ai 관련 실습 레포
 - [music-game/](music-game/) · 유튜브 링크로 플레이하는 리듬게임 시험판 (4키 A·B, 원버튼 C·D) (조사: [docs/research/](docs/research/))
 - [extract-taste/](extract-taste/) · 화면 하나에서 디자인 규칙 캔버스를 뽑는 스킬 실습 (shadcn dashboard-01 → 관리자 설정 화면 A/B, 학습 앱 이미지 → 모바일 설정 화면 A/B, 계산된 CSS 토큰 비교)
 - [pixelcore/](pixelcore/) · 이미지 생성 없이 코드로 조명된 픽셀 아트를 만드는 스킬 실습 (가상 이벤트 페이지 8초 루프 히어로, 원버튼 미니게임, 탑다운 서바이버류 게임)
-- [nano-banana-parallax/](nano-banana-parallax/) · 구글 2.5D 패럴랙스 스킬 실습 (Nano Banana 3 생성은 API 키가 없어 대체 레이어로, 레이어 스크립트·무대 규칙·대비 QA 효과를 A/B 측정)
+- [nano-banana-parallax/](nano-banana-parallax/) · 구글 2.5D 패럴랙스 스킬 실습 (API 키가 없어 레이어는 제미나이 앱 그림으로, 레이어 스크립트·무대 규칙·대비 QA 효과를 A/B 측정)
