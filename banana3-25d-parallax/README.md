@@ -13,7 +13,7 @@
 | 결과물 | 보기 |
 |---|---|
 | 영상 3개 모아 보기 | [페이지](https://silqwer.github.io/ai.lab/banana3-25d-parallax/) |
-| 엔진 정비소 (제미나이 앱 레이어 4장) | [MP4](engine/engine-parallax-60fps.mp4) · [검수 4장](engine/engine-keyframes.jpg) · [레이어 합성](engine/engine-layers.jpg) |
+| 엔진 정비소 (제미나이 앱 레이어 4장) | [MP4](engine/engine-parallax-60fps.mp4) · [GIF 640px·12fps](engine/engine-parallax.gif) · [검수 4장](engine/engine-keyframes.jpg) · [레이어 합성](engine/engine-layers.jpg) |
 | 등대 장면 1·3 (지난 실습 레이어) | [장면 1](render-test/s1-parallax-60fps.mp4) · [장면 3](render-test/s3-parallax-60fps.mp4) |
 
 ## 결론
