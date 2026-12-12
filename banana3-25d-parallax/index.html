@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>banana3-25d-parallax 실습</title>
+  <meta name="description" content="그림 레이어로 60fps 2.5D 패럴랙스 영상을 만드는 banana3-25d-parallax 스킬 실습">
+  <style>
+    :root { --bg: #f6f4ef; --fg: #22212a; --muted: #5d5b66; --line: #dcd8cf; --card: #fffdf8; --link: #2d5a8a; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #16161b; --fg: #ecebf0; --muted: #a8a6b2; --line: #34333c; --card: #1e1e25; --link: #8bb6e6; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; word-break: keep-all; overflow-wrap: anywhere; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+    main { max-width: 1040px; margin: 0 auto; padding: 40px 16px 80px; }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.25; margin: 0 0 8px; }
+    h2 { font-size: 1.25rem; margin: 48px 0 12px; }
+    p { margin: 0 0 12px; }
+    .lead { color: var(--muted); max-width: 70ch; }
+    a { color: var(--link); }
+    figure { margin: 0 0 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; }
+    video, figure img { display: block; width: 100%; height: auto; background: #000; }
+    figcaption { padding: 12px 16px; color: var(--muted); font-size: .93rem; }
+    ul { padding-left: 1.2em; }
+    li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>그림 레이어로 만든 60fps 2.5D 영상</h1>
+  <p class="lead">
+    <a href="https://github.com/maobao-ai/banana3-25d-parallax">banana3-25d-parallax</a> 스킬의 렌더러를 고치지 않고 돌려 만든 영상이다.
+    스킬의 레이어 분리 단계(Antigravity 의 Nano Banana 3)는 쓰지 못했고, 레이어는 제미나이 앱에서 따로 받았다.
+    자세한 과정과 측정은 <a href="https://github.com/silqwer/ai.lab/tree/main/banana3-25d-parallax">README</a> 에 있다.
+  </p>
+
+  <h2>엔진 정비소 · 레이어 4장</h2>
+  <figure>
+    <video src="engine/engine-parallax-60fps.mp4" autoplay muted loop playsinline controls></video>
+    <figcaption>배경판(z 2400) · 엔진(z 1500) · 작업등(z 1150, 2° 진자) · 작업대(z 850). 8초 루프, 1920x1080, 60fps.</figcaption>
+  </figure>
+  <figure>
+    <img src="engine/engine-layers.jpg" alt="엔진 정비소 레이어 4장과 다시 합친 그림" loading="lazy">
+    <figcaption>스킬의 verify_layers.py 가 만든 레이어 확인 이미지. 엔진 아래 바닥 그림자가 없어 스탠드가 살짝 떠 보인다.</figcaption>
+  </figure>
+
+  <h2>등대 · 지난 실습 레이어 3장</h2>
+  <figure>
+    <video src="render-test/s1-parallax-60fps.mp4" autoplay muted loop playsinline controls></video>
+    <figcaption>장면 1 · 해 질 녘 곶. 배경 · 바위 · 솔가지.</figcaption>
+  </figure>
+  <figure>
+    <video src="render-test/s3-parallax-60fps.mp4" autoplay muted loop playsinline controls></video>
+    <figcaption>장면 3 · 등명기와 창틀, 스킬의 별 효과(stars). 가까운 창틀은 4초쯤 화면 밖으로 크게 밀려난다.</figcaption>
+  </figure>
+
+  <h2>정리</h2>
+  <ul>
+    <li>렌더는 글 그대로다. 세 영상 모두 60fps · 480프레임, 끝과 처음이 끊김 없이 이어지고 검은 테두리가 없다.</li>
+    <li>매 프레임을 새로 그리지 않고 같은 그림을 원근으로 움직이므로 화풍이 무너지지 않는다.</li>
+    <li>"그림 한 장을 깔끔하게 나눈다"는 핵심 주장은 아직 확인하지 못했다. 품질 문제는 전부 레이어를 따로 받은 데서 나왔다.</li>
+  </ul>
+</main>
+</body>
+</html>

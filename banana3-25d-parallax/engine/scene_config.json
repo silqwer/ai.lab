@@ -1,0 +1,8 @@
+{"width":1920,"height":1080,"fps":60,"duration":8.0,"focal_length":1400.0,"base_zoom":1.14,"vignette":0.15,
+ "camera":{"amp_x":44.0,"amp_y":14.0,"dolly_z":68.0,"yaw_deg":-1.55,"pitch_deg":0.55},
+ "fx":{"type":"none"},
+ "layers":[
+  {"file":"L1.png","z":2400,"blur_sigma":1.0},
+  {"file":"L2.png","z":1500},
+  {"file":"L3.png","z":1150,"motion":{"rot_deg":2.0,"rot_freq":2.0,"rot_pivot":[0.4975,0.0]}},
+  {"file":"L4.png","z":850}]}
