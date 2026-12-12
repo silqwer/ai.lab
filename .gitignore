@@ -170,3 +170,6 @@ pixelcore/*/src/engine/
 pixelcore/*/src/.t0
 pixelcore/*/src/shots/*
 !pixelcore/*/src/shots/LOG.md
+
+# blender-scene: .blend 는 build_scene.py 로 다시 만들 수 있어서 뺀다
+blender-scene/renders/**/*.blend

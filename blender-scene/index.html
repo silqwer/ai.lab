@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>프로필 캐릭터 달리기 장면 · Blender 4단계 워크플로 실습</title>
+  <meta name="description" content="캐릭터 시트에서 3D 캐릭터, 회색 맵, 룩 통일까지. 힉스필드 없이 Claude와 Blender 스크립트로 따라 해 본 기록">
+  <style>
+    :root {
+      --bg: #f6f4ef; --fg: #22212a; --muted: #5d5b66; --line: #dcd8cf; --card: #fffdf8;
+      --accent: #3d6b2f; --warn: #9b5a1f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16161b; --fg: #ecebf0; --muted: #a8a6b2; --line: #34333c; --card: #1e1e25;
+        --accent: #9fd08a; --warn: #f0b27a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; word-break: keep-all; overflow-wrap: anywhere; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+    main { max-width: 1040px; margin: 0 auto; padding: 40px 16px 80px; }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.25; margin: 0 0 10px; }
+    h2 { font-size: 1.25rem; margin: 48px 0 12px; }
+    p { margin: 0 0 12px; }
+    .lead { color: var(--muted); max-width: 70ch; }
+    .note { border-left: 4px solid var(--warn); background: var(--card); padding: 12px 16px; border-radius: 6px; max-width: 75ch; }
+    video, img { width: 100%; display: block; border-radius: 10px; background: #000; }
+    figure { margin: 0; }
+    figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+    .hero-video { margin: 24px 0 8px; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+    .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+    .trio img, .sheet img { background: var(--card); }
+    @media (max-width: 720px) { .pair, .trio { grid-template-columns: 1fr; } }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: .9rem; color: var(--muted); font-weight: 600; }
+    td:first-child { white-space: nowrap; font-weight: 600; }
+    code { font-size: .9em; }
+    ul { padding-left: 1.2em; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>내 프로필 캐릭터가 이끼 낀 돌길을 달린다</h1>
+  <p class="lead">Threads에서 "캐릭터 시트만 주면 Claude로 4단계 만에 게임 장면이 된다"는 글을 보고 따라 해 봤다. 원 글은 여우 캐릭터에 마지막 단계를 힉스필드 HappyWan 영상 모델로 마무리했다. 여기서는 내 프로필 일러스트로 바꾸고, <strong>힉스필드 없이</strong> Blender 렌더까지만 했다.</p>
+
+  <figure class="hero-video">
+    <video src="renders/look.mp4" poster="renders/look_f001.png" controls muted loop playsinline autoplay></video>
+    <figcaption>최종 · 룩을 입힌 8초 달리기 (Blender 3.0 EEVEE, 1280×720)</figcaption>
+  </figure>
+
+  <p class="note">원 글의 완성 장면처럼 사실적인 질감과 자연스러운 움직임은 4단계 영상 모델이 그린 결과다. 이 페이지는 그 단계를 빼고 Blender에서 멈춘 버전이라, 게임 엔진 같은 로우폴리 화면이 최종본이다.</p>
+
+  <h2>무엇을 했나</h2>
+  <table>
+    <tr><th>단계</th><th>원 글</th><th>여기서 한 일</th></tr>
+    <tr><td>0. 캐릭터 시트</td><td>여우 캐릭터 시트</td><td>프로필 일러스트를 제미나이 앱에 넣어 정면·측면·후면 3면도를 뽑았다</td></tr>
+    <tr><td>1. 3D 캐릭터</td><td>Blender에서 3D로</td><td>3면도 정면에 색을 입혀 Hunyuan3D-2.1(Hugging Face 공개 Space)로 형태를 만들고, 색칠·뼈대·달리기 동작은 Claude가 Blender Python 스크립트로 넣었다 (Mixamo 없이)</td></tr>
+    <tr><td>2. 회색 맵</td><td>텍스처 없이 동선 맞추기</td><td>돌길·무너진 담·바위·나무·아치를 깔고, 뒤에서 따라가는 카메라로 8초 동선을 맞췄다</td></tr>
+    <tr><td>3. 룩 통일</td><td>초록 이끼, 따뜻한 햇살, 오래된 돌길</td><td>같은 씬과 카메라에 이끼 낀 돌 재질, 낮은 주황빛 햇살, 따뜻한 안개를 입혔다</td></tr>
+    <tr><td>4. 장면 완성</td><td>힉스필드 HappyWan</td><td><strong>하지 않았다.</strong> 힉스필드 계정이 없어서 3단계 렌더로 마무리</td></tr>
+  </table>
+
+  <h2>회색 미리보기 → 룩</h2>
+  <p>두 영상은 같은 키프레임(캐릭터 위치, 달리기 동작, 카메라)을 쓴다. 회색 단계에서 맞춘 동선이 최종까지 그대로 간다는 원 글의 요점은 그대로 재현된다.</p>
+  <div class="pair">
+    <figure><video src="renders/grey.mp4" poster="renders/grey_f001.png" controls muted loop playsinline preload="none"></video><figcaption>2단계 · 회색 맵 (Workbench)</figcaption></figure>
+    <figure><video src="renders/look.mp4" poster="renders/look_f001.png" controls muted loop playsinline preload="none"></video><figcaption>3단계 · 룩 통일 (EEVEE)</figcaption></figure>
+  </div>
+
+  <h2>캐릭터: 시트 → 3D</h2>
+  <figure class="sheet"><img src="reference/character-sheet.png" alt="프로필 일러스트로 만든 흑백 3면도" loading="lazy"><figcaption>제미나이 앱으로 만든 3면도 (흑백 선화)</figcaption></figure>
+  <div class="trio">
+    <figure><img src="renders/look_hero_front.png" alt="3D 캐릭터 정면" loading="lazy"><figcaption>정면</figcaption></figure>
+    <figure><img src="renders/look_hero_side.png" alt="3D 캐릭터 측면" loading="lazy"><figcaption>측면</figcaption></figure>
+    <figure><img src="renders/look_hero_back.png" alt="3D 캐릭터 후면" loading="lazy"><figcaption>후면</figcaption></figure>
+  </div>
+
+  <h2>처음엔 도형으로 조립했다</h2>
+  <p>첫 시도는 Claude가 구·원기둥·원뿔만으로 캐릭터를 조립했다. 무릎과 팔꿈치가 없어 장난감처럼 뻣뻣했다. "원 글이랑 많이 다르지 않냐"는 말에 형태를 이미지→3D 모델로 바꿨다.</p>
+  <div class="pair">
+    <figure><video src="renders/toy/look.mp4" poster="renders/toy/look_hero_front.png" controls muted loop playsinline preload="none"></video><figcaption>1차 · 도형 조합 캐릭터</figcaption></figure>
+    <figure><video src="renders/look.mp4" poster="renders/look_hero_front.png" controls muted loop playsinline preload="none"></video><figcaption>2차 · Hunyuan3D 형태 + 스크립트 뼈대</figcaption></figure>
+  </div>
+
+  <h2>해 보니</h2>
+  <ul>
+    <li>"코딩 몰라도 4단계면 끝"은 반만 맞다. 프롬프트로 지시만 했지만, Claude가 쓴 Blender 스크립트는 600줄이 넘는다.</li>
+    <li>완성도의 큰 몫은 4단계 영상 모델과 3D 형태 생성 도구가 낸다. Blender 단계는 동선과 구도를 고정하는 뼈대 역할이다.</li>
+    <li>3면도를 그대로 덧씌우면 옆모습의 눈이 볼에 번지는 식으로 얼룩이 생겨서, 부위별 단색 칠하기로 바꿨다.</li>
+    <li>Hunyuan3D 무료 Space는 텍스처까지 만드는 모드가 GPU 시간 한도에 걸려 형태만 받았다.</li>
+  </ul>
+
+  <p><a href="https://github.com/silqwer/ai.lab/tree/main/blender-scene">스크립트와 README 보기</a></p>
+</main>
+</body>
+</html>

@@ -18,6 +18,7 @@ ai 관련 실습 레포
 | extract-taste 2차 · 학습 앱 이미지에서 뽑은 모바일 캔버스와 A/B 비교 | [캔버스](https://silqwer.github.io/ai.lab/extract-taste/taste/learning-app/) · [A · 캔버스 없음](https://silqwer.github.io/ai.lab/extract-taste/mobile-a-no-canvas/) · [B · 캔버스 사용](https://silqwer.github.io/ai.lab/extract-taste/mobile-b-with-canvas/) |
 | pixelcore · 솔빛 운하 등불 야시장 (픽셀 이벤트 페이지) · 등불지기 달리기 (원버튼 미니게임) | [이벤트](https://silqwer.github.io/ai.lab/pixelcore/event/) · [게임](https://silqwer.github.io/ai.lab/pixelcore/game/) · [게임 데모](https://silqwer.github.io/ai.lab/pixelcore/game/?demo=1) |
 | pixelcore · 반딧불 파수꾼 (탑다운 서바이버류 픽셀 게임, 모바일 조작) | [플레이](https://silqwer.github.io/ai.lab/pixelcore/warden/) · [데모](https://silqwer.github.io/ai.lab/pixelcore/warden/?demo=1) |
+| blender-scene · 프로필 캐릭터가 이끼 낀 돌길을 달리는 장면 (Threads 4단계 워크플로, 힉스필드 없이) | [보기](https://silqwer.github.io/ai.lab/blender-scene/) |
 | nano-banana-parallax · 등대 여름밤 패럴랙스 원페이지, 스킬 없이/스킬 따라 A/B | [비교](https://silqwer.github.io/ai.lab/nano-banana-parallax/) · [A · 스킬 없음](https://silqwer.github.io/ai.lab/nano-banana-parallax/a-no-skill/) · [B · 스킬 사용](https://silqwer.github.io/ai.lab/nano-banana-parallax/b-with-skill/) |
 | banana3-25d-parallax · 그림 레이어로 만든 60fps 2.5D 영상 (엔진 정비소·등대) | [보기](https://silqwer.github.io/ai.lab/banana3-25d-parallax/) |
 
@@ -30,5 +31,6 @@ ai 관련 실습 레포
 - [music-game/](music-game/) · 유튜브 링크로 플레이하는 리듬게임 시험판 (4키 A·B, 원버튼 C·D) (조사: [docs/research/](docs/research/))
 - [extract-taste/](extract-taste/) · 화면 하나에서 디자인 규칙 캔버스를 뽑는 스킬 실습 (shadcn dashboard-01 → 관리자 설정 화면 A/B, 학습 앱 이미지 → 모바일 설정 화면 A/B, 계산된 CSS 토큰 비교)
 - [pixelcore/](pixelcore/) · 이미지 생성 없이 코드로 조명된 픽셀 아트를 만드는 스킬 실습 (가상 이벤트 페이지 8초 루프 히어로, 원버튼 미니게임, 탑다운 서바이버류 게임)
+- [blender-scene/](blender-scene/) · 프로필 캐릭터 시트 → Hunyuan3D 형태 + Blender 스크립트 색·뼈대 → 회색 맵·룩 통일 달리기 영상 (Threads 4단계 워크플로 실습, HappyWan 단계 없이 Blender 렌더로 마무리)
 - [nano-banana-parallax/](nano-banana-parallax/) · 구글 2.5D 패럴랙스 스킬 실습 (API 키가 없어 레이어는 제미나이 앱 그림으로, 레이어 스크립트·무대 규칙·대비 QA 효과를 A/B 측정)
 - [banana3-25d-parallax/](banana3-25d-parallax/) · 그림 레이어로 60fps 2.5D 패럴랙스 영상을 만드는 스킬 실습 (렌더러는 그대로, 레이어 분리는 Antigravity 대신 제미나이 앱 그림으로)
