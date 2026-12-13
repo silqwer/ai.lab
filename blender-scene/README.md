@@ -1,6 +1,6 @@
 # blender-scene · 프로필 캐릭터가 이끼 낀 돌길을 달리는 장면
 
-Threads에서 본 "캐릭터 시트 → Blender 3D → 회색 맵 동선 → 룩 통일 → HappyWan 장면 완성" 4단계 워크플로를 따라 해 본 실습이다.
+[Threads에서 본](https://www.threads.com/@ore_archive_/post/DgwzUjUEk1D) "캐릭터 시트 → Blender 3D → 회색 맵 동선 → 룩 통일 → HappyWan 장면 완성" 4단계 워크플로를 따라 해 본 실습이다.
 원 게시물은 여우 캐릭터였지만 여기서는 내 프로필 일러스트로 바꿨다. 힉스필드(HappyWan)는 쓰지 않고, 3단계의 Blender 렌더를 최종본으로 삼았다.
 
 ## 단계별 결과
