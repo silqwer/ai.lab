@@ -21,6 +21,7 @@ ai 관련 실습 레포
 | blender-scene · 프로필 캐릭터가 이끼 낀 돌길을 달리는 장면 (Threads 4단계 워크플로, 힉스필드 없이) | [보기](https://silqwer.github.io/ai.lab/blender-scene/) |
 | nano-banana-parallax · 등대 여름밤 패럴랙스 원페이지, 스킬 없이/스킬 따라 A/B | [비교](https://silqwer.github.io/ai.lab/nano-banana-parallax/) · [A · 스킬 없음](https://silqwer.github.io/ai.lab/nano-banana-parallax/a-no-skill/) · [B · 스킬 사용](https://silqwer.github.io/ai.lab/nano-banana-parallax/b-with-skill/) |
 | banana3-25d-parallax · 그림 레이어로 만든 60fps 2.5D 영상 (엔진 정비소·등대) | [보기](https://silqwer.github.io/ai.lab/banana3-25d-parallax/) |
+| faceless-shorts · 자동차 3대를 부품 2,163개로 쪼갠 날 (얼굴 없는 역사 쇼츠 EP.1, 49초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/parts-history/) · [프롬프트](faceless-shorts/PROMPT.md) |
 
 ## 폴더
 - [anatomy/](anatomy/) · 기술 개념을 움직이는 아이소메트릭 기계로 설명하는 스킬 실습
@@ -34,3 +35,4 @@ ai 관련 실습 레포
 - [blender-scene/](blender-scene/) · 프로필 캐릭터 시트 → Hunyuan3D 형태 + Blender 스크립트 색·뼈대 → 회색 맵·룩 통일 달리기 영상 (Threads 4단계 워크플로 실습, HappyWan 단계 없이 Blender 렌더로 마무리)
 - [nano-banana-parallax/](nano-banana-parallax/) · 구글 2.5D 패럴랙스 스킬 실습 (API 키가 없어 레이어는 제미나이 앱 그림으로, 레이어 스크립트·무대 규칙·대비 QA 효과를 A/B 측정)
 - [banana3-25d-parallax/](banana3-25d-parallax/) · 그림 레이어로 60fps 2.5D 패럴랙스 영상을 만드는 스킬 실습 (렌더러는 그대로, 레이어 분리는 Antigravity 대신 제미나이 앱 그림으로)
+- [faceless-shorts/](faceless-shorts/) · 쓰레드에서 본 "얼굴 없는 AI 역사 쇼츠" 형식을 회사 소재로 따라 한 실습 (1908년 캐딜락 호환 부품 시험 → 차대번호 → 파츠핏, 캔버스 선 그림 + 브라우저 녹화)

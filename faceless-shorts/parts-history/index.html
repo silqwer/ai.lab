@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자동차 3대를 부품 2,163개로 쪼갠 날 · 얼굴 없는 역사 쇼츠</title>
+<meta name="description" content="1908년 캐딜락 호환 부품 시험부터 17자리 차대번호, 그리고 내 차에 맞는 부품 찾기까지. 49초 세로 쇼츠를 캔버스 코드로 그렸다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #15120f; --paper: #efe4cc; --dim: rgba(239,228,204,.6); --amber: #f2a33a; --rule: rgba(239,228,204,.16); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0d0b09; color: var(--paper); font: 15px/1.6 "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .wrap { display: grid; grid-template-columns: auto minmax(280px, 420px); gap: 36px; justify-content: center; align-items: start; padding: 28px 20px 48px; }
+  .stage { position: sticky; top: 20px; height: calc(100vh - 56px); max-height: 1000px; aspect-ratio: 9 / 16; }
+  canvas { width: 100%; height: 100%; display: block; background: var(--ink); border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.6); cursor: pointer; }
+  .kicker { margin: 8px 0 0; color: var(--amber); font-weight: 800; letter-spacing: .08em; font-size: 12px; }
+  h1 { margin: 6px 0 6px; font-size: 26px; line-height: 1.3; }
+  .lede { margin: 0 0 18px; color: var(--dim); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  button { font: inherit; font-weight: 700; color: var(--ink); background: var(--paper); border: 0; border-radius: 10px; padding: 9px 14px; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1.5px var(--rule); }
+  button.on { background: var(--amber); }
+  button:disabled { opacity: .5; cursor: wait; }
+  .time { font-variant-numeric: tabular-nums; color: var(--dim); font-size: 13px; }
+  ol { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+  li { padding: 10px 6px; border-bottom: 1px solid var(--rule); cursor: pointer; display: grid; grid-template-columns: 44px 1fr; gap: 6px; }
+  li:hover { background: rgba(239,228,204,.04); }
+  li.cur { background: rgba(242,163,58,.1); }
+  li .ts { color: var(--amber); font-variant-numeric: tabular-nums; font-size: 13px; padding-top: 1px; }
+  li b { color: var(--amber); font-weight: 800; }
+  .note { margin-top: 18px; color: var(--dim); font-size: 13px; }
+  .note a { color: var(--paper); text-decoration-color: var(--amber); text-underline-offset: 3px; }
+  #status { min-height: 1.6em; color: var(--amber); font-size: 13px; }
+  @media (max-width: 820px) {
+    .wrap { grid-template-columns: 1fr; padding: 12px 12px 40px; gap: 18px; }
+    .stage { position: static; height: auto; width: min(100%, 440px); margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage"><canvas id="cv" width="1080" height="1920" aria-label="쇼츠 영상 캔버스"></canvas></div>
+  <aside>
+    <p class="kicker">FACELESS HISTORY SHORTS · EP.1</p>
+    <h1>자동차 3대를 부품 2,163개로 쪼갠 날</h1>
+    <p class="lede">얼굴 없이 자막과 선 그림만으로 가는 49초 세로 쇼츠. 1908년 호환 부품 시험에서 시작해 "내 차에 맞는 부품 찾기"로 끝난다.</p>
+    <div class="row">
+      <button id="play">▶ 재생</button>
+      <button id="restart" class="ghost">처음부터</button>
+      <button id="voice" class="ghost" aria-pressed="false">내레이션 꺼짐</button>
+    </div>
+    <div class="row">
+      <button id="rec" class="ghost">영상 파일로 저장 (49초 실시간 녹화)</button>
+    </div>
+    <div class="time" id="time">0.0 / 49.0초</div>
+    <div id="status" role="status"></div>
+    <ol id="list"></ol>
+    <p class="note">내레이션은 브라우저 음성(ko-KR)이라 녹화 파일에는 소리가 들어가지 않는다. 저장한 영상에 목소리나 배경음은 편집 앱에서 얹는다. 대본, 출처, 만든 방법: <a href="https://github.com/silqwer/ai.lab/tree/main/faceless-shorts">faceless-shorts</a> · 사용한 프롬프트: <a href="https://github.com/silqwer/ai.lab/blob/main/faceless-shorts/PROMPT.md">PROMPT.md</a></p>
+  </aside>
+</div>
+<script src="shorts.js"></script>
+<script>
+(() => {
+  const { DUR, SCENES, draw, sceneAt } = window.Shorts;
+  const cv = document.getElementById("cv"), c = cv.getContext("2d");
+  const $ = (id) => document.getElementById(id);
+  let t = 0, playing = false, startAt = 0, voice = false, lastScene = -1, recorder = null;
+
+  // 장면 목록
+  SCENES.forEach((s, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="ts">${s.t0}초</span><span>${s.cap.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</span>`;
+    li.onclick = () => { if (recorder) return; seek(s.t0 + 0.001); if (!playing) render(); };
+    $("list").appendChild(li);
+  });
+
+  function render() {
+    draw(c, t);
+    $("time").textContent = `${t.toFixed(1)} / ${DUR.toFixed(1)}초`;
+    const i = sceneAt(t);
+    document.querySelectorAll("#list li").forEach((li, k) => li.classList.toggle("cur", k === i));
+    if (playing && i !== lastScene) { lastScene = i; speak(i); }
+  }
+  function speak(i) {
+    if (!voice || !("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(SCENES[i].say);
+    u.lang = "ko-KR"; u.rate = 1.12;
+    const v = speechSynthesis.getVoices().find((v) => v.lang && v.lang.startsWith("ko"));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  }
+  function seek(nt) { t = Math.max(0, Math.min(DUR, nt)); startAt = performance.now() - t * 1000; lastScene = -1; if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+  function play() { if (t >= DUR - 0.01) seek(0); startAt = performance.now() - t * 1000; playing = true; lastScene = -1; $("play").textContent = "❚❚ 일시정지"; requestAnimationFrame(loop); }
+  function pause() { playing = false; $("play").textContent = "▶ 재생"; if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+  function loop(now) {
+    if (!playing) return;
+    t = (now - startAt) / 1000;
+    if (t >= DUR) { t = DUR; render(); pause(); if (recorder) recorder.stop(); return; }
+    render(); requestAnimationFrame(loop);
+  }
+
+  $("play").onclick = () => (playing ? pause() : play());
+  cv.onclick = () => { if (!recorder) (playing ? pause() : play()); };
+  $("restart").onclick = () => { if (recorder) return; seek(0); render(); play(); };
+  $("voice").onclick = () => { voice = !voice; $("voice").textContent = voice ? "내레이션 켜짐" : "내레이션 꺼짐"; $("voice").classList.toggle("on", voice); $("voice").setAttribute("aria-pressed", String(voice)); if (!voice && "speechSynthesis" in window) speechSynthesis.cancel(); };
+
+  // 녹화: 캔버스를 그대로 MediaRecorder에 흘린다
+  $("rec").onclick = () => {
+    if (recorder || !window.MediaRecorder || !cv.captureStream) { $("status").textContent = "이 브라우저는 캔버스 녹화를 지원하지 않아요."; return; }
+    const types = ["video/mp4;codecs=avc1.640028", "video/mp4", "video/webm;codecs=vp9", "video/webm"];
+    const type = types.find((m) => MediaRecorder.isTypeSupported(m)) || "";
+    const ext = type.startsWith("video/mp4") ? "mp4" : "webm", chunks = [];
+    recorder = new MediaRecorder(cv.captureStream(30), { mimeType: type, videoBitsPerSecond: 12_000_000 });
+    recorder.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+    recorder.onstop = () => {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(chunks, { type: type || "video/webm" }));
+      a.download = `parts-history-ep1.${ext}`; a.click();
+      $("status").textContent = `저장했어요: parts-history-ep1.${ext}`; recorder = null;
+      ["rec", "restart", "play"].forEach((id) => ($(id).disabled = false));
+    };
+    pause(); seek(0); render();
+    ["rec", "restart", "play"].forEach((id) => ($(id).disabled = true));
+    $("status").textContent = `녹화 중 (${ext.toUpperCase()}) · 탭을 닫거나 다른 탭으로 옮기지 마세요`;
+    recorder.start(1000); play();
+  };
+
+  // ?t=초 → 그 순간에서 멈춘 화면 (썸네일·검수용). window.__seek 도 같은 일을 한다.
+  window.__seek = (s) => { pause(); seek(s); render(); };
+  const q = new URLSearchParams(location.search), qt = parseFloat(q.get("t"));
+  const fonts = ["900 100px 'Noto Sans KR'", "800 60px 'Noto Sans KR'", "700 40px 'Noto Sans KR'", "900 100px 'Noto Serif KR'", "700 40px 'Noto Serif KR'"];
+  Promise.all(fonts.map((f) => document.fonts.load(f, "가1A"))).catch(() => {}).then(() => {
+    window.__ready = true;
+    if (Number.isFinite(qt)) { seek(qt); render(); } else { seek(0.0); render(); }
+  });
+})();
+</script>
+</body>
+</html>
