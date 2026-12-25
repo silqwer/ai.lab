@@ -22,6 +22,7 @@ ai 관련 실습 레포
 | nano-banana-parallax · 등대 여름밤 패럴랙스 원페이지, 스킬 없이/스킬 따라 A/B | [비교](https://silqwer.github.io/ai.lab/nano-banana-parallax/) · [A · 스킬 없음](https://silqwer.github.io/ai.lab/nano-banana-parallax/a-no-skill/) · [B · 스킬 사용](https://silqwer.github.io/ai.lab/nano-banana-parallax/b-with-skill/) |
 | banana3-25d-parallax · 그림 레이어로 만든 60fps 2.5D 영상 (엔진 정비소·등대) | [보기](https://silqwer.github.io/ai.lab/banana3-25d-parallax/) |
 | faceless-shorts · 자동차 3대를 부품 2,163개로 쪼갠 날 (얼굴 없는 역사 쇼츠 EP.1, 49초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/parts-history/) · [프롬프트](faceless-shorts/PROMPT.md) |
+| faceless-shorts · 차대번호에 절대 안 쓰는 알파벳 3개 (얼굴 없는 역사 쇼츠 EP.2, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/vin-history/) |
 
 ## 폴더
 - [anatomy/](anatomy/) · 기술 개념을 움직이는 아이소메트릭 기계로 설명하는 스킬 실습
