@@ -24,6 +24,9 @@ ai 관련 실습 레포
 | faceless-shorts · 자동차 3대를 부품 2,163개로 쪼갠 날 (얼굴 없는 역사 쇼츠 EP.1, 49초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/parts-history/) · [프롬프트](faceless-shorts/PROMPT.md) |
 | faceless-shorts · 차대번호에 절대 안 쓰는 알파벳 3개 (얼굴 없는 역사 쇼츠 EP.2, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/vin-history/) |
 | faceless-shorts · 남편 몰래 차를 끌고 나간 여자 (얼굴 없는 역사 쇼츠 EP.3, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/brake-history/) |
+| faceless-shorts · 지프 부품으로 만든 첫 국산차 (얼굴 없는 역사 쇼츠 EP.4, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/sibal-history/) |
+| faceless-shorts · 택시로 150만 km를 달린 조랑말 (얼굴 없는 역사 쇼츠 EP.5, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/pony-history/) |
+| faceless-shorts · 설계만 288번 고친 엔진 (얼굴 없는 역사 쇼츠 EP.6, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/engine-history/) |
 
 ## 폴더
 - [anatomy/](anatomy/) · 기술 개념을 움직이는 아이소메트릭 기계로 설명하는 스킬 실습
