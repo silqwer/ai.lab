@@ -141,7 +141,7 @@
       label(c, series, 90, 168, 34, DIM, 700, "left");
       filmTexture(c, t);
     }
-    window.Shorts = { W, H, FPS, DUR, SCENES: scenes, draw, sceneAt };
+    window.Shorts = { W, H, FPS, DUR, SCENES: scenes, draw, sceneAt, resetText: () => capCache.clear() };
   }
 
   window.Kit = { W, H, INK, PAPER, DIM, AMBER, RED, SANS, SERIF, clamp, lerp, seg, outCubic, inOutCubic, outBack, rng, fmt, drawPart, bigYear, label, episode };

@@ -68,8 +68,16 @@
   window.__seek = (s) => { pause(); seek(s); render(); };
   const q = new URLSearchParams(location.search), qt = parseFloat(q.get("t"));
   const fonts = ["900 100px 'Noto Sans KR'", "800 60px 'Noto Sans KR'", "700 40px 'Noto Sans KR'", "900 100px 'Noto Serif KR'", "700 40px 'Noto Serif KR'"];
-  Promise.all(fonts.map((f) => document.fonts.load(f, "가1A"))).catch(() => {}).then(() => {
+  Promise.all(fonts.map((f) => document.fonts.load(f, "가1A"))).catch(() => {}).then(async () => {
+    // 한글 글꼴은 글자 묶음별로 나뉘어 있어 처음 그릴 때 받아진다. 전 장면을 한 번 그려 모두 받은 뒤 자막 폭을 다시 잰다
+    $("status").textContent = "글꼴 준비 중";
+    for (const s of SCENES) for (let k = 0.1; k < 1; k += 0.1) draw(c, s.t0 + (s.t1 - s.t0) * k);
+    await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 8000))]);
+    window.Shorts.resetText();
+    $("status").textContent = "";
     window.__ready = true;
+    // 글꼴이 안 온 채로 녹화하면 기본 글꼴로 저장되니 먼저 알린다
+    if (![...document.fonts].some((f) => f.status === "loaded")) $("status").textContent = "글꼴을 불러오지 못했어요. 녹화 전에 새로고침해 주세요.";
     if (Number.isFinite(qt)) { seek(qt); render(); } else { seek(0.0); render(); }
   });
 })();
