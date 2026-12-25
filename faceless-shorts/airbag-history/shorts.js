@@ -1,0 +1,31 @@
+// 부품으로 보는 자동차사 EP.14 · 눈 깜빡할 새 터지는 주머니 (에어백)
+(() => {
+  "use strict";
+  const { INK, PAPER, DIM, AMBER, RED, SERIF, lerp, seg, outCubic, inOutCubic, rng, drawPart, bigYear, label } = window.Kit;
+  const { TAU, path, circle, line, box, fade, note, road, tire, car, person } = window.Shapes;
+  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
+
+  const A = "영문 위키백과 Airbag";
+  const ROWS = [
+    ["사고가 나고 눈 한 번 깜빡할 사이, **에어백은 이미** 부풀어 있습니다.", `${A}. 충돌 뒤 약 0.04초 안에 가스를 만드는 반응이 끝난다`],
+    ["1952년 미국, 해군 출신 기술자 **존 헤트릭**이 특허를 신청해요.", `${A}. 1952년 8월 신청, 1953년 8월 등록. 딸과 겪은 사고 일화는 근거를 찾지 못해 뺐다`],
+    ["해군에서 다룬 **어뢰**와, 가족을 지키고 싶은 마음에서 나온 생각이었죠.", A],
+    ["투자자가 없어 1971년 특허가 끝나요. 파는 차엔 **1973년에야** 실립니다.", `${A}. 1973년 올즈모빌 토로나도`],
+    ["빠진 조각은 센서였어요. 1967년 나온 답은 **쇠구슬과 자석**.", `${A}. 앨런 브리드`],
+    ["세게 부딪히면 구슬이 자석을 벗어나 **0.03초 안에** 신호를 보냅니다.", A],
+    ["에어백은 **안전벨트를 돕는** 장치예요. 벨트를 매야 제 몫을 합니다.", A],
+    ["한 번 터지면 **다시 못 쓰는 부품**. 바꿀 땐 꼭, 내 차에 맞는 걸로요.", "일반 상식과 파츠핏 공식 문구"],
+  ];
+  const wheelSide = (c, x, y, s) => { c.save(); c.translate(x, y); c.scale(s, s); c.rotate(-0.35); c.lineCap = "round"; c.strokeStyle = STEEL; c.lineWidth = 20; line(c, 0, -120, 0, 120); c.lineWidth = 16; line(c, 0, 0, 90, 30); c.restore(); };
+  const bag = (c, x, y, r) => { if (r <= 2) return; c.save(); c.lineWidth = 6; path(c, `M ${x} ${y - r} Q ${x - r * 1.5} ${y - r * 0.8} ${x - r * 1.45} ${y} Q ${x - r * 1.5} ${y + r * 0.8} ${x} ${y + r} Z`, "rgba(239,228,204,.95)", INK); c.restore(); };
+  function s1(c, u) { const p = u % 2.5, hit = p > 0.8, k = outCubic(seg(p, 0.85, 1.0)); seated(c, 330, 900, 1.6, BLUE, 3, hit ? 0.42 * outCubic(seg(p, 0.95, 1.2)) * (1 - seg(p, 2.1, 2.4)) : 0); wheelSide(c, 830, 700, 1.4); bag(c, 800, 660, 170 * k); if (hit) label(c, "0.1초도 안 걸린다", 540, 370, 80, AMBER, 900); else label(c, "깜", 540, 370, 80, DIM, 900); }
+  function s2(c, u) { patent(c, 540, 720, seg(u, 0.2, 0.8), "1952년 신청", "2,649,311호", () => { c.lineWidth = 6; c.strokeStyle = INK; line(c, 110, -110, 110, 140); circle(c, 20, 10, 100 + Math.sin(u * 2.5) * 16, null, INK); line(c, 110, 100, 180, 140); }); label(c, "존 헤트릭", 540, 310, 64, PAPER, 900); }
+  function s3(c, u) { c.fillStyle = "#1c2c38"; c.fillRect(0, 440, 1080, 640); c.save(); c.strokeStyle = BLUE; c.lineWidth = 7; c.beginPath(); for (let x = 0; x <= 1080; x += 20) c.lineTo(x, 440 + Math.sin(x / 60 + u * 3) * 10); c.stroke(); c.restore(); const x = lerp(260, 420, seg(u, 0, 5)); c.save(); c.translate(x, 740); c.lineWidth = 6; path(c, "M -230 -50 L 170 -50 Q 250 -40 262 0 Q 250 40 170 50 L -230 50 L -290 14 L -290 -14 Z", STEEL, PAPER); c.strokeStyle = PAPER; line(c, -200, -50, -250, -100); line(c, -200, 50, -250, 100); line(c, 110, -48, 110, 48); c.restore(); for (let i = 0; i < 16; i++) { const p = (u * 0.8 + i / 16) % 1; c.lineWidth = 4; circle(c, x - 300 - p * 240, 740 - p * 130 + Math.sin(i * 7) * 34, 8 + p * 18, null, PAPER); } fade(c, seg(u, 1.6, 2.1), () => { circle(c, 850, 730, 160, "rgba(239,228,204,.95)", INK); person(c, 800, 850, 0.8, BLUE, 1.3); person(c, 900, 850, 0.5, AMBER, 1.3); }); label(c, "압축 공기가 순식간에", 540, 350, 64, AMBER, 900); }
+  function s4(c, u) { const k = seg(u, 0.4, 3), y = Math.round(lerp(1953, 1971, k)); label(c, String(y), 540, 420, 210, k >= 1 ? AMBER : PAPER, 900, "center", SERIF); for (let i = 0; i < 4; i++) { person(c, 210 + i * 220, 1020, 1.1, STEEL, 1.3); fade(c, seg(u, 0.5 + i * 0.4, 0.7 + i * 0.4), () => { c.lineWidth = 6; stamp(c, "거절", 210 + i * 220, 690, 46, RED, 1, i % 2 ? 0.08 : -0.08); }); } ground(c, 1020); }
+  const sensor = (c, x, y, s, k, lit) => { c.save(); c.translate(x, y); c.scale(s, s); c.lineWidth = 7; box(c, -330, -80, 660, 160, 60, DARK, PAPER); box(c, -400, -66, 80, 66, 6, RED, INK); box(c, -400, 0, 80, 66, 6, BLUE, INK); c.strokeStyle = lit ? AMBER : STEEL; c.lineWidth = 14; line(c, 268, -110, 268, -34); line(c, 268, 34, 268, 110); circle(c, lerp(-262, 254, k), 0, 60, STEEL, PAPER); circle(c, lerp(-262, 254, k) - 18, -20, 13, PAPER); c.restore(); };
+  function s5(c, u) { sensor(c, 550, 700, 1.15, 0, false); callout(c, "자석", 150, 480, 130, 650, RED, seg(u, 0.6, 1), 64); callout(c, "쇠구슬", 400, 940, 262, 750, PAPER, seg(u, 1.2, 1.6), 64); callout(c, "전기 접점", 830, 480, 858, 590, STEEL, seg(u, 1.8, 2.2), 58); note(c, "구조를 단순하게 그린 그림", 1, 1080); }
+  function s6(c, u) { const p = u % 2.6, k = outCubic(seg(p, 0.8, 1.05)), lit = k > 0.97 && p < 2.3; sensor(c, 550 + (p > 0.8 && p < 1.1 ? Math.sin(p * 90) * 12 : 0), 640, 1.15, p < 2.3 ? k : 1 - seg(p, 2.3, 2.6), lit); if (lit) { bolt(c, 860, 430, 1.4); c.save(); c.strokeStyle = AMBER; c.lineWidth = 10; line(c, 858, 770, 858, 900); c.restore(); bag(c, 980, 960, 80 * outCubic(seg(p, 1.1, 1.3))); } label(c, lit ? "신호!" : "붙잡고 있다가", 400, 400, 90, lit ? AMBER : DIM, 900); label(c, "0.03초", 380, 960, 170, PAPER, 900); }
+  function s7(c, u) { [["벨트 + 에어백", 170, 3, 0.16, MINT, "버틴다"], ["에어백만", 680, 0, 0.62, RED, "미끄러진다"]].forEach(([n, x, b, l, col, t]) => { const p = u % 3, k = outCubic(seg(p, 0.6, 1.0)) * (1 - seg(p, 2.6, 2.95)); seated(c, x + (b ? 0 : k * 40), 860, 1.0, BLUE, b, l * k); bag(c, x + 300, 700, 95 * k); label(c, n, x + 80, 450, 56, col, 900); if (k > 0.8) label(c, t, x + 80, 1050, 60, col, 900); }); c.save(); c.strokeStyle = DIM; c.lineWidth = 4; line(c, 560, 420, 560, 1080); c.restore(); }
+  function s8(c, u) { const swap = inOutCubic(seg(u, 2.2, 3)); c.lineWidth = 26; circle(c, 540, 690, 300, null, STEEL); c.lineWidth = 24; c.strokeStyle = STEEL; line(c, 250, 700, 430, 700); line(c, 650, 700, 830, 700); line(c, 540, 800, 540, 980); fade(c, 1 - swap, () => { c.lineWidth = 6; path(c, "M 450 640 Q 400 740 440 860 Q 480 960 540 880 Q 600 980 650 850 Q 690 740 630 640 Z", "#b9ab8c", INK); }); c.save(); c.translate(lerp(1100, 540, swap), 700); c.lineWidth = 7; box(c, -120, -100, 240, 200, 44, AMBER, INK); label(c, "AIRBAG", 0, 2, 50, INK, 900); c.restore(); stamp(c, "재사용 불가", 540, 760, 80, RED, seg(u, 0.8, 1.2) * (1 - seg(u, 2.0, 2.3))); label(c, "터진 에어백은 통째로 교체", 540, 1070, 56, PAPER, 900); }
+  make(14, ROWS, [s1, s2, s3, s4, s5, s6, s7, s8]);
+})();
