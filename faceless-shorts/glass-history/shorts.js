@@ -3,17 +3,24 @@
   "use strict";
   const { INK, PAPER, DIM, AMBER, RED, SERIF, lerp, seg, outCubic, inOutCubic, rng, drawPart, bigYear, label } = window.Kit;
   const { TAU, path, circle, line, box, fade, note, road, tire, car, person } = window.Shapes;
-  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
+  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, shop, memory, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
 
   const L = "영문 위키백과 Laminated glass", G = "영문 위키백과 Tempered glass";
   const ROWS = [
+    // 기: 떨어진 병과 물음
     ["1903년 프랑스, 실험실에서 **유리병이 떨어집니다**. 그런데 흩어지지 않았어요.", `${L}. 본인이 1930년에 들려준 이야기`],
     ["안에 말라붙은 **투명한 막**이 조각을 붙잡고 있었던 거죠.", `${L}. 질산 셀룰로스`],
-    ["화학자 **에두아르 베네딕튀스**가 훗날 직접 들려준 이야기예요.", `${L}. 비슷한 특허가 1902년과 1905년에도 있어 "최초"라고 하지 않는다`],
-    ["그러다 자동차 사고로 **유리에 크게 다친** 사람들 소식을 듣고 그 병을 떠올립니다.", L],
-    ["유리 두 장 사이에 막을 끼워, **1909년 특허**를 내요.", L],
-    ["1차 세계대전에선 **방독면 눈 유리**로도 쓰였습니다.", L],
-    ["지금 앞유리는 **붙어 있게**, 옆유리는 대개 **잘게 부서지게** 만들어요.", `${L}, Tempered glass`],
+    ["화학자 **베네딕튀스**는 그 병을 기억해 둡니다. 쓸 곳을 찾은 건 몇 해 뒤였어요.", `${L}. 특허는 1909년. 비슷한 특허가 1902년과 1905년에도 있어 "최초"라고 하지 않는다`],
+    // 승: 쓸 곳을 찾는다
+    ["자동차 사고로 두 사람이 **유리에 크게 다쳤다**는 소식. 그때 그 병이 떠올랐죠.", L],
+    ["그래서 유리 두 장 사이에 막을 끼워 **1909년 특허**를 내고, 회사도 세웁니다.", `${L}. 회사는 1911년`],
+    // 전: 외면받은 유리
+    ["하지만 만드는 데 오래 걸리고 비쌌어요. 자동차 회사들은 **선뜻 쓰지 않았죠**.", `${L}. "slow and painstaking, so it was expensive"`],
+    ["먼저 쓴 곳은 전쟁터였습니다. 1차 세계대전 **방독면의 눈 유리**가 됐거든요.", L],
+    // 결: 앞유리가 되다
+    ["남은 흠은 막의 색이 변하는 것. 1930년대 **변하지 않는 막**이 나와 길이 열립니다.", `${L}. 1936년 무렵 PVB 막, 5년 안에 앞선 제품을 대부분 대신함`],
+    ["이제 앞유리는 깨져도 **붙어 있고**, 옆유리는 대개 잘게 부서지게 만들어요.", `${L}, Tempered glass`],
+    ["실험실 바닥에 떨어진 병 하나가, 지금은 **운전자의 눈앞**을 지키고 있습니다.", "앞 장면의 정리"],
     ["앞유리에 금이 갔다면 **번지기 전에**. 바꿀 땐, 내 차에 맞는 유리로요.", "일반 상식과 파츠핏 공식 문구"],
   ];
   const flask = (c, x, y, s, rot, cracked, film) => { c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.lineWidth = 6; const d = "M -34 -170 L -34 -60 L -130 110 Q -140 150 -100 152 L 100 152 Q 140 150 130 110 L 34 -60 L 34 -170 Z"; path(c, d, "rgba(143,176,200,.28)", PAPER); box(c, -48, -186, 96, 22, 8, PAPER); if (film > 0) { c.save(); c.globalAlpha *= film; c.lineWidth = 14; path(c, "M -24 -56 L -114 112 Q -118 136 -98 136 L 98 136 Q 118 136 114 112 L 24 -56", null, AMBER); c.restore(); } if (cracked) { c.lineWidth = 5; path(c, "M 0 40 L -60 -20 M 0 40 L 70 -10 M 0 40 L -90 80 M 0 40 L 96 90 M 0 40 L -10 140 M 0 40 L 14 -80 M -40 0 L -70 60 M 50 6 L 60 80", null, PAPER); } c.restore(); };
@@ -25,6 +32,10 @@
   function s5(c, u) { const k = 1 - inOutCubic(seg(u, 1.2, 2.6)); [["유리", -1, "rgba(143,176,200,.5)", PAPER], ["투명한 막", 0, AMBER, AMBER], ["유리", 1, "rgba(143,176,200,.5)", PAPER]].forEach(([n, i, col, tc]) => { const x = 440 + i * (44 + k * 180); c.save(); c.lineWidth = 5; path(c, `M ${x - 18} 520 L ${x + 18} 480 L ${x + 18} 960 L ${x - 18} 1000 Z`, col, PAPER); c.restore(); fade(c, k, () => label(c, n, x, 1060, 44, tc, 900)); }); fade(c, seg(u, 2.6, 3), () => label(c, "한 장처럼 붙은 유리", 440, 1065, 54, AMBER, 900)); label(c, "1909", 540, 370, 150, PAPER, 900, "center", SERIF); fade(c, seg(u, 2.6, 3), () => { c.lineWidth = 6; box(c, 700, 560, 280, 340, 16, "rgba(143,176,200,.25)", PAPER); web(c, 840, 730, 130, 1); }); }
   function s6(c, u) { c.save(); c.translate(540, 700); c.lineWidth = 9; path(c, "M -230 -120 Q -230 -330 0 -330 Q 230 -330 230 -120 Q 236 60 130 170 L -130 170 Q -236 60 -230 -120 Z", "#5d6b4c", PAPER); [-112, 112].forEach((x) => { circle(c, x, -90, 88, "#9fb4be", PAPER); c.save(); c.globalAlpha *= 0.6; c.lineWidth = 12; c.strokeStyle = PAPER; line(c, x - 40, -70, x + 10, -130); c.restore(); }); box(c, -76, 110, 152, 190, 20, STEEL, PAPER); for (let i = 0; i < 4; i++) { c.strokeStyle = INK; c.lineWidth = 7; line(c, -50, 160 + i * 34, 50, 160 + i * 34); } c.restore(); const p = Math.sin(u * 2) * 20; for (let i = 0; i < 6; i++) { c.save(); c.globalAlpha = 0.12; circle(c, 130 + i * 170 + p, 1010 + (i % 2) * 40, 110, MINT); c.restore(); } callout(c, "접합 유리", 860, 380, 690, 590, AMBER, seg(u, 0.8, 1.2), 60); }
   function s7(c, u) { const k = outCubic(seg(u, 0.8, 1.2)); c.lineWidth = 7; path(c, "M 120 520 L 460 520 L 500 850 L 80 850 Z", "rgba(143,176,200,.3)", PAPER); web(c, 290, 690, 170, k); path(c, "M 620 850 L 640 520 L 850 520 L 990 850 Z", k > 0 ? null : "rgba(143,176,200,.3)", PAPER); if (k > 0) { const r = rng(12); for (let i = 0; i < 90; i++) { const x = 640 + r() * 320, y0 = 530 + r() * 310, t = Math.max(0, u - 1 - r() * 0.4), y = Math.min(1000 - r() * 40, y0 + t * t * 700); c.lineWidth = 2; box(c, x, y, 19, 19, 4, "rgba(143,176,200,.7)", PAPER); } } label(c, "앞유리", 290, 430, 64, AMBER, 900); label(c, "옆유리", 800, 430, 64, MINT, 900); label(c, "붙어 있다", 290, 1070, 52, PAPER, 900); label(c, "잘게 부서진다", 800, 1070, 52, PAPER, 900); }
+  function sCost(c, u) { c.lineWidth = 6; for (let i = 0; i < 3; i++) box(c, 130 + i * 26, 560 - i * 26, 300, 340, 10, "rgba(143,176,200,.3)", PAPER); label(c, "천천히, 비싸게", 310, 990, 58, PAPER, 900); const n = Math.floor(seg(u, 0.4, 2.4) * 8); for (let i = 0; i < n; i++) coin(c, 540, 900 - i * 44, 34); shop(c, 820, 900, 0.85, "자동차 회사", "#8a4a3a"); bubble(c, "다음에요", 820, 500, 62, seg(u, 2.4, 2.8)); ground(c, 900); }
+  function sYellow(c, u) { const k = seg(u, 0.6, 2.2); [["예전 막", 290, `rgba(214,170,70,${0.15 + 0.6 * k})`, RED], ["새 막", 790, "rgba(143,176,200,.3)", MINT]].forEach(([n, x, col, tc], i) => fade(c, i ? seg(u, 2.6, 3.1) : 1, () => { c.save(); c.translate(x - 200, 480); c.scale(0.37, 0.72); c.lineWidth = 16; path(c, "M 190 40 Q 540 0 890 40 L 970 560 Q 540 600 110 560 Z", col, PAPER); c.restore(); label(c, n, x, 970, 68, tc, 900); label(c, i ? "맑은 그대로" : "색이 변했다", x, 1050, 48, PAPER, 700); })); arrow(c, 500, 700, 580, 700, AMBER, 11); label(c, "1930년대", 540, 390, 110, PAPER, 900); }
+  // 맺는 장면: 처음 장면을 사진으로 돌려보고 지금과 잇는다
+  function sEnd(c, u) { memory(c, u, s1, "그때"); c.save(); c.translate(130, 558); c.scale(0.76, 0.5); windshield(c, "#3a5566", () => { path(c, "M 200 820 L 480 540 L 600 540 L 880 820 Z", STEEL); web(c, 720, 520, 110 * outCubic(seg(u, 1, 1.4)), 1, 9); }); c.restore(); fade(c, seg(u, 1.8, 2.2), () => label(c, "금이 가도 붙어 있다", 650, 1045, 56, AMBER, 900)); }
   function s8(c, u) { const k = seg(u, 0.4, 2.6), fix = outCubic(seg(u, 3.2, 3.8)); windshield(c, "#3a5566", () => { path(c, "M 200 820 L 480 540 L 600 540 L 880 820 Z", STEEL); if (fix < 1) { c.save(); c.globalAlpha *= 1 - fix; web(c, 730, 470, 60 + 40 * k, 1, 9); c.lineWidth = 6; c.setLineDash([700 * k, 900]); path(c, "M 690 500 Q 560 560 500 640 T 240 720", null, PAPER); c.restore(); } c.save(); c.globalAlpha *= fix * 0.5; path(c, "M 260 800 L 420 320 L 520 320 L 360 800 Z", PAPER); c.restore(); }); label(c, fix > 0.5 ? "내 차에 맞는 유리" : "금은 번진다", 770, 970, 56, fix > 0.5 ? AMBER : RED, 900); }
-  make(15, ROWS, [s1, s2, s3, s4, s5, s6, s7, s8]);
+  make(15, ROWS, [s1, s2, s3, s4, s5, sCost, s6, sYellow, s7, sEnd, s8]);
 })();

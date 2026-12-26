@@ -3,17 +3,25 @@
   "use strict";
   const { INK, PAPER, DIM, AMBER, RED, SERIF, lerp, seg, outCubic, inOutCubic, rng, drawPart, bigYear, label } = window.Kit;
   const { TAU, path, circle, line, box, fade, note, road, tire, car, person } = window.Shapes;
-  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
+  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, memory, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
 
   const L = "영문 위키백과 Locomotive Acts", V = "영문 위키백과 Vehicle horn", M = "영문 위키백과 Miller Reese Hutchison";
   const ROWS = [
+    // 기: 사람이 곧 경적
     ["1865년 영국에선 차 앞에 **붉은 깃발**을 든 사람이 걸어야 했습니다.", `${L}. 도로를 달리던 증기차 등이 대상`],
     ["도심에선 시속 3킬로미터쯤. **사람이 곧 경적**이었던 거죠.", `${L}. 시속 2마일. 1878년에 붉은 깃발 의무는 없어지고 앞에서 걷는 의무는 남았다`, "도심에선 시속 삼 킬로미터쯤. 사람이 곧 경적이었던 거죠."],
-    ["차가 빨라지자 **소리로** 알려야 했어요. 1908년, 미국에 새 경적이 나옵니다.", `${V}, Miller Reese Hutchison`],
-    ["이름은 **클랙슨**. 비명을 지른다는 뜻의 그리스어에서 따왔어요.", `${V}, Miller Reese Hutchison`],
-    ["만든 사람은 **밀러 허치슨**. 전기 보청기를 만든 발명가였죠.", M],
-    ["사람들은 **귀를 먹게 해서 보청기를 팔려 한다**고 농담했대요.", `${M}. 마크 트웨인의 말이라는 이야기도 있지만 확실하지 않아 이름은 넣지 않았다`],
-    ["지금 경적은 **100데시벨**을 넘어요. 짧게 한 번이면 충분하죠.", `${V}. 107~112데시벨`],
+    // 승: 더 거슬리는 소리
+    ["차가 빨라지자 종과 나팔을 달아요. 그런데 **악기 소리** 같아서 위험하게 들리지 않았죠.", `${M}. "horns essentially derived from musical instruments"`],
+    ["보청기를 만든 발명가 **허치슨**은 거꾸로 생각합니다. 듣기 싫은 소리를 내자.", `${M}. "a more obnoxious sound would serve as a better warning"`],
+    ["그렇게 1908년에 나온 소리가 **아우우가**. 뉴욕 시장의 차에도 달렸어요.", `${V}, ${M}`],
+    ["이름은 **클랙슨**. 비명을 지른다는 뜻의 그리스어에서 따왔습니다.", V],
+    // 전: 미움받고 밀려나다
+    ["얼마나 시끄러웠던지, **귀를 먹게 해서 보청기를 팔려 한다**는 농담까지 돌았대요.", `${M}. 마크 트웨인의 말이라는 이야기도 있지만 확실하지 않아 이름은 넣지 않았다`],
+    ["싸구려 **흉내 제품**도 쏟아집니다. 소송을 했지만 특허 여러 개가 무효가 됐죠.", M],
+    ["그 요란한 소리도 결국 새 경적에 밀려 **거리에서 사라져요**.", `${V}. "largely been replaced by solid-state electronic alarms"`],
+    // 결: 이름이 남다
+    ["그런데 이름은 남았습니다. 우리는 지금도 경적을 **클랙슨**이라고 부르죠.", `${V}. 한국어를 비롯한 여러 언어`],
+    ["깃발 든 사람에서 클랙슨까지. 하고 싶은 말은 늘 하나였어요. **저 여기 있어요.**", "앞 장면의 정리"],
     ["소리가 갈라지거나 작아졌다면 **경적도 바꿀 때**예요. 내 차에 맞는 걸로요.", "일반 상식과 파츠핏 공식 문구"],
   ];
   const waves = (c, x, y, u, dir = 1, col = AMBER, n = 4, r = 60) => { c.save(); c.lineCap = "round"; for (let i = 0; i < n; i++) { const k = (u * 1.4 + i / n) % 1; c.save(); c.globalAlpha *= 1 - k; c.strokeStyle = col; c.lineWidth = 12; c.beginPath(); const a = dir > 0 ? 0 : Math.PI; c.arc(x, y, r + k * 260, a - 0.6, a + 0.6); c.stroke(); c.restore(); } c.restore(); };
@@ -27,7 +35,12 @@
   function s4(c, u) { label(c, "KLAXO", 540, 430, 170, PAPER, 900, "center", SERIF); fade(c, seg(u, 0.6, 1), () => label(c, "비명을 지르다", 540, 590, 70, RED, 900)); const sh = Math.sin(u * 50) * 5; horn(c, 460 + sh, 850, 1.3); waves(c, 740, 850, u, 1, RED, 4, 40); }
   function s5(c, u) { person(c, 540, 1040, 1.6, STEEL, 1.3); horn(c, 190, 760, 0.7); ear(c, 880, 700, 0.95); c.lineWidth = 6; box(c, 790, 860, 180, 120, 18, DARK, PAPER); circle(c, 850, 920, 34, STEEL, PAPER); c.save(); c.strokeStyle = AMBER; c.lineWidth = 7; path(c, "M 880 860 Q 900 800 878 740", null, AMBER); c.restore(); label(c, "클랙슨", 210, 960, 58, AMBER, 900); label(c, "보청기", 880, 1050, 58, AMBER, 900); label(c, "밀러 허치슨", 540, 420, 70, PAPER, 900); ground(c, 1040); }
   function s6(c, u) { const k = u % 3.4; horn(c, 230, 620, 0.8); if (k < 2) waves(c, 410, 620, u, 1, RED, 4, 30); ear(c, 870, 620, 1.05); if (k > 1.6) { c.save(); c.globalAlpha = 0.85; circle(c, 870, 600, 60, INK); c.restore(); label(c, "안 들려!", 870, 400, 64, RED, 900); } const m = seg(k, 2, 2.6); c.lineWidth = 6; if (m > 0) { arrow(c, 780, 860, lerp(780, 520, m), 860, AMBER, 12); label(c, "보청기 사세요", 650, 960, 70, AMBER, 900); } person(c, 270, 1060, 1.0, STEEL, -0.4); label(c, "(당시 돌던 농담)", 700, 1050, 44, DIM, 700); }
-  function s7(c, u) { [["대화", 60, STEEL], ["청소기", 70, STEEL], ["경적", 110, RED]].forEach(([n, d, col], i) => { const k = outCubic(seg(u, 0.3 + i * 0.4, 1.1 + i * 0.4)), y = 620 + i * 150; label(c, n, 170, y, 56, PAPER, 900); c.lineWidth = 5; box(c, 290, y - 44, 660, 88, 14, DARK, DIM); c.fillStyle = col; c.fillRect(296, y - 38, 648 * (d / 120) * k, 76); label(c, `약 ${d}`, 300 + 648 * (d / 120) * k - 85, y, 52, i === 2 ? PAPER : INK, 900); }); label(c, "소리 크기 (데시벨)", 540, 480, 52, DIM, 700); label(c, "빵!", 540, 360, 130, AMBER, 900); label(c, "대화와 청소기는 어림값", 540, 1070, 40, DIM, 700); }
+  function sBell(c, u) { car(c, "old", 540, 1030, 1.35, { col: "#6b5a8a", ang: u * 6 }); ground(c, 1030); const a = Math.sin(u * 9) * 0.3; c.save(); c.translate(290, 470); c.rotate(a); c.lineWidth = 7; path(c, "M -90 100 Q -80 -90 0 -100 Q 80 -90 90 100 Z", AMBER, INK); circle(c, 0, 118, 22, STEEL, INK); c.restore(); c.save(); c.translate(760, 480); c.lineWidth = 7; circle(c, -120, 0, 56, "#7a3b2c", PAPER); path(c, "M -66 -14 L 40 -20 Q 110 -30 140 -90 L 140 90 Q 110 30 40 20 L -66 14 Z", AMBER, INK); c.restore(); label(c, "딸랑", 290, 670, 58, PAPER, 900); label(c, "뿌우", 760, 670, 58, PAPER, 900); fade(c, seg(u, 2, 2.4), () => { label(c, "♪", 480, 420, 90, MINT, 900); label(c, "♬", 570, 520, 90, MINT, 900); }); }
+  function sFake(c, u) { for (let i = 0; i < 6; i++) { const k = seg(u, 0.2 + i * 0.3, 0.5 + i * 0.3), x = 260 + (i % 3) * 270, y = 480 + Math.floor(i / 3) * 210; pop(c, x, y, k, () => { horn(c, 0, 0, i ? 0.42 : 0.52); label(c, i ? "가짜" : "진짜", -10, 92, 42, i ? DIM : AMBER, 900); }); } gavel(c, 340, 950, 1.0, u); stamp(c, "무효", 790, 960, 100, RED, seg(u, 3, 3.4)); }
+  function sQuiet(c, u) { const k = seg(u, 0.8, 3.2); fade(c, 1 - k * 0.8, () => { horn(c, 300, 640, 1.0); if (k < 0.8) waves(c, 520, 640, u, 1, RED, 4, 40); }); label(c, "아우우가…", 300, 850, 70, k > 0.6 ? DIM : AMBER, 900); fade(c, seg(u, 2, 2.6), () => { c.lineWidth = 7; circle(c, 800, 640, 130, DARK, PAPER); circle(c, 800, 640, 84, STEEL, INK); circle(c, 800, 640, 34, INK, PAPER); label(c, "빵!", 800, 850, 90, AMBER, 900); label(c, "새 경적", 800, 960, 56, PAPER, 900); }); arrow(c, 560, 1020, 700, 1020, DIM, 9); }
+  function sWord(c, u) { c.save(); c.translate(540, 700); c.rotate(-0.03); c.lineWidth = 6; c.fillStyle = CREAM; c.fillRect(-400, -290, 800, 580); c.strokeStyle = "rgba(21,18,15,.4)"; line(c, 0, -290, 0, 290); label(c, "클랙슨", -200, -180, 100, INK, 900, "center", SERIF); label(c, "자동차의 경적", -200, -60, 50, "#6b5d48", 700); for (let i = 0; i < 4; i++) line(c, -350, 40 + i * 52, -60 - (i % 2) * 60, 40 + i * 52); [["프랑스어", "klaxon"], ["이탈리아어", "clacson"], ["스페인어", "claxon"], ["일본어", "クラクション"]].forEach(([a, b], i) => fade(c, seg(u, 0.8 + i * 0.5, 1.1 + i * 0.5), () => { label(c, a, 200, -230 + i * 132, 36, "#6b5d48", 700); label(c, b, 200, -178 + i * 132, 56, INK, 900); })); c.restore(); label(c, "소리는 가고, 이름은 남고", 540, 1070, 64, AMBER, 900); }
+  // 맺는 장면: 처음 장면을 사진으로 돌려보고 지금과 잇는다
+  function sEnd(c, u) { memory(c, u, s1, "그때"); road(c, 1110, u, 260); car(c, "sedan", 420, 1110, 1.2, { ang: u * 4, col: "#2f5a5a" }); bubble(c, "저 여기 있어요!", 740, 760, 54, seg(u, 1.4, 1.9), { tx: -60, ty: 60 }); }
   function s8(c, u) { const ok = u > 2.6; horn(c, 440 + (ok ? 0 : Math.sin(u * 40) * 4), 720, 1.4); if (ok) waves(c, 740, 720, u, 1, AMBER, 4, 40); else { c.save(); c.strokeStyle = DIM; c.lineWidth = 9; path(c, "M 780 720 l 30 -26 l 24 48 l 24 -40 l 24 30 l 40 -12", null, DIM); c.restore(); } label(c, ok ? "빵!" : "삐…익…", 540, 420, 130, ok ? AMBER : DIM, 900); label(c, "경적도 소모품이에요", 540, 1040, 60, PAPER, 900); }
-  make(21, ROWS, [s1, s2, s3, s4, s5, s6, s7, s8]);
+  make(21, ROWS, [s1, s2, sBell, s5, s3, s4, s6, sFake, sQuiet, sWord, sEnd, s8]);
 })();

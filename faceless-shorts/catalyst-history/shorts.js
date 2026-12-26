@@ -3,17 +3,24 @@
   "use strict";
   const { INK, PAPER, DIM, AMBER, RED, SERIF, lerp, seg, outCubic, inOutCubic, rng, drawPart, bigYear, label } = window.Kit;
   const { TAU, path, circle, line, box, fade, note, road, tire, car, person } = window.Shapes;
-  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
+  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, year, paper, memory, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
 
   const C = "영문 위키백과 Catalytic converter", E = "영문 위키백과 Eugene Houdry";
   const ROWS = [
-    ["자동차 배기관 속엔 **백금**이 숨어 있습니다.", `${C}. 백금, 팔라듐, 로듐`],
-    ["1950년대 로스앤젤레스. 도시가 **스모그**에 잠기자 한 기술자가 걱정합니다.", `${C}, Eugene Houdry`],
-    ["프랑스에서 온 **외젠 우드리**. 배기가스를 걸러 줄 장치로 특허를 받아요.", `${C}, Eugene Houdry. 특허 2,742,437호. 1800년대 말 프랑스의 앞선 시제품이 있어 "최초"라고 하지 않는다`],
-    ["그런데 당시 휘발유엔 **납**이 들어 있었어요. 납이 촉매를 덮어 버렸죠.", `${C}, Eugene Houdry`],
-    ["납 없는 휘발유가 퍼진 뒤 **1975년형** 미국 차부터 널리 달립니다.", C],
+    // 기: 숨은 백금과 물음
+    ["자동차 배기관 속엔 **백금**이 숨어 있습니다. 누가, 왜 넣었을까요?", `${C}. 백금, 팔라듐, 로듐`],
+    ["1950년대 로스앤젤레스. 도시가 **스모그**에 잠기자 한 기술자가 걱정해요.", `${C}, Eugene Houdry`],
+    // 승: 휘발유의 달인이 만든 답
+    ["**외젠 우드리**. 좋은 휘발유를 많이 뽑는 법으로 이름난 프랑스 출신 기술자였죠.", `${E}. 촉매 분해법`],
+    ["그는 이번엔 배기가스를 바꿔 줄 장치를 만들어 **1956년 특허**를 받습니다.", `${E}. 특허 2,742,437호. 1800년대 말 프랑스의 앞선 시제품이 있어 "최초"라고 하지 않는다`],
+    // 전: 납에 막히다
+    ["그런데 당시 휘발유엔 **납**이 들어 있었어요. 납이 장치 속을 덮어 버렸죠.", `${C}, Eugene Houdry`],
+    ["답을 만들고도 쓸 수가 없었습니다. 우드리는 **1962년** 세상을 떠나요.", `${E}. "nothing came of it until the 1970s"`],
+    // 결: 법이 연 길
+    ["1970년, 미국에 **공기를 지키는 법**이 섭니다. 이제 휘발유에서 납을 빼야 했죠.", `${E}, ${C}. 청정대기법`],
+    ["그러자 길이 열려요. **1975년형** 미국 차부터 이 장치가 널리 달립니다.", C],
     ["벌집 같은 구멍을 지나며 **독한 가스**가 덜 해로운 가스로 바뀌어요.", `${C}. 일산화탄소는 이산화탄소로, 질소산화물은 질소로`],
-    ["다만 **400도쯤** 달궈져야 제대로 일해요. 그래서 엔진 가까이에 붙입니다.", C],
+    ["우드리는 보지 못했지만, 그의 걱정이 지금 **배기관 속에서** 일하고 있어요.", "앞 장면의 정리"],
     ["배기 경고등이 떴다면 **미루지 마세요**. 바꿀 땐, 내 차에 맞는 걸로요.", "일반 상식과 파츠핏 공식 문구"],
   ];
   const cat = (c, x, y, s, cut = false) => { c.save(); c.translate(x, y); c.scale(s, s); c.lineWidth = 7; box(c, -420, -34, 200, 68, 6, STEEL, PAPER); box(c, 220, -34, 200, 68, 6, STEEL, PAPER); path(c, "M -240 -34 L -170 -110 L 170 -110 L 240 -34 L 240 34 L 170 110 L -170 110 L -240 34 Z", STEEL, PAPER); if (cut) { box(c, -160, -92, 320, 184, 8, INK, AMBER); c.lineWidth = 3; c.strokeStyle = AMBER; for (let i = 1; i < 8; i++) line(c, -160, -92 + i * 23, 160, -92 + i * 23); } c.restore(); };
@@ -26,7 +33,11 @@
   function s4(c, u) { honey(c, 620, 740, 270, 42, AMBER); const r = rng(9), n = seg(u, 0.8, 4) * 90; for (let i = 0; i < 90; i++) { const a = r() * TAU, d = Math.sqrt(r()) * 250, k = seg(n, i, i + 6); if (k > 0) { c.lineWidth = 2; circle(c, lerp(60, 620 + Math.cos(a) * d, k), lerp(740, 740 + Math.sin(a) * d, k), 30, "#6d6f76", "#8d8f96"); } } label(c, "납", 130, 600, 120, PAPER, 900); stamp(c, "막힘", 640, 740, 110, RED, seg(u, 3.8, 4.2)); label(c, "구멍 안쪽이 납으로 덮인다", 540, 1080, 54, PAPER, 700); }
   function s5(c, u) { bigYear(c, "1975", 420, seg(u, 0.1, 0.6)); c.lineWidth = 7; box(c, 120, 600, 240, 420, 20, "#2f5a5a", PAPER); box(c, 156, 640, 168, 120, 10, CREAM, INK); label(c, "무연", 240, 702, 66, INK, 900); c.save(); path(c, "M 360 720 Q 460 720 450 860 Q 446 940 500 900", null, PAPER); c.restore(); car(c, "sedan", 710, 1020, 1.05, { col: "#8a4a3a" }); ground(c, 1020); fade(c, seg(u, 1.4, 1.8), () => label(c, "납을 뺀 휘발유", 720, 640, 64, AMBER, 900)); }
   function s6(c, u) { cat(c, 540, 700, 1.05, true); for (let i = 0; i < 16; i++) { const k = (u * 0.35 + i / 16) % 1, x = lerp(60, 1020, k), y = 700 + Math.sin(i * 7) * (x > 370 && x < 710 ? 80 : 24); c.lineWidth = 3; circle(c, x, y, 17, x < 540 ? RED : MINT, INK); } label(c, "일산화탄소", 230, 470, 54, RED, 900); label(c, "질소산화물", 230, 538, 54, RED, 900); label(c, "이산화탄소", 850, 470, 54, MINT, 900); label(c, "질소", 850, 538, 54, MINT, 900); label(c, "독한 가스를 바꾼다", 540, 350, 70, PAPER, 900); note(c, "주요 반응만 단순하게 그린 그림", 1, 920); }
-  function s7(c, u) { const k = inOutCubic(seg(u, 0.6, 3)), col = `rgb(${Math.round(lerp(139, 224, k))},${Math.round(lerp(134, 87, k))},${Math.round(lerp(123, 58, k))})`; c.save(); c.shadowColor = RED; c.shadowBlur = 70 * k; c.lineWidth = 7; path(c, "M 390 640 L 460 560 L 760 560 L 830 640 L 830 700 L 760 780 L 460 780 L 390 700 Z", col, PAPER); c.restore(); box(c, 120, 520, 190, 280, 18, BROWN, PAPER); label(c, "엔진", 215, 660, 60, PAPER, 900); box(c, 310, 640, 80, 60, 4, STEEL, PAPER); box(c, 830, 640, 170, 60, 4, STEEL, PAPER); label(c, `${Math.round(lerp(20, 400, k))}℃`, 610, 670, 100, INK, 900); label(c, k >= 0.98 ? "이제 일 시작" : "달구는 중…", 540, 400, 80, k >= 0.98 ? AMBER : DIM, 900); arrow(c, 480, 900, 340, 900, AMBER, 9); label(c, "엔진 가까이 붙인다", 760, 905, 54, AMBER, 900); }
+  function sWho(c, u) { person(c, 260, 1040, 1.8, AMBER, -0.3); label(c, "외젠 우드리", 260, 540, 60, PAPER, 900); c.lineWidth = 7; [[560, 520], [700, 400], [850, 600]].forEach(([x, y], i) => { box(c, x, y, 100, 1040 - y, 14, i === 1 ? "#2f5a5a" : STEEL, PAPER); for (let j = 0; j < 4; j++) { c.strokeStyle = INK; line(c, x + 6, y + 70 + j * 90, x + 94, y + 70 + j * 90); } }); c.strokeStyle = AMBER; c.lineWidth = 14; path(c, "M 610 520 L 610 460 L 700 460 M 800 520 L 900 520 L 900 600", null, AMBER); const k = seg(u, 1, 4); box(c, 960, 800, 90, 240, 8, null, PAPER); c.fillStyle = AMBER; c.fillRect(964, 1036 - 228 * k, 82, 228 * k); label(c, "휘발유", 790, 340, 60, AMBER, 900); ground(c, 1040); }
+  function sShelf(c, u) { year(c, 1962); c.lineWidth = 8; box(c, 130, 880, 820, 36, 6, WOOD, PAPER); box(c, 180, 916, 30, 170, 4, WOOD, PAPER); box(c, 870, 916, 30, 170, 4, WOOD, PAPER); fade(c, 1 - 0.45 * seg(u, 0.6, 3), () => cat(c, 540, 765, 0.95, true)); c.save(); c.strokeStyle = "rgba(239,228,204,.35)"; c.lineWidth = 3; const k = seg(u, 1, 3); for (let i = 0; i < 6; i++) line(c, 150, 640, 150 + Math.cos(i * 0.28) * 210 * k, 640 + Math.sin(i * 0.28) * 210 * k); for (let j = 1; j < 4; j++) { c.beginPath(); c.arc(150, 640, j * 58 * k, 0, 1.4); c.stroke(); } c.restore(); fade(c, seg(u, 2.2, 2.7), () => label(c, "쓰지 못한 답", 540, 1010, 78, DIM, 900)); }
+  function sLaw(c, u) { year(c, 1970); paper(c, 290, 790, 1, "공기", "청정대기법", seg(u, 0.3, 0.8)); const k = inOutCubic(seg(u, 1.6, 3)); c.lineWidth = 7; box(c, 640, 600, 270, 420, 24, "#2f5a5a", PAPER); box(c, 684, 650, 182, 130, 10, CREAM, INK); label(c, "휘발유", 775, 716, 52, INK, 900); c.save(); c.translate(lerp(775, 960, k), lerp(900, 520, k)); circle(c, 0, 0, 66, "#6d6f76", PAPER); label(c, "납", 0, 2, 70, PAPER, 900); c.restore(); ground(c, 1062); }
+  // 맺는 장면: 처음 장면을 사진으로 돌려보고 지금과 잇는다
+  function sEnd(c, u) { memory(c, u, s1, "처음 그 장면"); road(c, 1100, u, 380); car(c, "sedan", 620, 1100, 1.35, { ang: u * 6, col: "#4a5a66" }); for (let i = 0; i < 5; i++) { const k = (u * 0.5 + i / 5) % 1; c.save(); c.globalAlpha *= (1 - k) * 0.7; circle(c, 300 - k * 230, 1060 - k * 90, 14 + k * 34, MINT); c.restore(); } label(c, "덜 해로운 가스로", 300, 800, 54, MINT, 900); }
   function s8(c, u) { const on = u % 1 < 0.65; c.lineWidth = 8; box(c, 160, 480, 760, 480, 60, DARK, PAPER); c.save(); c.globalAlpha = on ? 1 : 0.25; c.lineWidth = 16; path(c, "M 400 650 L 460 650 L 460 610 L 620 610 L 660 650 L 700 650 L 700 690 L 740 690 L 740 780 L 700 780 L 700 820 L 440 820 L 440 770 L 400 770 Z M 350 660 L 350 760 M 350 710 L 400 710 M 540 610 L 540 570 M 490 570 L 590 570", null, AMBER); c.restore(); label(c, "엔진·배기 경고등", 540, 400, 66, AMBER, 900); label(c, "원인은 점검으로 확인하기", 540, 1050, 54, PAPER, 700); }
-  make(22, ROWS, [s1, s2, s3, s4, s5, s6, s7, s8]);
+  make(22, ROWS, [s1, s2, sWho, s3, s4, sShelf, sLaw, s5, s6, sEnd, s8]);
 })();

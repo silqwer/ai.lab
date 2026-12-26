@@ -3,17 +3,24 @@
   "use strict";
   const { INK, PAPER, DIM, AMBER, RED, SERIF, lerp, seg, outCubic, inOutCubic, rng, drawPart, bigYear, label } = window.Kit;
   const { TAU, path, circle, line, box, fade, note, road, tire, car, person } = window.Shapes;
-  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
+  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, year, shop, memory, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
 
   const F = "영문 위키백과 Fuel injection", C = "영문 위키백과 Carburetor", S = "영문 위키백과 Mercedes-Benz 300 SL", J = "영문 위키백과 Jetronic";
   const ROWS = [
+    // 기: 추운 아침과 까닭
     ["예전엔 추운 아침이면 **초크**라는 손잡이를 당기고 시동을 걸었어요.", `${C}, 일반 상식`],
-    ["엔진에 기름을 섞어 주던 **기화기**. 공기가 지나가며 휘발유를 빨아들이는 장치죠.", C],
-    ["1950년대, 독일 작은 차들이 기름을 직접 **뿜어 넣기** 시작합니다.", `${F}. 1950년 골리아트, 1952년 구트브로트`],
+    ["공기에 휘발유가 딸려 오게 하는 **기화기** 때문이었죠. 추우면 잘 섞이지 않았거든요.", C],
+    // 승: 뿜어 넣자는 답
+    ["그럼 직접 **뿜어 넣으면** 어떨까? 1950년대 독일의 작은 차들이 시작합니다.", `${F}. 1950년 골리아트, 1952년 구트브로트. 까닭을 물음으로 풀어 썼다`],
     ["1954년엔 날개 문 **벤츠 300 SL**이 이 방식으로 240마력을 냈어요.", `${S}. 기화기를 쓴 경주차는 175마력`],
-    ["미국도 전자식을 냈지만 **열과 전파**에 약해 금방 접었죠.", `${F}. 벤딕스 일렉트로젝터, 1950년대 후반. 기록된 원인은 열에 약한 종이 콘덴서와 전파 간섭`],
-    ["1967년, 보쉬가 **전자 분사**를 폭스바겐에 얹어 자리 잡게 합니다.", `${F}, Jetronic. D-제트로닉, 벤딕스 특허 사용권을 얻어 개발`],
-    ["1990년대 초가 되자 새 차에서 **기화기는 거의 사라져요**.", `${F}, Carburetor`],
+    ["미국은 한발 더 나갑니다. 1957년 벤딕스가 기름 양을 **전자 장치**에 맡겨요.", `${F}. 일렉트로젝터`],
+    // 전: 실패하고 팔린 기술
+    ["그런데 **열과 전파**에 약해 말썽이었죠. 제대로 팔아 보지도 못하고 접습니다.", `${F}, ${J}. 열에 약한 종이 콘덴서와 전파 간섭`],
+    ["벤딕스는 그 특허를 독일 **보쉬에 넘겨요**. 실패한 기술로 끝나는 듯했습니다.", `${F}. "patents were subsequently sold to Bosch". 뒤 문장은 이야기의 연결`],
+    // 결: 다시 살아난 기술
+    ["보쉬는 그 약점을 고칩니다. 1967년, **폭스바겐**에 실려 드디어 자리를 잡아요.", `${F}, ${J}. D-제트로닉`],
+    ["1990년대 초가 되자 새 차에서 **기화기는 거의 사라집니다**.", `${F}, Carburetor`],
+    ["초크를 당기며 기다리던 아침도 함께 사라졌죠. 이젠 **차가 알아서** 기름을 맞춰요.", "앞 장면의 정리"],
     ["요즘 차는 **인젝터와 연료 필터**가 그 일을 해요. 내 차에 맞는 걸로요.", "일반 상식과 파츠핏 공식 문구"],
   ];
   const spray = (c, x, y, len, u, on = 1, spread = 0.35) => { if (on <= 0) return; c.save(); c.globalAlpha *= on; const r = rng(4); for (let i = 0; i < 60; i++) { const a = Math.PI / 2 + (r() - 0.5) * 2 * spread, k = (r() + u * 2.4) % 1; circle(c, x + Math.cos(a) * len * k, y + Math.sin(a) * len * k, 3 + k * 5, AMBER); } c.restore(); };
@@ -27,6 +34,10 @@
   function s5(c, u) { c.lineWidth = 7; box(c, 360, 600, 360, 280, 20, "#2f5a5a", PAPER); for (let i = 0; i < 6; i++) { c.strokeStyle = AMBER; c.lineWidth = 9; line(c, 400 + i * 56, 880, 400 + i * 56, 930); line(c, 400 + i * 56, 550, 400 + i * 56, 600); } label(c, "제어 장치", 540, 740, 64, PAPER, 900); const f = Math.sin(u * 13) * 8; [200, 270].forEach((x, i) => path(c, `M ${x} ${620 + f * (i ? 1 : -1)} Q ${x + 60} 740 ${x} 790 Q ${x - 60} 740 ${x} ${620 + f} Z`, RED)); c.save(); c.strokeStyle = BLUE; c.lineWidth = 9; for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(960, 720, 60 + i * 50 + ((u * 50) % 50), Math.PI * 0.8, Math.PI * 1.2); c.stroke(); } c.restore(); label(c, "열", 230, 880, 70, RED, 900); label(c, "전파", 890, 930, 70, BLUE, 900); stamp(c, "포기", 540, 740, 120, RED, seg(u, 2.4, 2.8)); label(c, "1950년대 후반 미국", 540, 400, 64, PAPER, 900); }
   function s6(c, u) { bigYear(c, "1967", 400, seg(u, 0.1, 0.6), 190); car(c, "sedan", 540, 960, 1.45, { col: "#8a4a3a" }); ground(c, 960); fade(c, seg(u, 1, 1.4), () => { c.lineWidth = 6; box(c, 190, 580, 220, 100, 14, DARK, AMBER); label(c, "컴퓨터", 300, 632, 50, AMBER, 900); arrow(c, 420, 630, 620, 630, AMBER, 9); inj(c, 720, 690, 0.6); spray(c, 720, 694, 80, u, u % 0.8 < 0.4 ? 1 : 0); }); label(c, "얼마나 뿜을지 전기로 정한다", 540, 1060, 56, PAPER, 700); }
   function s7(c, u) { const k = seg(u, 0.4, 3.2), W0 = 800; label(c, `${Math.round(lerp(1967, 1992, k))}년`, 540, 400, 120, PAPER, 900); c.save(); c.beginPath(); c.moveTo(140, 960); for (let i = 0; i <= 40; i++) { const t = (i / 40) * k; c.lineTo(140 + t * W0, 960 - 400 * (1 / (1 + Math.exp((t - 0.62) * 11)))); } c.lineTo(140 + k * W0, 960); c.closePath(); c.fillStyle = "rgba(139,134,123,.8)"; c.fill(); c.beginPath(); c.moveTo(140, 960); for (let i = 0; i <= 40; i++) { const t = (i / 40) * k; c.lineTo(140 + t * W0, 960 - 400 * (1 - 1 / (1 + Math.exp((t - 0.62) * 11)))); } c.strokeStyle = AMBER; c.lineWidth = 14; c.stroke(); c.restore(); c.save(); c.strokeStyle = PAPER; c.lineWidth = 6; line(c, 140, 540, 140, 960); line(c, 140, 960, 960, 960); c.restore(); label(c, "기화기", 320, 760, 60, INK, 900); fade(c, seg(k, 0.85, 1), () => label(c, "연료 분사", 820, 520, 60, AMBER, 900)); note(c, "흐름을 나타낸 그림 · 실제 수치가 아님", 1, 1060); }
+  function sSmart(c, u) { year(c, 1957); car(c, "fifties", 540, 980, 1.5, { col: "#8a4a3a" }); ground(c, 980); c.lineWidth = 7; box(c, 160, 540, 300, 170, 18, DARK, AMBER); label(c, "전자 장치", 310, 626, 56, AMBER, 900); for (let i = 0; i < 4; i++) circle(c, 200 + i * 72, 680, 9, Math.floor(u * 5) % 4 === i ? AMBER : DIM); arrow(c, 480, 625, 640, 625, AMBER, 10); inj(c, 760, 680, 0.75); spray(c, 760, 684, 100, u, u % 0.8 < 0.4 ? 1 : 0); label(c, "벤딕스", 540, 1060, 64, PAPER, 900); }
+  function sSell(c, u) { const k = inOutCubic(seg(u, 0.8, 3)); shop(c, 230, 960, 0.85, "벤딕스", "#8a4a3a"); shop(c, 850, 960, 0.85, "보쉬", "#2f5a5a"); label(c, "미국", 230, 1040, 56, PAPER, 900); label(c, "독일", 850, 1040, 56, PAPER, 900); ground(c, 960); c.save(); c.translate(lerp(230, 850, k), 560 - Math.sin(k * Math.PI) * 130); c.rotate(lerp(-0.1, 0.1, k)); c.lineWidth = 5; c.fillStyle = CREAM; c.fillRect(-90, -110, 180, 220); label(c, "특허", 0, -50, 56, INK, 900, "center", SERIF); c.strokeStyle = "rgba(21,18,15,.4)"; for (let i = 0; i < 3; i++) line(c, -60, 10 + i * 30, 60 - i * 16, 10 + i * 30); c.restore(); }
+  // 맺는 장면: 처음 장면을 사진으로 돌려보고 지금과 잇는다
+  function sEnd(c, u) { memory(c, u, s1, "그때"); const on = u > 1.4; fall(c, u, 30, "snow", 0, 1080, 690, 1100); car(c, "sedan", 540 + (on ? Math.sin(u * 40) * 2 : 0), 1100, 1.35, { col: "#8a4a3a" }); ground(c, 1100); if (on) label(c, "한 번에 부릉!", 790, 740, 64, AMBER, 900); }
   function s8(c, u) { inj(c, 320, 800, 1.35); spray(c, 320, 806, 170, u, u % 0.9 < 0.5 ? 1 : 0); c.lineWidth = 7; box(c, 660, 560, 220, 300, 40, STEEL, PAPER); box(c, 740, 500, 60, 64, 6, AMBER, PAPER); box(c, 740, 860, 60, 64, 6, AMBER, PAPER); for (let i = 0; i < 5; i++) { c.strokeStyle = INK; line(c, 690, 620 + i * 45, 850, 620 + i * 45); } label(c, "인젝터", 320, 1060, 62, PAPER, 900); label(c, "연료 필터", 770, 1060, 62, PAPER, 900); label(c, "초크 대신", 540, 380, 84, AMBER, 900); }
-  make(24, ROWS, [s1, s2, s3, s4, s5, s6, s7, s8]);
+  make(24, ROWS, [s1, s2, s3, s4, sSmart, s5, sSell, s6, s7, sEnd, s8]);
 })();

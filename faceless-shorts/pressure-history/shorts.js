@@ -3,17 +3,23 @@
   "use strict";
   const { INK, PAPER, DIM, AMBER, RED, SERIF, lerp, seg, outCubic, inOutCubic, rng, drawPart, bigYear, label } = window.Kit;
   const { TAU, path, circle, line, box, fade, note, road, tire, car, person } = window.Shapes;
-  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
+  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, memory, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
 
   const T = "영문 위키백과 Tire-pressure monitoring system", F = "영문 위키백과 Firestone and Ford tire controversy";
   const ROWS = [
+    // 기: 낯선 그림과 보이지 않는 문제
     ["계기판에 뜨는 **느낌표 든 항아리**. 사실은 타이어를 자른 모습입니다.", "일반 상식. 공기압 경고등 그림"],
-    ["승용차에 처음 달린 건 **1986년 포르쉐 959**였어요.", T],
-    ["그땐 비싼 차의 장비였죠. 바뀐 건 **2000년 무렵** 미국에서입니다.", `${T}, Firestone and Ford tire controversy`],
-    ["타이어가 갈라지며 차가 뒤집히는 사고로 **200명 넘게** 숨졌거든요.", `${F}. 238명과 271명으로 기록이 갈려 "200명 넘게"로 썼다`],
-    ["2000년 미국에 **새 법**이 생기고, 2007년부터 새 차마다 경고 장치가 달려요.", `${T}. 2007년 9월 뒤 만든 가벼운 차`],
-    ["기준보다 **25% 빠지면** 불이 켜집니다. 눈으로는 알기 어려운 차이예요.", `${T}. 미국 기준`],
-    ["방식은 두 가지. 바퀴 안 **센서로 재거나**, 바퀴 도는 속도로 짐작하거나.", T],
+    ["바람은 눈으로 알기 어려워요. **25%가 빠져도** 겉으론 거의 같아 보이거든요.", `${T}, 일반 상식. 25%는 미국 기준에서 경고가 켜지는 값`],
+    // 승: 스스로 알리는 바퀴
+    ["그래서 바퀴가 스스로 알리는 장치가 나옵니다. **1986년 포르쉐 959**였죠.", T],
+    // 전: 비싼 차에만, 그리고 사고
+    ["하지만 비싼 차 이야기였어요. 보통 차는 **여전히 알 길이 없었습니다**.", `${T}. 1980년대 고급차의 선택 장비`],
+    ["그러다 1990년대 미국에서 타이어가 갈라져 차가 뒤집혀요. **200명 넘게** 숨집니다.", `${F}. 238명과 271명으로 기록이 갈려 "200명 넘게"로 썼다`],
+    ["타이어 회사와 자동차 회사는 **서로를 탓했어요**. 알맞은 공기압도 다툼거리였죠.", `${F}. 권장 공기압 26과 30을 두고 다툼`],
+    // 결: 법이 되고, 처음 그림의 답
+    ["그래서 2000년 **새 법**이 생겨, 2007년부터 미국 새 차엔 경고 장치가 꼭 달려요.", `${T}. 2007년 9월 뒤 만든 가벼운 차`],
+    ["방식은 두 가지. 바퀴 안 **센서로 재거나**, 바퀴 도는 속도로 짐작하죠.", T],
+    ["이제 그 항아리가 켜지면 알 수 있어요. **많은 사람을 잃고** 얻은 신호라는 걸요.", "앞 장면의 정리"],
     ["센서엔 **배터리**가 들어 있어 언젠가 다해요. 바꿀 땐, 내 차에 맞는 걸로요.", `${T}, 일반 상식과 파츠핏 공식 문구. 직접 재는 방식 기준`],
   ];
   const icon = (c, x, y, s, col) => { c.save(); c.translate(x, y); c.scale(s, s); c.lineCap = c.lineJoin = "round"; c.lineWidth = 20; path(c, "M -76 -120 Q -150 0 -84 96 L 84 96 Q 150 0 76 -120", null, col); c.lineWidth = 12; for (let i = -3; i <= 3; i++) line(c, i * 26, 100, i * 26, 122); c.lineWidth = 22; line(c, 0, -90, 0, 12); circle(c, 0, 54, 14, col); c.restore(); };
@@ -25,6 +31,9 @@
   function s5(c, u) { c.save(); c.translate(320, 740); c.rotate(-0.04); c.fillStyle = CREAM; c.fillRect(-200, -260, 400, 520); label(c, "법", 0, -130, 130, INK, 900, "center", SERIF); c.strokeStyle = "rgba(21,18,15,.4)"; c.lineWidth = 6; for (let i = 0; i < 5; i++) line(c, -140, -10 + i * 46, 140 - (i % 2) * 50, -10 + i * 46); c.restore(); label(c, "2000", 320, 420, 100, PAPER, 900, "center", SERIF); arrow(c, 540, 740, 640, 740, AMBER, 12); fade(c, seg(u, 1.6, 2), () => { label(c, "2007", 820, 420, 100, AMBER, 900, "center", SERIF); for (let i = 0; i < 3; i++) { car(c, "sedan", 820, 660 + i * 160, 0.55, { col: ["#8a4a3a", "#2f5a5a", "#6b5a8a"][i] }); icon(c, 820, 620 + i * 160, 0.18, AMBER); } }); }
   function s6(c, u) { const k = inOutCubic(seg(u, 0.6, 2.2)); side(c, 290, 740, 170, 0); side(c, 790, 740 + 170 * 0.05 * k, 170, 0.05 * k); ground(c, 912); label(c, "100%", 290, 480, 90, MINT, 900); label(c, `${Math.round(100 - 25 * k)}%`, 790, 480, 90, k >= 1 ? RED : PAPER, 900); if (k >= 1 && u % 0.8 < 0.5) icon(c, 540, 480, 0.55, AMBER); label(c, "겉으로는 거의 똑같다", 540, 1040, 66, PAPER, 900); }
   function s7(c, u) { c.save(); c.strokeStyle = DIM; c.lineWidth = 4; line(c, 540, 420, 540, 1080); c.restore(); side(c, 280, 690, 180, 0); c.lineWidth = 5; box(c, 254, 812, 52, 34, 6, AMBER, INK); for (let i = 0; i < 3; i++) { const k = (u * 0.8 + i / 3) % 1; c.save(); c.globalAlpha *= 1 - k; c.lineWidth = 8; c.beginPath(); c.arc(280, 828, 40 + k * 130, Math.PI * 1.15, Math.PI * 1.85); c.strokeStyle = AMBER; c.stroke(); c.restore(); } side(c, 690, 700, 105, 0, u * 4); side(c, 930, 712, 93, 0, u * 4.9); label(c, "느림", 690, 860, 48, MINT, 900); label(c, "빠름", 930, 860, 48, RED, 900); label(c, "직접 재기", 280, 1000, 66, AMBER, 900); label(c, "속도로 짐작", 810, 1000, 66, AMBER, 900); label(c, "바람이 빠지면 더 빨리 돈다", 810, 1075, 38, DIM, 700); label(c, "두 가지 방식", 540, 360, 70, PAPER, 900); }
+  function sBlame(c, u) { person(c, 200, 1040, 1.6, BLUE, -0.1); person(c, 880, 1040, 1.6, RED, 3.24); ground(c, 1040); side(c, 540, 850, 150, 0.04, 0); const a = u % 2.4 < 1.2; bubble(c, "공기압이\n너무 낮았다!", 300, 480, 54, 1, { col: a ? PAPER : DIM, tx: -40 }); bubble(c, "타이어가\n문제였다!", 790, 480, 54, seg(u, 0.8, 1.2), { col: a ? DIM : PAPER, tx: 40 }); label(c, "타이어 회사", 200, 1095, 44, BLUE, 900); label(c, "자동차 회사", 880, 1095, 44, RED, 900); }
+  // 맺는 장면: 처음 장면을 사진으로 돌려보고 지금과 잇는다
+  function sEnd(c, u) { memory(c, u, s1, "처음 그 장면"); ground(c, 1090); tire(c, 330, 950, 140, 0); path(c, "M 180 1090 Q 330 1050 480 1090 Z", "#0f0c0a", PAPER); person(c, 820, 1090, 1.45, BLUE, 2.75); c.save(); c.strokeStyle = STEEL; c.lineWidth = 9; path(c, "M 680 880 Q 560 1010 450 960", null, STEEL); c.restore(); bubble(c, "바람 좀!", 400, 745, 48, seg(u, 1.2, 1.7), { tx: -30, ty: 50 }); }
   function s8(c, u) { c.save(); c.translate(540, 720); c.rotate(-0.12); c.lineWidth = 8; box(c, -230, -110, 330, 220, 36, DARK, PAPER); box(c, 100, -30, 180, 60, 10, AMBER, PAPER); box(c, 280, -20, 60, 40, 8, STEEL, PAPER); const k = 1 - seg(u, 0.6, 2.8) * 0.88; box(c, -190, -58, 190, 116, 12, INK, PAPER); box(c, 0, -26, 18, 52, 4, PAPER); c.fillStyle = k < 0.3 ? RED : MINT; c.fillRect(-180, -48, 170 * k, 96); c.restore(); label(c, "공기압 센서", 540, 420, 90, AMBER, 900); label(c, "안에 든 배터리도 닳는다", 540, 1010, 62, PAPER, 900); }
-  make(25, ROWS, [s1, s2, s3, s4, s5, s6, s7, s8]);
+  make(25, ROWS, [s1, s6, s2, s3, s4, sBlame, s5, s7, sEnd, s8]);
 })();

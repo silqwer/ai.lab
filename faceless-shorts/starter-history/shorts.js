@@ -3,17 +3,25 @@
   "use strict";
   const { INK, PAPER, DIM, AMBER, RED, SERIF, lerp, seg, outCubic, inOutCubic, rng, drawPart, bigYear, label } = window.Kit;
   const { TAU, path, circle, line, box, fade, note, road, tire, car, person } = window.Shapes;
-  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
+  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, memory, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
 
   const S = "영문 위키백과 Starter (engine)", K = "영문 위키백과 Charles F. Kettering";
   const ROWS = [
+    // 기: 위험한 시동과 물음
     ["100여 년 전엔 시동을 걸다가 **뼈가 부러지기도** 했습니다.", S],
-    ["쇠막대를 손으로 돌려야 했는데, 엔진이 **거꾸로 튀면** 막대가 팔을 쳤거든요.", S],
-    ["1908년엔 자동차 사업가 **바이런 카터**가 시동을 걸다 다친 뒤 세상을 떠났죠.", `영문 위키백과 Byron Carter. 턱을 다친 뒤 폐렴. ${K}에는 사인이 다르게 적혀 있고, 이 일이 시동 모터 개발로 이어졌다는 이야기는 근거가 약해 연결해 말하지 않는다`],
-    ["캐딜락은 **전기 시동 장치**를 원했지만, 모터가 너무 커서 차에 안 들어갔어요.", K],
-    ["그래서 찾은 사람이 **찰스 케터링**. 금전 등록기에 모터를 단 기술자였습니다.", `${K}, Starter (engine)`],
-    ["비결은 **잠깐만 세게**. 오래 돌리면 타 버릴 작은 모터를 몇 초만 쓴 거예요.", S],
-    ["1912년 캐딜락에 실립니다. 주문한 장치만 **1만 2천 개**였죠.", `${K}, Starter (engine). 전기 시동 자체는 1896년 영국에도 있어 "최초"라고 하지 않는다`],
+    ["쇠막대를 손으로 돌리다 엔진이 **거꾸로 튀면**, 막대가 팔을 쳤거든요.", S],
+    ["1908년엔 자동차 사업가 **바이런 카터**가 시동을 걸다 다친 뒤 세상을 떠나요.", `영문 위키백과 Byron Carter, ${K}. 이 일이 시동 모터 개발로 이어졌다는 이야기는 근거가 약해 연결해 말하지 않는다`],
+    // 승: 답을 찾아 나선다
+    ["손으로 돌리지 않을 수는 없을까? 캐딜락을 이끌던 **헨리 릴런드**가 답을 찾습니다.", `${K}. 전기 시동 장치를 만들려 했다는 기록을 물음으로 풀어 썼다`],
+    // 전: 막힌 답을 다른 눈으로 보다
+    ["하지만 회사 기술자들이 만든 모터는 **너무 커서** 쓸 수가 없었어요.", `${K}. "failed to develop a self-starter small enough to be practical"`],
+    ["그래서 찾은 사람이 **찰스 케터링**. 금전 등록기에 모터를 단 기술자였죠.", `${K}, Starter (engine)`],
+    ["작은 모터를 세게 돌리면 금방 **타 버립니다**. 그런데 시동엔 몇 초면 충분했어요.", S],
+    ["그래서 **잠깐만 세게** 돌리고 쉬게 했죠. 작은 모터로도 엔진이 깨어났습니다.", S],
+    // 결: 널리 퍼진 답
+    ["1912년 캐딜락에 실려요. 주문한 장치만 **1만 2천 개**였죠.", `${K}. 전기 시동 자체는 1896년 영국에도 있어 "최초"라고 하지 않는다`],
+    ["1920년대엔 거의 모든 새 차에 달려, 힘이 약한 사람도 **혼자 시동을** 걸게 됩니다.", `${S}. "near-universal on most new cars, making it easier for women and elderly people to drive"`],
+    ["뼈가 부러지던 일이 **단추 하나**로 바뀌었어요. 이제 겁내지 않고 시동을 걸죠.", "앞 장면의 정리"],
     ["시동이 무겁다면 **배터리나 시동 모터**를 볼 때예요. 내 차에 맞는 걸로요.", "일반 상식과 파츠핏 공식 문구"],
   ];
   const crank = (c, x, y, a, s = 1, col = AMBER) => { c.save(); c.translate(x, y); c.scale(s, s); c.rotate(a); c.lineCap = "round"; c.strokeStyle = col; c.lineWidth = 16; path(c, "M 0 0 L 0 96 L 62 96", null, col); circle(c, 0, 0, 15, PAPER, INK); c.restore(); };
@@ -25,6 +33,11 @@
   function s5(c, u) { const open = outCubic(seg(u, 1.4, 1.8)); c.lineWidth = 7; box(c, 250, 860, 580, 170, 14, WOOD, PAPER); box(c, 270 - open * 20, 890 + open * 40, 620, 110, 10, BROWN, PAPER); if (open > 0.2) for (let i = 0; i < 6; i++) coin(c, 340 + i * 84, 940 + open * 40, 30); path(c, "M 290 860 L 320 600 Q 540 540 760 600 L 790 860 Z", "#6b4a2c", PAPER); box(c, 390, 420, 300, 130, 12, CREAM, PAPER); label(c, open > 0 ? "$ 12.50" : "$ 0.00", 540, 488, 70, INK, 900); for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) circle(c, 390 + i * 60, 670 + j * 62, 21, (i + j * 3) % 7 === Math.floor(u * 4) % 7 ? AMBER : PAPER, INK); label(c, "손잡이 대신 모터가 여는 서랍", 540, 1095, 48, AMBER, 900); label(c, "찰스 케터링", 540, 340, 56, PAPER, 900); }
   function s6(c, u) { const p = u % 3, on = p < 1.1; motor(c, 400, 830, 1.35, on ? p * 22 : 0); drawPart(c, 0, 850, 830, 160, on ? -p * 7 : 0, STEEL); label(c, on ? "잠깐 세게" : "바로 쉬기", 540, 420, 100, on ? AMBER : DIM, 900); c.lineWidth = 5; box(c, 190, 510, 700, 34, 17, DARK, DIM); box(c, 194, 514, Math.max(26, 692 * (on ? p / 1.1 : 1 - (p - 1.1) / 1.9)), 26, 13, on ? RED : MINT); label(c, "모터의 열", 540, 590, 38, DIM, 700); label(c, "시동 모터", 370, 1070, 48, PAPER, 900); label(c, "엔진 톱니", 850, 1070, 48, PAPER, 900); }
   function s7(c, u) { bigYear(c, "1912", 420, seg(u, 0.1, 0.6), 190); car(c, "old", 540, 860, 1.3, { col: "#2f5a5a" }); ground(c, 860); pop(c, 860, 610, seg(u, 1.2, 1.6), () => { circle(c, 0, 0, 66, AMBER, INK); label(c, "START", 0, 2, 34, INK, 900); }); fade(c, seg(u, 1.6, 2), () => label(c, `${count(u, 1.6, 3.2, 12000)}개 주문`, 540, 1000, 110, AMBER, 900)); }
+  function sAsk(c, u) { person(c, 270, 1040, 1.8, AMBER, -0.5); label(c, "헨리 릴런드", 270, 540, 58, PAPER, 900); car(c, "old", 760, 1040, 1.05, { col: "#2f5a5a" }); ground(c, 1040); bubble(c, "손으로\n안 돌릴 순 없나?", 700, 480, 58, seg(u, 0.6, 1.1), { tx: -110 }); crank(c, 1010, 900, u * 2, 0.8, DIM); fade(c, seg(u, 2.2, 2.6), () => { c.save(); c.strokeStyle = RED; c.lineWidth = 16; line(c, 940, 850, 1060, 1010); line(c, 1060, 850, 940, 1010); c.restore(); }); }
+  function sBurn(c, u) { const k = seg(u, 0.4, 2.6); motor(c, 470, 780, 1.7, u * (4 + 16 * k)); for (let i = 0; i < 4; i++) { const x = 270 + i * 90, f = Math.sin(u * 12 + i) * 12, h = 110 * k; if (h > 6) path(c, `M ${x} ${650 - h + f} Q ${x + 44} ${650 - h * 0.3} ${x} 660 Q ${x - 44} ${650 - h * 0.3} ${x} ${650 - h + f} Z`, i % 2 ? RED : AMBER); } label(c, "계속 돌리면", 330, 400, 66, PAPER, 900); fade(c, k, () => label(c, "탄다!", 760, 400, 110, RED, 900)); fade(c, seg(u, 3.2, 3.6), () => label(c, "시동에 필요한 건 단 몇 초", 540, 1050, 66, AMBER, 900)); }
+  function sAll(c, u) { label(c, "1920년대", 540, 390, 130, PAPER, 900); [["#6b5a8a", 1.0, BLUE], ["#2f5a5a", 0.78, AMBER], ["#8a4a3a", 0.92, MINT]].forEach(([col, s, pc], i) => { const y = 640 + i * 215, k = seg(u, 0.4 + i * 0.7, 0.9 + i * 0.7); fade(c, k, () => { person(c, 270, y, s * 0.72, pc, 0.1); car(c, "old", 640 + (k >= 1 ? Math.sin(u * 40) * 2 : 0), y, 0.72, { col }); label(c, "부릉", 930, y - 70, 52, AMBER, 900); }); ground(c, y); }); }
+  // 맺는 장면: 처음 장면을 사진으로 돌려보고 지금과 잇는다
+  function sEnd(c, u) { memory(c, u, s1, "그때"); const on = u > 2, p = seg(u, 1.6, 1.8) * (1 - seg(u, 2, 2.2)); c.lineWidth = 10; circle(c, 290, 920, 150, STEEL, PAPER); circle(c, 290, 920, 118 - p * 10, on ? AMBER : DARK, INK); label(c, "START", 290, 922, 56, on ? INK : PAPER, 900); label(c, on ? "부릉!" : "꾹", 760, 780, 90, on ? AMBER : DIM, 900); car(c, "sedan", 750 + (on ? Math.sin(u * 40) * 2 : 0), 1080, 0.95, { col: "#4a5a66" }); }
   function s8(c, u) { c.lineWidth = 6; c.save(); c.translate(0, 0); box(c, 120, 600, 330, 250, 18, "#2b3a45", PAPER); box(c, 170, 560, 60, 44, 6, RED, PAPER); box(c, 340, 560, 60, 44, 6, STEEL, PAPER); label(c, "+", 200, 660, 80, RED, 900); label(c, "−", 370, 660, 80, PAPER, 900); label(c, "배터리", 285, 930, 56, PAPER, 900); c.restore(); motor(c, 760, 720, 1.1, seg(u, 2.4, 5) * 26); label(c, "시동 모터", 760, 930, 56, PAPER, 900); label(c, u < 2.4 ? "끼리릭… 끼릭…" : "부릉!", 540, 420, 110, u < 2.4 ? DIM : AMBER, 900); c.save(); c.strokeStyle = AMBER; c.lineWidth = 9; c.setLineDash([20, 16]); c.lineDashOffset = -u * 80; line(c, 450, 720, 570, 720); c.restore(); }
-  make(11, ROWS, [s1, s2, s3, s4, s5, s6, s7, s8]);
+  make(11, ROWS, [s1, s2, s3, sAsk, s4, s5, sBurn, s6, s7, sAll, sEnd, s8]);
 })();

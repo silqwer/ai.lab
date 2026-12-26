@@ -5,13 +5,15 @@
   const { INK, PAPER, DIM, AMBER, RED, SERIF, lerp, seg, outCubic, outBack, rng, label, episode } = K, { TAU, path, circle, line, box, fade } = S;
   const BLUE = "#6f9cb8", MINT = "#8fb8a0", STEEL = "#8b867b", WOOD = "#8a6238", DARK = "#211b15", BROWN = "#33291f", CREAM = "#e8dcc0";
 
-  // rows = [자막, 근거, 읽을 말(없으면 자막 그대로)]. 첫 장면 5초, 끝 장면 8.5초, 나머지는 자막 길이에 맞춰 나눠 52초로 맞춘다
+  // rows = [자막, 근거, 읽을 말(없으면 자막 그대로)]. 끝에서 두 번째 줄은 이야기를 맺는 장면이다
   const SLOGAN = " 내 차에 맞는 부품, 파츠핏에서 한번에.";
-  function script(rows, total = 52, head = 5, tail = 8.5) {
-    const mid = rows.slice(1, -1), w = mid.map(([cap]) => 26 + cap.replaceAll("**", "").length), sum = w.reduce((a, b) => a + b); let t = 0;
-    return rows.map(([cap, src, say], i) => { const last = i === rows.length - 1, d = i === 0 ? head : last ? tail : ((total - head - tail) * w[i - 1]) / sum, t0 = t; t = last ? total : Math.round((t + d) * 10) / 10; return { t0, t1: t, cap, src, say: (say || cap.replaceAll("**", "")) + (last ? SLOGAN : "") }; });
-  }
-  const make = (no, rows, draws) => episode({ series: `부품으로 보는 자동차사 · EP.${no}`, scenes: script(rows), endAt: 5.4, draws });
+  // 전체 길이를 맞추지 않고 장면마다 읽는 시간에 숨 고를 틈을 더한다. 맺는 장면은 1.5초 더 머문다
+  const paced = (rows, tail = 9.8) => { let t = 0; return rows.map(([cap, src, say], i) => { const last = i === rows.length - 1, d = last ? tail : Math.max(5, cap.replaceAll("**", "").length * 0.135 + 1.1) + (i === rows.length - 2 ? 1.5 : 0), t0 = t; t = Math.round((t + d) * 10) / 10; return { t0, t1: t, cap, src, say: (say || cap.replaceAll("**", "")) + (last ? SLOGAN : "") }; }); };
+  const make = (no, rows, draws) => episode({ series: `부품으로 보는 자동차사 · EP.${no}`, scenes: paced(rows), endAt: 5.8, draws });
+
+  // 맺는 장면 위쪽: 첫 장면을 작은 사진으로 다시 보여 준다. 아래쪽(y 690~1120)은 편마다 지금 모습을 그린다
+  const memory = (c, u, first, tag) => { const k = outCubic(seg(u, 0, 0.6)); c.save(); c.translate(320, 460); c.rotate(lerp(-0.2, -0.045, k)); c.lineWidth = 4; c.fillStyle = CREAM; c.fillRect(-232, -204, 464, 408); c.beginPath(); c.rect(-216, -188, 432, 376); c.clip(); c.fillStyle = INK; c.fillRect(-216, -188, 432, 376); c.scale(0.4, 0.4); c.translate(-540, -710); first(c, 2.6 + Math.min(u, 2) * 0.6, 0); c.restore();
+    label(c, tag, 790, 400, tag.length > 3 ? 60 : 84, PAPER, 900); fade(c, seg(u, 0.5, 0.9), () => { arrow(c, 790, 470, 790, 570, AMBER, 11); label(c, "지금", 790, 625, 72, AMBER, 900); }); };
 
   const pop = (c, x, y, k, fn, rot = 0) => { if (k <= 0) return; const s = outBack(Math.min(1, k)); c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); fn(); c.restore(); };
   const stamp = (c, s, x, y, size, col, k, rot = -0.08) => pop(c, x, y, k, () => { c.font = `900 ${size}px ${K.SANS}`; const w = c.measureText(s).width + size * 0.9; c.lineWidth = 8; box(c, -w / 2, -size * 0.85, w, size * 1.7, 14, "rgba(21,18,15,.88)", col); label(c, s, 0, 2, size, col, 900); }, rot);
@@ -35,5 +37,9 @@
   const coin = (c, x, y, r) => { c.lineWidth = 4; circle(c, x, y, r, AMBER, INK); label(c, "$", x, y + 2, r * 1.2, INK, 900); };
   const ground = (c, y) => { c.save(); c.strokeStyle = DIM; c.lineWidth = 3; line(c, 0, y, 1080, y); c.restore(); };
   const count = (u, a, b, n) => Math.round(n * outCubic(seg(u, a, b))).toLocaleString("ko-KR");
-  window.Props = { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count };
+  // 연도, 종이 문서, 회사 건물: 기승전결 대본에서 새로 자주 쓰는 그림
+  const year = (c, s, col = PAPER, y = 400) => label(c, String(s), 540, y, 170, col, 900, "center", SERIF);
+  const paper = (c, x, y, s, title, sub, k = 1, rot = -0.04) => pop(c, x, y, k, () => { c.scale(s, s); c.fillStyle = CREAM; c.fillRect(-190, -250, 380, 500); label(c, title, 0, -140, title.length > 1 ? 96 : 130, INK, 900, "center", SERIF); c.strokeStyle = "rgba(21,18,15,.4)"; c.lineWidth = 6; for (let i = 0; i < 4; i++) line(c, -130, -20 + i * 44, 130 - (i % 2) * 50, -20 + i * 44); label(c, sub, 0, 198, 44, "#6b5d48", 900); }, rot);
+  const shop = (c, x, y, s, name, col = STEEL) => { c.save(); c.translate(x, y); c.scale(s, s); c.lineWidth = 6; box(c, -200, -300, 400, 300, 6, col, PAPER); box(c, -220, -340, 440, 90, 10, DARK, PAPER); c.font = `900 56px ${K.SANS}`; label(c, name, 0, -294, Math.min(56, (56 * 400) / c.measureText(name).width), PAPER, 900); for (let i = 0; i < 3; i++) box(c, -165 + i * 120, -210, 90, 80, 6, "#e8c98a", INK); box(c, -50, -100, 100, 100, 6, INK, PAPER); c.restore(); };
+  window.Props = { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, year, paper, shop, memory, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count };
 })();

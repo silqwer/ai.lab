@@ -3,17 +3,24 @@
   "use strict";
   const { INK, PAPER, DIM, AMBER, RED, SERIF, lerp, seg, outCubic, inOutCubic, rng, drawPart, bigYear, label } = window.Kit;
   const { TAU, path, circle, line, box, fade, note, road, tire, car, person } = window.Shapes;
-  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
+  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, year, memory, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
 
   const A = "영문 위키백과 Anti-lock braking system";
   const ROWS = [
+    // 기: 떨리는 발밑과 비행기
     ["급브레이크에서 발밑이 **드르륵** 떨리는 건, 대개 고장이 아닙니다.", `${A}, 일반 상식. 소리나 떨림이 평소에도 나면 점검이 필요하다`],
-    ["그 기술은 원래 **비행기**의 것이었어요.", A],
-    ["1920년 프랑스의 **가브리엘 부아쟁**이 비행기 브레이크로 실험을 시작하죠.", A],
-    ["1950년대엔 영국 비행기에 퍼집니다. 젖은 활주로에서 거리를 **최대 30%** 줄였대요.", `${A}. 던롭 맥사렛`],
-    ["1978년, 벤츠와 보쉬가 **전자식 ABS**를 승용차에 얹어요.", `${A}. S클래스. 1971년 크라이슬러 등 앞선 차도 있어 "최초"라고 하지 않는다`],
-    ["바퀴가 잠기려 하면 풀었다 잡았다, **1초에 15번쯤** 되풀이합니다.", A],
-    ["핵심은 **핸들이 듣는다**는 것. 눈길이나 자갈길에선 더 밀릴 수도 있어요.", `${A}. "항상 짧아진다"는 말은 사실이 아니다`],
+    ["시작은 **비행기**였어요. 내려앉으며 세게 멈추면 바퀴가 잠겨 미끄러졌거든요.", `${A}. "threshold braking on aircraft is nearly impossible"`],
+    // 승: 풀어 주면 멈춘다
+    ["1920년 프랑스의 **부아쟁**이 실험합니다. 잠기려 할 때마다 살짝 풀어 주면?", `${A}. 압력을 풀어 주는 장치를 물음으로 풀어 썼다`],
+    ["통했어요. 1950년대 비행기에 퍼져, 미끄러운 활주로에서 거리를 **최대 30%** 줄였대요.", `${A}. 던롭 맥사렛`],
+    // 전: 땅에서는 외면받다
+    ["땅에선 달랐어요. 1958년 오토바이 시험은 성공했지만, 회사는 **앞날이 없다**고 봤죠.", `${A}. 로열 엔필드 기술 책임자 "saw little future in the system"`],
+    ["1960년대 자동차에도 얹어 봤지만, **비싸고 말썽**이 잦아 퍼지지 못했습니다.", `${A}. "expensive and unreliable"`],
+    // 결: 전자 장치가 연 길
+    ["길을 연 건 **전자 장치**였어요. 1978년 벤츠와 보쉬가 전자식 ABS를 차에 얹습니다.", `${A}. S클래스. 1971년 크라이슬러 등 앞선 차도 있어 "최초"라고 하지 않는다`],
+    ["바퀴가 잠기려 하면 풀었다 잡았다, **1초에 15번쯤** 되풀이해요.", A],
+    ["덕분에 급히 밟아도 **핸들이 듣죠**. 다만 눈길이나 자갈길에선 더 밀릴 수도 있어요.", `${A}. "항상 짧아진다"는 말은 사실이 아니다`],
+    ["그러니 발밑이 드르륵 떨려도 놀라지 마세요. **비행기에서 온 기술**이 일하는 중이에요.", "앞 장면의 정리와 일반 상식"],
     ["ABS도 **타이어와 패드**가 좋아야 제 몫을 해요. 내 차에 맞는 걸로요.", "일반 상식과 파츠핏 공식 문구"],
   ];
   const disc = (c, x, y, r, a, lock) => { c.save(); c.translate(x, y); c.lineWidth = 7; circle(c, 0, 0, r, "#14110e", PAPER); circle(c, 0, 0, r * 0.66, STEEL, PAPER); c.rotate(a); for (let i = 0; i < 5; i++) { c.rotate(TAU / 5); circle(c, r * 0.4, 0, r * 0.09, INK); } circle(c, 0, 0, r * 0.18, INK, PAPER); c.restore(); if (lock) { c.save(); c.lineWidth = 6; box(c, x + r * 0.42, y - r * 0.5, r * 0.36, r * 0.62, 12, RED, INK); c.restore(); } };
@@ -24,6 +31,10 @@
   function s5(c, u) { bigYear(c, "1978", 420, seg(u, 0.1, 0.6)); car(c, "sedan", 540, 980, 1.6, { col: "#8b867b" }); ground(c, 980); [[265, 906], [822, 906]].forEach(([x, y], i) => { const k = seg(u, 1 + i * 0.3, 1.4 + i * 0.3); fade(c, k, () => { c.save(); c.setLineDash([12, 10]); c.lineWidth = 6; circle(c, x, y, 96, null, AMBER); c.restore(); line(c, x, y - 96, 560, 660); }); }); fade(c, seg(u, 1.4, 1.8), () => { c.lineWidth = 6; box(c, 450, 580, 220, 100, 14, DARK, AMBER); label(c, "컴퓨터", 560, 632, 50, AMBER, 900); }); }
   function s6(c, u) { const g = Math.floor(u * 5) % 2 === 0; disc(c, 540, 700, 230, Math.floor(u * 5) * 0.5 + (g ? 0 : (u * 5) % 1) * 0.5, false); c.lineWidth = 6; box(c, 540 + (g ? 92 : 170), 600, 90, 150, 14, g ? RED : STEEL, INK); label(c, g ? "잡고" : "풀고", 540, 400, 110, g ? RED : MINT, 900); c.lineWidth = 8; c.beginPath(); for (let i = 0; i < 30; i++) { const y = Math.floor(i / 2 + u * 5) % 2 ? 990 : 1040; c.lineTo(120 + i * 29, y); c.lineTo(120 + (i + 1) * 29, y); } c.strokeStyle = AMBER; c.stroke(); note(c, "그림은 느리게 · 실제로는 1초에 15번쯤", 1, 1120); }
   function s7(c, u) { const k = seg(u % 3.6, 0.3, 2.6); [["없으면", 280, false], ["ABS", 800, true]].forEach(([n, x, on]) => { c.fillStyle = "#2a2621"; c.fillRect(x - 210, 470, 420, 600); c.save(); c.setLineDash([40, 34]); c.strokeStyle = DIM; c.lineWidth = 6; line(c, x, 480, x, 1070); c.restore(); c.lineWidth = 5; box(c, x - 60, 560, 120, 90, 8, RED, PAPER); label(c, "!", x, 606, 70, PAPER, 900); const kk = on ? k : Math.min(k, 0.72), y = lerp(1010, 560, kk), dx = on ? -128 * inOutCubic(seg(k, 0.2, 0.6)) : 0; c.save(); c.translate(x + dx, y); c.rotate(on ? -0.4 * Math.sin(Math.PI * seg(k, 0.2, 0.6)) : 0); box(c, -46, -76, 92, 152, 24, on ? MINT : STEEL, PAPER); box(c, -34, -44, 68, 34, 8, "#2b3a45"); c.restore(); if (!on && k > 0.72) label(c, "쿵", x + 120, 700, 80, RED, 900); label(c, n, x, 420, 66, on ? MINT : PAPER, 900); }); }
+  function sMoto(c, u) { year(c, 1958, PAPER, 340); const x = lerp(120, 400, outCubic(seg(u, 0, 2))); spoke(c, x - 120, 900, 90, u * 5, PAPER, 12, 14); spoke(c, x + 150, 900, 90, u * 5, PAPER, 12, 14); c.lineWidth = 12; path(c, `M ${x - 120} 900 L ${x - 40} 800 L ${x + 90} 790 L ${x + 150} 900 M ${x + 90} 790 L ${x + 80} 700 L ${x + 40} 690`, null, PAPER); path(c, `M ${x - 110} 780 Q ${x - 30} 730 ${x + 90} 760 L ${x + 70} 830 L ${x - 60} 840 Z`, RED, INK); c.lineCap = "round"; c.strokeStyle = BLUE; c.lineWidth = 42; line(c, x - 60, 740, x - 30, 630); c.lineWidth = 18; line(c, x - 26, 650, x + 50, 690); circle(c, x - 20, 575, 38, PAPER); ground(c, 992); person(c, 880, 992, 1.35, STEEL, 2.6); fade(c, seg(u, 1.4, 1.8), () => label(c, "시험 성공", x, 1065, 60, MINT, 900)); bubble(c, "글쎄, 앞날이…", 800, 555, 52, seg(u, 2.6, 3), { tx: 60 }); }
+  function sExp(c, u) { car(c, "fifties", 420, 900, 1.35, { col: "#2f5a5a" }); ground(c, 900); label(c, "1960년대", 540, 380, 120, PAPER, 900); const n = Math.floor(seg(u, 0.4, 2) * 9); for (let i = 0; i < n; i++) coin(c, 900, 860 - i * 40, 36); if (u > 2) for (let i = 0; i < 3; i++) { const p = (u * 0.6 + i / 3) % 1; c.save(); c.globalAlpha *= (1 - p) * 0.7; circle(c, 670 + i * 20, 690 - p * 160, 24 + p * 40, DIM); c.restore(); } fade(c, seg(u, 1.2, 1.6), () => label(c, "비싸고", 330, 1030, 80, AMBER, 900)); fade(c, seg(u, 2.2, 2.6), () => label(c, "말썽 많고", 730, 1030, 80, RED, 900)); }
+  // 맺는 장면: 처음 장면을 사진으로 돌려보고 지금과 잇는다
+  function sEnd(c, u) { memory(c, u, s1, "처음 그 장면"); plane(c, 250, 850, 0.95, -0.08); arrow(c, 440, 900, 550, 940, AMBER, 11); car(c, "sedan", 770 + Math.sin(u * 30) * 2, 1080, 1.05, { col: "#4a5a66" }); ground(c, 1080); }
   function s8(c, u) { disc(c, 300, 720, 190, u, false); c.lineWidth = 6; box(c, 640, 590, 300, 90, 14, STEEL, PAPER); box(c, 640, 680, 300, 100, 14, "#6b4a2c", PAPER); label(c, "타이어", 300, 990, 64, PAPER, 900); label(c, "브레이크 패드", 790, 990, 64, PAPER, 900); label(c, "+", 560, 710, 120, AMBER, 900); label(c, "ABS의 짝", 540, 420, 90, AMBER, 900); const k = seg(u, 1.6, 2.6); fade(c, k, () => { arrow(c, 980, 690, 980, 780, RED, 7); label(c, "두께 확인", 790, 850, 48, RED, 900); }); }
-  make(23, ROWS, [s1, s2, s3, s4, s5, s6, s7, s8]);
+  make(23, ROWS, [s1, s2, s3, s4, sMoto, sExp, s5, s6, s7, sEnd, s8]);
 })();

@@ -27,25 +27,25 @@ ai 관련 실습 레포
 | faceless-shorts · 지프 부품으로 만든 첫 국산차 (얼굴 없는 역사 쇼츠 EP.4, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/sibal-history/) |
 | faceless-shorts · 택시로 150만 km를 달린 조랑말 (얼굴 없는 역사 쇼츠 EP.5, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/pony-history/) |
 | faceless-shorts · 설계만 288번 고친 엔진 (얼굴 없는 역사 쇼츠 EP.6, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/engine-history/) |
-| faceless-shorts · 창을 닦으려고 멈춰 서던 전차 (얼굴 없는 역사 쇼츠 EP.7, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/wiper-history/) |
-| faceless-shorts · 눈 깜빡임에서 나온 와이퍼 (얼굴 없는 역사 쇼츠 EP.8, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/blink-history/) |
-| faceless-shorts · 아들의 세발자전거에서 나온 타이어 (얼굴 없는 역사 쇼츠 EP.9, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/tire-history/) |
-| faceless-shorts · 특허를 모두에게 열어 준 안전벨트 (얼굴 없는 역사 쇼츠 EP.10, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/belt-history/) |
-| faceless-shorts · 시동 걸다 뼈가 부러지던 시절 (얼굴 없는 역사 쇼츠 EP.11, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/starter-history/) |
-| faceless-shorts · 손거울로 뒤를 본 레이서 (얼굴 없는 역사 쇼츠 EP.12, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/mirror-history/) |
-| faceless-shorts · 영화배우가 만든 신호 팔 (얼굴 없는 역사 쇼츠 EP.13, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/signal-history/) |
-| faceless-shorts · 눈 깜빡할 새 터지는 주머니 (얼굴 없는 역사 쇼츠 EP.14, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/airbag-history/) |
-| faceless-shorts · 떨어졌는데 흩어지지 않은 유리병 (얼굴 없는 역사 쇼츠 EP.15, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/glass-history/) |
-| faceless-shorts · 이름이 곧 광고였던 부품 (얼굴 없는 역사 쇼츠 EP.16, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/oilfilter-history/) |
-| faceless-shorts · 1초에 100번 번개를 만드는 부품 (얼굴 없는 역사 쇼츠 EP.17, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/plug-history/) |
-| faceless-shorts · 160년 넘게 같은 원리인 배터리 (얼굴 없는 역사 쇼츠 EP.18, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/battery-history/) |
-| faceless-shorts · 트렁크 절반을 차지한 에어컨 (얼굴 없는 역사 쇼츠 EP.19, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/aircon-history/) |
-| faceless-shorts · 모든 차가 똑같은 눈을 달던 시절 (얼굴 없는 역사 쇼츠 EP.20, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/lamp-history/) |
-| faceless-shorts · 비명이라는 이름의 경적 (얼굴 없는 역사 쇼츠 EP.21, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/horn-history/) |
-| faceless-shorts · 배기관 속에 숨은 백금 (얼굴 없는 역사 쇼츠 EP.22, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/catalyst-history/) |
-| faceless-shorts · 비행기에서 내려온 브레이크 (얼굴 없는 역사 쇼츠 EP.23, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/abs-history/) |
-| faceless-shorts · 초크를 당기던 겨울 아침 (얼굴 없는 역사 쇼츠 EP.24, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/injection-history/) |
-| faceless-shorts · 계기판에 뜨는 느낌표 항아리 (얼굴 없는 역사 쇼츠 EP.25, 52초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/pressure-history/) |
+| faceless-shorts · 창을 닦으려고 멈춰 서던 전차 (얼굴 없는 역사 쇼츠 EP.7, 80초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/wiper-history/) |
+| faceless-shorts · 눈 깜빡임에서 나온 와이퍼 (얼굴 없는 역사 쇼츠 EP.8, 83초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/blink-history/) |
+| faceless-shorts · 아들의 세발자전거에서 나온 타이어 (얼굴 없는 역사 쇼츠 EP.9, 76초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/tire-history/) |
+| faceless-shorts · 특허를 모두에게 열어 준 안전벨트 (얼굴 없는 역사 쇼츠 EP.10, 77초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/belt-history/) |
+| faceless-shorts · 시동 걸다 뼈가 부러지던 시절 (얼굴 없는 역사 쇼츠 EP.11, 83초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/starter-history/) |
+| faceless-shorts · 손거울로 뒤를 본 레이서 (얼굴 없는 역사 쇼츠 EP.12, 80초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/mirror-history/) |
+| faceless-shorts · 영화배우가 만든 신호 팔 (얼굴 없는 역사 쇼츠 EP.13, 77초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/signal-history/) |
+| faceless-shorts · 눈 깜빡할 새 터지는 주머니 (얼굴 없는 역사 쇼츠 EP.14, 80초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/airbag-history/) |
+| faceless-shorts · 떨어졌는데 흩어지지 않은 유리병 (얼굴 없는 역사 쇼츠 EP.15, 78초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/glass-history/) |
+| faceless-shorts · 이름이 곧 광고였던 부품 (얼굴 없는 역사 쇼츠 EP.16, 83초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/oilfilter-history/) |
+| faceless-shorts · 1초에 100번 번개를 만드는 부품 (얼굴 없는 역사 쇼츠 EP.17, 79초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/plug-history/) |
+| faceless-shorts · 160년 넘게 같은 원리인 배터리 (얼굴 없는 역사 쇼츠 EP.18, 79초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/battery-history/) |
+| faceless-shorts · 트렁크 절반을 차지한 에어컨 (얼굴 없는 역사 쇼츠 EP.19, 78초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/aircon-history/) |
+| faceless-shorts · 모든 차가 똑같은 눈을 달던 시절 (얼굴 없는 역사 쇼츠 EP.20, 76초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/lamp-history/) |
+| faceless-shorts · 비명이라는 이름의 경적 (얼굴 없는 역사 쇼츠 EP.21, 81초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/horn-history/) |
+| faceless-shorts · 배기관 속에 숨은 백금 (얼굴 없는 역사 쇼츠 EP.22, 76초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/catalyst-history/) |
+| faceless-shorts · 비행기에서 내려온 브레이크 (얼굴 없는 역사 쇼츠 EP.23, 80초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/abs-history/) |
+| faceless-shorts · 초크를 당기던 겨울 아침 (얼굴 없는 역사 쇼츠 EP.24, 77초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/injection-history/) |
+| faceless-shorts · 계기판에 뜨는 느낌표 항아리 (얼굴 없는 역사 쇼츠 EP.25, 72초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/pressure-history/) |
 
 ## 폴더
 - [anatomy/](anatomy/) · 기술 개념을 움직이는 아이소메트릭 기계로 설명하는 스킬 실습

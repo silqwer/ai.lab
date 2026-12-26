@@ -3,18 +3,25 @@
   "use strict";
   const { INK, PAPER, DIM, AMBER, RED, SERIF, lerp, seg, outCubic, inOutCubic, rng, drawPart, bigYear, label } = window.Kit;
   const { TAU, path, circle, line, box, fade, note, road, tire, car, person } = window.Shapes;
-  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
+  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, year, memory, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
 
   const F = "영문 위키백과 Florence Lawrence", A = "영문 위키백과 Automotive lighting", T = "영문 위키백과 Trafficators";
   const ROWS = [
+    // 기: 팔로 하던 신호와 이름 없는 스타
     ["깜빡이가 없던 시절, 운전자는 **팔을 내밀어** 방향을 알렸습니다.", A],
-    ["1910년대, 영화배우 **플로렌스 로렌스**가 팔 대신 움직이는 장치를 만들어요.", `${F}, Automotive lighting. 신호 팔은 1900년대 유럽에도 있어 "최초"라고 하지 않는다`],
-    ["브레이크를 밟으면 뒤에 **멈춤 표시**가 올라오는 장치도요.", F],
-    ["하지만 **특허를 내지 않아서** 이름도 돈도 남기지 못했죠.", `${F}, Automotive lighting`],
-    ["유럽 차에선 옆구리에서 **불 켜진 팔**이 올라왔어요. 철도 신호기를 닮았죠.", T],
-    ["그 뒤 깜빡이는 불로 바뀝니다. **똑딱 소리**는 열에 휘는 쇠판이 낸 거예요.", A],
-    ["1분에 **60번에서 120번**. 갑자기 빨라졌다면 전구가 나갔다는 신호죠.", A],
-    ["똑딱이 빨라졌다면 **전구부터** 보세요. 내 차에 맞는 걸로요.", "일반 상식과 파츠핏 공식 문구"],
+    ["같은 시절 극장엔 **이름 없는 스타**가 있었어요. 영화사가 이름을 감췄거든요.", `${F}. 팬들은 "바이오그래프 걸"이라고 불렀다`],
+    // 승: 이름을 알리고 장치를 만든다
+    ["마침내 이름을 알린 배우 **플로렌스 로렌스**. 이번엔 팔 대신 움직이는 신호 팔을 만들어요.", `${F}, Automotive lighting. 신호 팔은 1900년대 유럽에도 있어 "최초"라고 하지 않는다`],
+    ["브레이크를 밟으면 뒤에 **멈춤 표시**가 올라오는 장치도 만들었죠.", F],
+    // 전: 특허도 이름도 남지 않았다
+    ["하지만 **특허를 내지 않았어요**. 발명한 사람의 이름은 또 가려집니다.", `${F}. "she received no credit for, nor profit from, either one"`],
+    ["1915년엔 촬영장 불로 크게 다쳐요. 돌아왔을 땐 **작은 역할**뿐이었죠.", `${F}. 1924년 뒤로는 이름이 오르지 않는 단역`],
+    ["그사이 차는 달라집니다. 유럽 차에선 옆구리에서 **불 켜진 팔**이 올라왔고,", T],
+    ["그 팔은 다시 깜빡이는 불이 돼요. **똑딱 소리**는 열에 휘는 쇠판이 낸 거예요.", A],
+    // 결: 되찾은 이름과 처음 장면의 답
+    ["로렌스의 무덤엔 오래 이름이 없었어요. 1991년에야 **첫 영화 스타**라는 비석이 섭니다.", `${F}. 비문 "The Biograph Girl/The First Movie Star". 이름이 먼저 알려진 배우는 따로 있다는 연구가 있어 비석의 말로만 썼다`],
+    ["창밖으로 내밀던 팔 대신, 이제 **불빛**이 말해 줍니다. 저 이쪽으로 가요.", "앞 장면의 정리"],
+    ["똑딱이 갑자기 빨라졌다면 **전구가 나갔다**는 신호예요. 내 차에 맞는 걸로 바꿔요.", `${A}, 파츠핏 공식 문구`],
   ];
   const on = (u, f = 1.5) => (u * f) % 1 < 0.5;
   function s1(c, u) { const p = Math.floor(u / 1.25) % 3, ang = [0, -1.2, 0.9][p], n = ["좌회전", "우회전", "멈춤"][p]; c.save(); c.translate(170, 0); c.lineWidth = 7; box(c, 180, 560, 560, 420, 60, "#5a4636", PAPER); box(c, 260, 610, 400, 170, 20, "#2b3a45", PAPER); circle(c, 350, 720, 62, STEEL); circle(c, 270, 990, 66, INK, PAPER); circle(c, 650, 990, 66, INK, PAPER); circle(c, 250, 870, 24, RED); circle(c, 670, 870, 24, RED); c.save(); c.translate(190, 760); c.scale(-1, 1); c.rotate(ang); c.lineCap = "round"; c.strokeStyle = BLUE; c.lineWidth = 40; line(c, 0, 0, 170, 0); if (p === 1) { c.translate(170, 0); } circle(c, p === 1 ? 26 : 196, 0, 30, PAPER); c.restore(); c.restore(); label(c, n, 540, 400, 110, AMBER, 900); note(c, "왼쪽에 앉은 운전자를 뒤에서 본 모습", 1, 1110); }
@@ -23,7 +30,11 @@
   function s4(c, u) { c.save(); c.translate(540, 720); c.lineWidth = 5; c.rotate(-0.03); c.fillStyle = CREAM; c.fillRect(-270, -350, 540, 700); label(c, "특 허", 0, -268, 60, INK, 900, "center", SERIF); c.strokeStyle = "rgba(21,18,15,.35)"; c.setLineDash([14, 12]); [["이름", -90], ["번호", 40], ["날짜", 170]].forEach(([n, y]) => { label(c, n, -190, y, 40, "#6b5d48", 700, "left"); line(c, -90, y + 20, 200, y + 20); }); c.restore(); pop(c, 560, 740, seg(u, 1.4, 1.8), () => label(c, "?", 0, 0, 420, RED, 900)); label(c, "빈칸으로 남은 특허", 540, 320, 56, PAPER, 900); }
   function s5(c, u) { const k = outCubic(seg(Math.sin(u * 2 - 0.6), 0, 0.5)); car(c, "fifties", 600, 1000, 1.25, { col: "#2f5a5a" }); ground(c, 1000); c.save(); c.translate(560, 838); c.rotate(-k * 1.45 - 0.05); c.lineWidth = 5; c.shadowColor = AMBER; c.shadowBlur = k > 0.5 ? 40 : 0; box(c, 0, -17, 160, 34, 12, k > 0.5 ? AMBER : STEEL, PAPER); c.restore(); c.lineWidth = 6; c.strokeStyle = STEEL; c.lineWidth = 22; line(c, 170, 1000, 170, 440); c.save(); c.translate(170, 470); c.rotate(-k * 0.8); c.lineWidth = 5; box(c, 0, -24, 200, 48, 4, RED, PAPER); c.restore(); label(c, "철도 신호기", 230, 1070, 46, DIM, 700); label(c, "자동차 신호 팔", 700, 1070, 46, AMBER, 900); }
   function s6(c, u) { const o = on(u, 1.2), b = o ? 46 : 0; c.lineWidth = 8; circle(c, 800, 600, 130, o ? AMBER : DARK, PAPER); if (o) { c.save(); c.globalAlpha = 0.25; circle(c, 800, 600, 220, AMBER); c.restore(); } c.strokeStyle = STEEL; c.lineWidth = 12; line(c, 150, 760, 200, 760); path(c, `M 200 760 Q 340 ${760 - b * 0.4} 470 ${760 - b}`, null, o ? STEEL : RED); c.lineWidth = 22; path(c, `M 200 760 Q 340 ${760 - b * 0.4} 470 ${760 - b}`, null, o ? STEEL : RED); circle(c, 480, 720, 18, AMBER, INK); c.strokeStyle = AMBER; c.lineWidth = 8; path(c, "M 480 700 L 480 600 L 670 600", null, o ? AMBER : DIM); label(c, o ? "똑" : "딱", 340, 470, 170, o ? AMBER : PAPER, 900); label(c, "열에 휘는 쇠판", 340, 870, 50, PAPER, 900); label(c, "휘면 붙고, 식으면 떨어진다", 540, 1010, 54, DIM, 700); note(c, "원리만 단순하게 그린 그림", 1, 1100); }
-  function s7(c, u) { [["정상", 300, 1.4, MINT], ["전구 고장", 780, 3.6, RED]].forEach(([n, x, f, col]) => { const o = on(u, f); c.lineWidth = 8; if (o) { c.save(); c.globalAlpha = 0.25; circle(c, x, 580, 200, AMBER); c.restore(); } path(c, `M ${x - 130} 580 L ${x - 10} 480 L ${x - 10} 540 L ${x + 120} 540 L ${x + 120} 620 L ${x - 10} 620 L ${x - 10} 680 Z`, o ? AMBER : DARK, PAPER); label(c, n, x, 830, 64, col, 900); for (let i = 0; i < 12; i++) { const h = (i * f * 0.33) % 1 < 0.5 ? 60 : 14; c.fillStyle = col; c.fillRect(x - 160 + i * 28, 960 - h, 18, h); } }); label(c, "똑딱 속도가 알려 준다", 540, 1060, 56, PAPER, 900); label(c, "1분에 60~120번", 540, 350, 70, PAPER, 900); }
+  function sStar(c, u) { const g = c.createLinearGradient(0, 300, 0, 900); g.addColorStop(0, "rgba(239,228,204,.35)"); g.addColorStop(1, "rgba(239,228,204,.08)"); path(c, "M 1010 330 L 1010 380 L 830 880 L 250 880 L 250 420 Z", g); c.lineWidth = 8; box(c, 180, 400, 720, 480, 10, "#cfc6b0", PAPER); c.save(); c.beginPath(); c.rect(184, 404, 712, 472); c.clip(); c.save(); c.globalAlpha *= 0.85 + 0.15 * Math.sin(u * 31); person(c, 540, 960, 1.95, "#5b5348", -0.4); path(c, "M 474 500 Q 540 440 606 500 L 636 516 L 444 516 Z", "#3a342c", INK); c.restore(); c.restore(); for (let i = 0; i < 7; i++) { circle(c, 120 + i * 140, 1050, 46, DARK, DIM); box(c, 60 + i * 140, 1090, 120, 40, 16, DARK, DIM); } pop(c, 540, 800, seg(u, 1.2, 1.6), () => { c.lineWidth = 6; box(c, -190, -50, 380, 100, 10, INK, RED); label(c, "이름 : ? ? ?", 0, 2, 58, RED, 900); }); }
+  function sFall(c, u) { year(c, 1915); c.lineWidth = 7; box(c, 120, 600, 380, 360, 8, "#4a3a2a", PAPER); for (let i = 0; i < 6; i++) { const x = 150 + i * 62, f = Math.sin(u * 11 + i * 2) * 18; path(c, `M ${x} ${560 + f} Q ${x + 60} 780 ${x + 6} 950 Q ${x - 56} 780 ${x} ${560 + f} Z`, i % 2 ? RED : AMBER); } const k = seg(u, 1.6, 3); person(c, 790, 1000, lerp(1.7, 0.85, k), RED, 1.2); ground(c, 1000); fade(c, k, () => { c.save(); c.setLineDash([12, 12]); c.lineWidth = 5; c.strokeStyle = DIM; c.strokeRect(690, 570, 200, 436); c.restore(); label(c, "이름 없는 단역", 790, 1070, 54, PAPER, 900); }); }
+  function sGrave(c, u) { year(c, 1991); const k = seg(u, 1, 1.8); path(c, "M 250 1040 L 250 720 Q 250 540 540 540 Q 830 540 830 720 L 830 1040 Z", STEEL, PAPER); fade(c, k, () => { label(c, "플로렌스 로렌스", 540, 720, 58, INK, 900, "center", SERIF); label(c, "첫 영화 스타", 540, 830, 80, INK, 900, "center", SERIF); }); ground(c, 1040); for (let i = 0; i < 7; i++) { const x = 200 + i * 113; c.strokeStyle = MINT; c.lineWidth = 6; line(c, x, 1040, x, 1000); circle(c, x, 990, 15, i % 2 ? RED : AMBER, INK); } }
+  // 맺는 장면: 처음 장면을 사진으로 돌려보고 지금과 잇는다
+  function sEnd(c, u) { memory(c, u, s1, "그때"); road(c, 1100, u, 260); car(c, "sedan", 500, 1100, 1.4, { ang: u * 4, col: "#4a5a66" }); if (u % 0.8 < 0.45) { c.save(); c.globalAlpha *= 0.3; circle(c, 858, 976, 80, AMBER); c.restore(); circle(c, 858, 976, 26, AMBER, INK); arrow(c, 900, 800, 1010, 800, AMBER, 14); } }
   function s8(c, u) { const fix = u > 2.8, o = on(u, fix ? 1.4 : 3.6); car(c, "sedan", 540, 1010, 1.6, { col: "#4a5a66" }); ground(c, 1010); if (o) { c.save(); c.globalAlpha = 0.3; circle(c, 950, 868, 90, AMBER); c.restore(); circle(c, 950, 868, 28, AMBER, INK); } const k = inOutCubic(seg(u, 1.6, 2.8)); fade(c, 1 - seg(u, 2.7, 2.9), () => { c.save(); c.translate(lerp(400, 940, k), lerp(480, 850, k)); c.scale(1 - k * 0.6, 1 - k * 0.6); c.lineWidth = 6; circle(c, 0, -30, 84, "rgba(242,163,58,.75)", PAPER); box(c, -42, 44, 84, 90, 10, STEEL, PAPER); path(c, "M -24 40 L -14 -30 L 0 0 L 14 -30 L 24 40", null, INK); c.restore(); }); label(c, fix ? "똑딱, 똑딱" : "똑딱똑딱똑딱", 540, 350, 84, fix ? MINT : RED, 900); }
-  make(13, ROWS, [s1, s2, s3, s4, s5, s6, s7, s8]);
+  make(13, ROWS, [s1, sStar, s2, s3, s4, sFall, s5, s6, sGrave, sEnd, s8]);
 })();

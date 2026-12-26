@@ -3,28 +3,39 @@
   "use strict";
   const { INK, PAPER, DIM, AMBER, RED, SERIF, lerp, seg, outCubic, inOutCubic, rng, drawPart, bigYear, label } = window.Kit;
   const { TAU, path, circle, line, box, fade, note, road, tire, car, person } = window.Shapes;
-  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
+  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, year, shop, memory, pop, stamp, arrow, callout, bubble, patent, windshield, wiper, fall, bolt, plane, seated, gavel, spoke, coin, ground, count } = window.Props;
 
   const S = "영문 위키백과 Spark plug", A = "영문 위키백과 Albert Champion (cyclist)";
   const ROWS = [
-    ["달리는 엔진 안에선 **1초에 100번** 번개가 칩니다.", "직접 계산. 4기통 4행정 엔진이 분당 3,000번 돌 때 1분에 6,000번"],
-    ["그 불꽃을 튀기는 게 **점화 플러그**. 전압은 1만 2천 볼트가 넘어요.", `${S}. 12,000~25,000볼트, 높으면 45,000볼트`],
-    ["1860년 프랑스에서 르누아르가 **가스 엔진**에 처음 썼다고 알려져 있죠.", `${S}. "대체로 인정된다"는 표현`],
-    ["그런데 이 부품엔 **제 이름을 잃은** 남자가 있어요. 자전거 선수 알베르 샹피옹.", `${A}. 1899년 파리–루베 우승`],
-    ["1905년 보스턴에 **챔피언** 회사를 세우고, 플러그에 자기 이름을 답니다.", `${A}, Spark plug`],
-    ["동업자와 갈라선 뒤, 1922년 이름을 **머리글자 AC**로 바꿔요.", `${A}. 옛 동업자들과 합의하면서 바꿈`],
-    ["그래서 챔피언과 AC, **두 상표**가 한 사람에게서 나왔습니다.", `${A}, Spark plug. AC는 지금의 ACDelco`],
+    // 기: 번개를 만드는 부품과 이름의 수수께끼
+    ["달리는 엔진 안에선 **1초에 100번** 번개가 칩니다. 점화 플러그가 하는 일이죠.", "직접 계산. 4기통 4행정 엔진이 분당 3,000번 돌 때 1분에 6,000번"],
+    ["그런데 유명한 플러그 상표 **챔피언과 AC**. 둘 다 한 사람의 이름이래요. 왜일까요?", `${A}, Spark plug`],
+    // 승: 선수가 사업가가 되기까지
+    ["**알베르 샹피옹**. 1899년 파리–루베에서 우승한 프랑스 자전거 선수였습니다.", A],
+    ["1903년 자동차 경주에서 **다리가 부러져요**. 그 뒤 자동차 일을 하기로 마음먹죠.", `${A}. "during his recovery made up his mind to enter the new auto industry"`],
+    ["1905년 보스턴에 회사를 세우고, 플러그에 **자기 이름**을 새깁니다. 영어로 챔피언.", `${A}, Spark plug`],
+    // 전: 이름을 둘러싼 다툼
+    ["3년 뒤 그는 더 큰 기회를 따라 떠나요. 그런데 남은 동업자들도 **챔피언**을 씁니다.", `${A}. 샹피옹은 1908년 미시간으로, 스트래너핸 형제는 1910년 챔피언 스파크 플러그 회사 설립`],
+    ["이름을 두고 **소송**이 벌어져요. 자기 이름인데도 말이죠.", `${A}. 옛 동업자들이 샹피옹을 고소`],
+    ["1922년, 그는 결국 이름을 내려놓고 회사를 **머리글자 AC**로 바꿉니다.", `${A}. 합의하면서 바꿈`],
+    // 결: 두 이름이 모두 남다
+    ["그래서 챔피언은 동업자들의 상표로, **AC는 그의 상표**로 남았어요.", `${A}, Spark plug. AC는 지금의 ACDelco`],
+    ["이름을 잃은 줄 알았는데 **둘 다 그의 이름**이죠. 지금도 어디선가 불꽃을 튀기면서요.", "앞 장면의 정리"],
     ["플러그는 **닳는 부품**이에요. 길이와 나사까지, 내 차에 맞는 걸로요.", "일반 상식과 파츠핏 공식 문구"],
   ];
   const plug = (c, x, y, s, spark = 0, name = "", rot = 0) => { c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.lineWidth = 5; box(c, -18, -260, 36, 44, 8, STEEL, INK); path(c, "M -34 -216 L 34 -216 L 46 -40 L -46 -40 Z", PAPER, INK); for (let i = 0; i < 3; i++) { c.strokeStyle = DIM; line(c, -38, -180 + i * 30, 38, -180 + i * 30); } path(c, "M -74 -40 L 74 -40 L 74 14 L -74 14 Z", STEEL, INK); box(c, -48, 14, 96, 130, 4, "#a9a498", INK); c.strokeStyle = INK; for (let i = 0; i < 6; i++) line(c, -48, 30 + i * 20, 48, 40 + i * 20); box(c, -9, 144, 18, 26, 3, PAPER, INK); path(c, "M 34 144 L 48 144 L 48 206 L -12 206 L -12 192 L 34 192 Z", STEEL, INK); if (name) { c.save(); c.rotate(-Math.PI / 2); label(c, name, 128, 2, name.length > 4 ? 27 : 44, RED, 900); c.restore(); } if (spark > 0) { c.save(); c.globalAlpha *= spark; c.shadowColor = "#9fd0ff"; c.shadowBlur = 40; c.lineWidth = 8; path(c, "M 0 170 L -9 178 L 8 184 L -2 193", null, "#cfe6ff"); circle(c, 0, 181, 26, "rgba(160,208,255,.35)"); c.restore(); } c.restore(); };
   const racer = (c, x, y, s, u) => { c.save(); c.translate(x, y); c.scale(s, s); spoke(c, -110, -70, 70, u, PAPER, 14, 6); spoke(c, 120, -70, 70, u, PAPER, 14, 6); c.lineCap = "round"; c.lineWidth = 9; path(c, "M -110 -70 L -40 -170 L 90 -170 L 0 -70 L -40 -170 M 0 -70 L -110 -70 M 120 -70 L 84 -190 L 116 -200", null, RED); c.strokeStyle = BLUE; c.lineWidth = 34; line(c, -44, -200, 50, -290); c.lineWidth = 15; line(c, 46, -278, 104, -206); const f = [Math.cos(u) * 26, -70 + Math.sin(u) * 26]; c.lineWidth = 18; path(c, `M -44 -196 L 36 -130 L ${f[0]} ${f[1]}`, null, BLUE); circle(c, 84, -330, 32, PAPER); path(c, "M 50 -338 Q 84 -384 118 -340 Z", RED, INK); c.restore(); };
   function s1(c, u) { c.lineWidth = 7; box(c, 130, 480, 820, 480, 26, BROWN, PAPER); for (let i = 0; i < 4; i++) { const x = 235 + i * 203, ph = u * 5 + (i * Math.PI) / 2, on = Math.floor(u * 8) % 4 === [0, 2, 3, 1][i], py = 760 + Math.sin(ph) * 60; box(c, x - 76, 520, 152, 400, 8, INK, DIM); if (on) { c.fillStyle = "rgba(242,163,58,.5)"; c.fillRect(x - 72, 524, 144, py - 530); bolt(c, x, 600, 0.8); } c.lineWidth = 5; box(c, x - 70, py, 140, 80, 8, STEEL, PAPER); box(c, x - 14, 450, 28, 80, 4, PAPER, INK); } label(c, "1초에 100번", 540, 370, 110, AMBER, 900); note(c, "4기통, 분당 3,000번 돌 때 계산 · 그림은 느리게", 1, 1040); }
-  function s2(c, u) { plug(c, 540, 680, 1.7, Math.sin(u * 21) > 0 ? 1 : 0.25); fade(c, seg(u, 0.8, 1.2), () => { label(c, "12,000V", 220, 560, 84, AMBER, 900); label(c, "넘는 전압", 220, 640, 46, PAPER, 700); }); callout(c, "불꽃이 튀는 틈", 830, 900, 570, 990, BLUE, seg(u, 1.6, 2), 48); }
-  function s3(c, u) { label(c, "1860", 540, 390, 170, PAPER, 900, "center", SERIF); c.lineWidth = 7; box(c, 130, 720, 460, 160, 20, BROWN, PAPER); const p = Math.sin(u * 3) * 90; box(c, 290 + p, 736, 70, 128, 6, STEEL, PAPER); c.strokeStyle = STEEL; c.lineWidth = 22; line(c, 360 + p, 800, 800 + Math.cos(u * 3) * 70, 800 + Math.sin(u * 3) * 70); spoke(c, 800, 800, 190, u * 3, PAPER, 6, 16); if (Math.cos(u * 3) < -0.7) bolt(c, 190, 800, 0.8); if (Math.cos(u * 3) > 0.7) bolt(c, 520, 800, 0.8); label(c, "르누아르의 가스 엔진", 540, 1060, 54, AMBER, 900); }
   function s4(c, u) { ground(c, 1020); for (let i = 0; i < 12; i++) { const x = ((i * 120 - u * 420) % 1440 + 1440) % 1440 - 180; c.lineWidth = 3; box(c, x, 1030, 100, 40, 12, BROWN, DIM); } racer(c, 520, 1020 - Math.abs(Math.sin(u * 14)) * 5, 1.7, u * 9); label(c, "1899년 파리–루베 우승", 540, 310, 64, AMBER, 900); }
   function s5(c, u) { plug(c, 300, 720, 1.6, 0, "CHAMPION"); person(c, 740, 1050, 1.7, BLUE, -0.2); label(c, "1905", 740, 420, 130, PAPER, 900, "center", SERIF); fade(c, seg(u, 1.2, 1.6), () => { arrow(c, 620, 700, 420, 640, AMBER, 10); label(c, "내 이름!", 760, 590, 64, AMBER, 900); }); ground(c, 1050); }
   function s6(c, u) { const k = inOutCubic(seg(u, 1.2, 2.8)); label(c, "ALBERT", 540, lerp(480, 440, k), 110, k > 0.3 ? "rgba(239,228,204,.25)" : PAPER, 900); label(c, "CHAMPION", 540, lerp(620, 560, k), 110, k > 0.3 ? "rgba(239,228,204,.25)" : PAPER, 900); fade(c, k, () => { label(c, "A", lerp(330, 440, k), lerp(480, 850, k), lerp(110, 300, k), AMBER, 900); label(c, "C", lerp(260, 650, k), lerp(620, 850, k), lerp(110, 300, k), AMBER, 900); }); fade(c, seg(u, 3, 3.4), () => label(c, "1922년, 새 이름", 540, 1070, 56, PAPER, 700)); }
   function s7(c, u) { person(c, 540, 640, 1.1, BLUE, -0.7); c.save(); c.strokeStyle = AMBER; c.lineWidth = 8; const k = seg(u, 0.6, 1.4); line(c, 500, 670, lerp(500, 300, k), lerp(670, 780, k)); line(c, 580, 670, lerp(580, 780, k), lerp(670, 780, k)); c.restore(); [["CHAMPION", 290, RED], ["AC", 790, BLUE]].forEach(([n, x, col]) => pop(c, x, 890, seg(u, 1.4, 1.9), () => { c.lineWidth = 7; box(c, -210, -100, 420, 200, 24, PAPER, col); label(c, n, 0, 4, n.length > 3 ? 68 : 130, col, 900); })); label(c, "알베르 샹피옹", 540, 300, 62, PAPER, 900); label(c, "글자는 상표 모양이 아니라 이름만 적은 것", 540, 1080, 38, DIM, 700); }
+  function sTwo(c, u) { [["CHAMPION", 290, RED], ["AC", 790, BLUE]].forEach(([n, x, col], i) => { plug(c, x, 760, 1.15, Math.sin(u * 19 + i * 2) > 0 ? 1 : 0.35); label(c, n, x, 1060, 72, col, 900); }); label(c, "=", 540, 760, 130, PAPER, 900); pop(c, 540, 400, seg(u, 1.6, 2.1), () => label(c, "한 사람?", 0, 0, 110, AMBER, 900)); }
+  function sCrash(c, u) { year(c, 1903); const k = seg(u, 1.4, 1.8); fade(c, 1 - k, () => { car(c, "old", lerp(200, 620, seg(u, 0, 1.4)), 1000, 1.2, { col: STEEL, ang: u * 12 }); }); if (u > 1.2 && u < 1.9) label(c, "쾅!", 700, 640, 170, RED, 900); fade(c, k, () => { person(c, 420, 1040, 1.9, BLUE, 1.1); c.save(); c.lineCap = "round"; c.strokeStyle = WOOD; c.lineWidth = 18; line(c, 540, 740, 590, 1036); line(c, 500, 736, 570, 736); c.restore(); box(c, 424, 890, 56, 130, 12, PAPER, INK); fade(c, seg(u, 2.6, 3), () => { bubble(c, "이제\n자동차다!", 790, 660, 64, seg(u, 2.6, 3.1), { tx: -70 }); }); }); ground(c, 1040); }
+  function sLeave(c, u) { shop(c, 270, 980, 0.95, "CHAMPION", RED); label(c, "남은 동업자들", 270, 1060, 48, PAPER, 900); const x = lerp(480, 860, outCubic(seg(u, 0.5, 3))); person(c, x, 980, 1.35, BLUE, 1.1); label(c, "샹피옹", x, 590, 54, BLUE, 900); ground(c, 980); year(c, 1908); }
+  function sSue(c, u) { person(c, 160, 1040, 1.45, BLUE, -0.2); person(c, 920, 1040, 1.45, STEEL, 3.3); ground(c, 1040); const s = Math.sin(u * 5) * 26; c.save(); c.translate(540 + s, 560); c.lineWidth = 7; box(c, -260, -80, 520, 160, 18, PAPER, RED); label(c, "CHAMPION", 0, 4, 84, RED, 900); c.restore(); arrow(c, 250 + s, 560, 160 + s * 0.4, 560, BLUE, 10); arrow(c, 830 + s, 560, 920 + s * 0.4, 560, STEEL, 10); gavel(c, 540, 860, 1.2, u); label(c, "누구 이름?", 540, 390, 90, AMBER, 900); }
+  // 맺는 장면: 처음 장면을 사진으로 돌려보고 지금과 잇는다
+  function sEnd(c, u) { memory(c, u, s1, "처음 그 장면"); [["CHAMPION", 290, RED], ["AC", 790, BLUE]].forEach(([n, x, col], i) => { plug(c, x, 895, 0.6, Math.sin(u * 19 + i * 2) > 0 ? 1 : 0.35); label(c, n, x, 1080, 62, col, 900); }); }
   function s8(c, u) { plug(c, 300, 690, 1.45, 0.3 + 0.2 * Math.sin(u * 15)); plug(c, 780, 690, 1.45, Math.sin(u * 21) > 0 ? 1 : 0.4); c.save(); c.globalAlpha = 0.65; circle(c, 300, 945, 44, "#17120d"); c.restore(); label(c, "닳은 것", 300, 1070, 56, RED, 900); label(c, "새것", 780, 1070, 56, MINT, 900); fade(c, seg(u, 1.4, 1.8), () => { arrow(c, 560, 720, 560, 890, AMBER, 7); arrow(c, 560, 880, 560, 712, AMBER, 7); label(c, "나사 길이", 540, 640, 46, AMBER, 900); }); }
-  make(17, ROWS, [s1, s2, s3, s4, s5, s6, s7, s8]);
+  make(17, ROWS, [s1, sTwo, s4, sCrash, s5, sLeave, sSue, s6, s7, sEnd, s8]);
 })();
