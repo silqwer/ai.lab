@@ -46,6 +46,22 @@ ai 관련 실습 레포
 | faceless-shorts · 비행기에서 내려온 브레이크 (얼굴 없는 역사 쇼츠 EP.23, 80초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/abs-history/) |
 | faceless-shorts · 초크를 당기던 겨울 아침 (얼굴 없는 역사 쇼츠 EP.24, 77초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/injection-history/) |
 | faceless-shorts · 계기판에 뜨는 느낌표 항아리 (얼굴 없는 역사 쇼츠 EP.25, 72초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/pressure-history/) |
+| faceless-shorts · 앞을 못 보는 사람이 만든 정속 주행 (얼굴 없는 역사 쇼츠 EP.26, 78초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/cruise-history/) |
+| faceless-shorts · 택시에 달아 본 세 번째 불빛 (얼굴 없는 역사 쇼츠 EP.27, 84초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/stoplamp-history/) |
+| faceless-shorts · 회사 이름이 된 자동차 라디오 (얼굴 없는 역사 쇼츠 EP.28, 87초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/radio-history/) |
+| faceless-shorts · 팔심으로 돌리던 핸들 (얼굴 없는 역사 쇼츠 EP.29, 88초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/steering-history/) |
+| faceless-shorts · 위성 없이 길을 찾은 1981년 (얼굴 없는 역사 쇼츠 EP.30, 87초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/navi-history/) |
+| faceless-shorts · 왼발을 쉬게 한 57달러 (얼굴 없는 역사 쇼츠 EP.31, 87초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/automatic-history/) |
+| faceless-shorts · 기차에서 내려온 자동차 히터 (얼굴 없는 역사 쇼츠 EP.32, 87초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/heater-history/) |
+| faceless-shorts · 시가 굵기에 맞춘 충전 구멍 (얼굴 없는 역사 쇼츠 EP.33, 78초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/lighter-history/) |
+| faceless-shorts · 돌려도 시동이 안 걸리던 열쇠 (얼굴 없는 역사 쇼츠 EP.34, 79초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/key-history/) |
+| faceless-shorts · 멈춰야 쓸 수 있던 컵 자리 (얼굴 없는 역사 쇼츠 EP.35, 81초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/cupholder-history/) |
+| faceless-shorts · 베개가 아니었던 머리 받침 (얼굴 없는 역사 쇼츠 EP.36, 82초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/headrest-history/) |
+| faceless-shorts · 비 오는 날 태어난 작은 화살표 (얼굴 없는 역사 쇼츠 EP.37, 86초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/arrow-history/) |
+| faceless-shorts · 버리는 바람으로 달리는 차 (얼굴 없는 역사 쇼츠 EP.38, 88초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/turbo-history/) |
+| faceless-shorts · 사람 대신 앉은 인형 (얼굴 없는 역사 쇼츠 EP.39, 90초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/dummy-history/) |
+| faceless-shorts · 검은색뿐이던 자동차 (얼굴 없는 역사 쇼츠 EP.40, 90초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/color-history/) |
+| faceless-shorts · 우유 자국에서 나온 차선 (얼굴 없는 역사 쇼츠 EP.41, 85초 세로) | [보기](https://silqwer.github.io/ai.lab/faceless-shorts/lane-history/) |
 
 ## 폴더
 - [anatomy/](anatomy/) · 기술 개념을 움직이는 아이소메트릭 기계로 설명하는 스킬 실습

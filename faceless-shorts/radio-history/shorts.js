@@ -1,0 +1,43 @@
+// 부품으로 보는 자동차사 EP.28 · 회사 이름이 된 자동차 라디오 (폴 갤빈과 모토로라)
+(() => {
+  "use strict";
+  const { INK, PAPER, DIM, AMBER, RED, SERIF, lerp, seg, outCubic, inOutCubic, label } = window.Kit;
+  const { TAU, path, circle, line, box, fade, road, car, person } = window.Shapes;
+  const { BLUE, MINT, STEEL, WOOD, DARK, BROWN, CREAM, make, year, shop, memory, pop, stamp, arrow, bubble, ground } = window.Props;
+
+  const M = "영문 위키백과 Motorola", G = "영문 위키백과 Paul Galvin", H = "모토로라 솔루션즈 회사 역사 글";
+  const ROWS = [
+    // 기: 아는 이름의 뜻밖의 시작
+    ["모토로라. 휴대폰 회사로 알지만, 원래는 **자동차 라디오** 이름이었어요.", `${M}. 1930년 라디오 상표로 지은 이름`],
+    // 승: 회사를 차렸지만 닥친 위기, 엉뚱한 생각
+    ["1928년 폴 갤빈은 시카고에 **라디오 전원 장치**를 만드는 작은 회사를 차립니다.", `${M}. 건전지를 대신하는 배터리 엘리미네이터`],
+    ["그런데 이듬해 **주식 시장이 무너져요**. 라디오를 사는 사람도 줄었습니다.", `${G}. 1929년`],
+    ["살길을 찾던 갤빈은 엉뚱한 생각을 해요. **달리는 차에** 라디오를 달자.", `${G}. 더 이른 차 라디오도 있어 "최초"라고 하지 않는다`],
+    // 전: 잡음, 빈손의 전시회
+    ["쉽지 않았어요. 전기 **잡음**이 끓고, 넣을 자리도 없고, 길은 험했거든요.", H],
+    ["밤낮으로 매달려 떠나기 며칠 전에야 완성합니다. 그리고 전시회까지 **1,300km**를 달려요.", `${H}. 1930년 시카고에서 애틀랜틱시티까지 약 1,368km`],
+    ["그런데 도착해 보니 **설 자리가 없었어요**. 전시 신청도, 홍보할 돈도 없었으니까요.", `${H}. "wasn't registered", "no display booth"`],
+    ["갤빈은 입구에 차를 세우고 **소리를 크게** 틉니다. 아내와 함께 손님을 불렀죠.", H],
+    // 결: 살아남고 이름이 되다
+    ["주문이 들어와 회사는 살아남아요. 라디오 이름은 모터에 올라를 붙인 **모토로라**.", `${H}, Motorola. 올라는 빅트롤라 같은 그때 유행하던 이름 끝`],
+    ["이름이 얼마나 유명해졌는지, 1947년엔 **회사 이름**까지 모토로라로 바꿉니다.", M],
+    ["1969년 달에서 온 **첫마디**도 모토로라 기계로 전해졌어요. 시작은 길가에 세운 차였죠.", `${M}. 닐 암스트롱의 말을 보낸 송수신기`],
+    ["요즘 차의 소리는 **스피커**가 좌우해요. 크기까지, 내 차에 맞는 걸로요.", "일반 상식과 파츠핏 공식 문구"],
+  ];
+  const notes = (c, x, y, u, n = 4, col = AMBER) => { for (let i = 0; i < n; i++) { const p = (u * 0.5 + i / n) % 1; c.save(); c.globalAlpha *= Math.sin(p * Math.PI); label(c, i % 2 ? "♪" : "♬", x + Math.sin(p * 6 + i * 2) * 50 + i * 26, y - p * 210, 84, col, 900); c.restore(); } };
+  const radio = (c, x, y, s, u, on = true) => { c.save(); c.translate(x, y); c.scale(s, s); c.lineWidth = 6; box(c, -230, -130, 460, 260, 30, WOOD, PAPER); box(c, -200, -100, 190, 200, 16, CREAM, INK); c.strokeStyle = "#6b5d48"; c.lineWidth = 7; for (let i = 0; i < 6; i++) line(c, -184, -76 + i * 30, -26, -76 + i * 30); c.lineWidth = 6; box(c, 20, -96, 180, 80, 10, on ? "#e8c98a" : BROWN, INK); c.strokeStyle = RED; const k = 110 + Math.sin(u) * 60; line(c, k, -92, k, -20); circle(c, 60, 52, 34, INK, PAPER); circle(c, 160, 52, 34, INK, PAPER); c.restore(); };
+  function s1(c, u) { car(c, "old", 540, 1030, 1.7, { ang: u * 5, col: "#6b2f3a" }); road(c, 1030, u, 380); notes(c, 300, 720, u); pop(c, 900, 440, seg(u, 0.5, 1), () => { c.lineWidth = 6; box(c, -70, -140, 140, 280, 22, DARK, DIM); box(c, -52, -110, 104, 90, 8, "#cfd8d6"); for (let i = 0; i < 9; i++) circle(c, -34 + (i % 3) * 34, 20 + Math.floor(i / 3) * 34, 10, DIM); }); fade(c, seg(u, 1.6, 2), () => { c.strokeStyle = RED; c.lineWidth = 14; line(c, 810, 310, 990, 570); line(c, 990, 310, 810, 570); }); label(c, "MOTOROLA", 330, 400, 76, PAPER, 900, "center", SERIF); }
+  function s2(c, u) { year(c, 1928); shop(c, 380, 1030, 1.25, "갤빈 제작소", "#7a3b2c"); person(c, 760, 1030, 1.6, BLUE, -0.6 + Math.sin(u * 2) * 0.1); ground(c, 1030); fade(c, seg(u, 1, 1.5), () => label(c, "폴 갤빈", 850, 560, 62, AMBER, 900)); }
+  function s3(c, u) { year(c, 1929, RED); c.strokeStyle = DIM; c.lineWidth = 5; line(c, 130, 540, 130, 1040); line(c, 130, 1040, 960, 1040); c.save(); c.beginPath(); c.rect(120, 480, 850 * seg(u, 0.3, 2.4), 620); c.clip(); c.lineWidth = 16; c.lineJoin = "round"; path(c, "M 140 760 L 260 700 L 360 720 L 470 610 L 560 590 L 620 840 L 700 800 L 780 980 L 850 960 L 940 1010", null, RED); c.restore(); radio(c, 330, 920, 0.62, 0, false); }
+  function s4(c, u) { person(c, 230, 1040, 1.9, BLUE, -1.1); ground(c, 1040); pop(c, 690, 650, seg(u, 0.5, 1.1), () => { circle(c, -330, 150, 16, PAPER); circle(c, -290, 110, 26, PAPER); c.lineWidth = 6; box(c, -260, -220, 580, 440, 70, DARK, PAPER); car(c, "old", 40, 180, 0.95, { col: STEEL }); radio(c, -10, -100, 0.42, u); }); label(c, "차에 라디오를?", 640, 340, 80, AMBER, 900); }
+  function s5(c, u) { radio(c, 540, 640, 1.25, u * 6); c.save(); c.strokeStyle = RED; c.lineWidth = 9; c.beginPath(); for (let i = 0; i <= 60; i++) c.lineTo(60 + i * 16, 390 + Math.sin(i * 1.7 + u * 40) * 50 * Math.sin(i * 0.4 + u * 7)); c.stroke(); c.restore(); [["잡음", 230], ["좁은 자리", 540], ["험한 길", 860]].forEach(([s, x], i) => stamp(c, s, x, 980, 60, RED, seg(u, 0.8 + i * 0.7, 1.2 + i * 0.7), [-0.06, 0.04, -0.04][i])); }
+  function s6(c, u) { const k = seg(u, 0.5, 5.4); c.save(); c.setLineDash([26, 20]); c.strokeStyle = DIM; c.lineWidth = 9; c.beginPath(); c.moveTo(150, 560); c.bezierCurveTo(400, 420, 650, 700, 930, 520); c.stroke(); c.restore(); const q = (a, b, d, e, t) => (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * d + t ** 3 * e; circle(c, 150, 560, 22, PAPER); circle(c, 930, 520, 22, RED); circle(c, q(150, 400, 650, 930, k), q(560, 420, 700, 520, k), 30, AMBER, INK); label(c, "시카고", 170, 640, 54, PAPER, 900); label(c, "애틀랜틱시티", 850, 440, 54, PAPER, 900); const j = Math.abs(Math.sin(u * 9)) * 12; car(c, "old", 540, 1030 - j, 1.15, { ang: u * 6, col: "#6b2f3a" }); road(c, 1030, u, 420); label(c, `${Math.round(k * 1368).toLocaleString("ko-KR")}km`, 540, 320, 96, AMBER, 900); }
+  const hall = (c) => { c.lineWidth = 6; box(c, 380, 460, 640, 560, 8, "#3a332a", PAPER); path(c, "M 350 460 L 700 330 L 1050 460 Z", "#3a332a", PAPER); label(c, "라디오 전시회", 700, 425, 48, AMBER, 900); };
+  function s7(c, u) { hall(c); for (let i = 0; i < 6; i++) { c.lineWidth = 5; box(c, 420 + (i % 3) * 190, 520 + Math.floor(i / 3) * 190, 170, 150, 8, "#6b4a2c", PAPER); label(c, "예약됨", 505 + (i % 3) * 190, 596 + Math.floor(i / 3) * 190, 42, CREAM, 900); } person(c, 200, 1020, 1.6, BLUE, 1.2); ground(c, 1020); bubble(c, "제 자리는요?", 230, 480, 50, seg(u, 0.8, 1.2)); stamp(c, "빈자리 없음", 700, 960, 66, RED, seg(u, 1.8, 2.2)); }
+  function s8(c, u) { c.save(); c.globalAlpha *= 0.55; hall(c); c.restore(); car(c, "old", 370, 1020, 1.2, { col: "#6b2f3a" }); ground(c, 1020); path(c, "M 330 720 L 470 640 L 470 800 Z", AMBER, INK); for (let i = 0; i < 3; i++) { const p = (u * 0.9 + i / 3) % 1; c.save(); c.globalAlpha *= 1 - p; c.strokeStyle = AMBER; c.lineWidth = 9; c.beginPath(); c.arc(470, 720, 50 + p * 220, -0.6, 0.6); c.stroke(); c.restore(); } notes(c, 560, 740, u); [760, 860, 970].forEach((x, i) => person(c, lerp(1200, x, outCubic(seg(u, 0.6 + i * 0.5, 1.8 + i * 0.5))), 1020, 1.15, [MINT, STEEL, "#b07a5a"][i], 2.7)); }
+  function s9(c, u) { [["모터", 270, AMBER], ["올라", 810, BLUE]].forEach(([s, x, col], i) => { const k = outCubic(seg(u, 0.2 + i * 0.6, 0.8 + i * 0.6)), xx = lerp(x, x < 540 ? 398 : 682, inOutCubic(seg(u, 2.2, 2.8))); fade(c, k, () => label(c, s, xx, 460, 146, col, 900)); }); if (u < 2.2) fade(c, seg(u, 1.4, 1.7), () => label(c, "+", 540, 450, 110, PAPER, 900)); radio(c, 540, 800, 1.2, u); for (let i = 0; i < 6; i++) fade(c, seg(u, 2.6 + i * 0.2, 2.9 + i * 0.2), () => { c.save(); c.translate(140 + i * 160, 1040); c.rotate((i % 3 - 1) * 0.08); c.fillStyle = CREAM; c.fillRect(-62, -40, 124, 80); label(c, "주문서", 0, 2, 36, INK, 900); c.restore(); }); }
+  function s10(c, u) { year(c, 1947); const k = seg(u, 1.4, 2); shop(c, 540, 1040, 1.6, k < 0.5 ? "갤빈 제작소" : "모토로라", "#7a3b2c"); ground(c, 1040); if (k > 0 && k < 1) { c.save(); c.globalAlpha *= Math.sin(k * Math.PI); c.fillStyle = PAPER; c.fillRect(188, 496, 704, 144); c.restore(); } }
+  function sEnd(c, u) { memory(c, u, s8, "1930"); circle(c, 800, 960, 150, "#cfc6b0"); circle(c, 750, 920, 26, "#b5ab93"); circle(c, 850, 1010, 34, "#b5ab93"); circle(c, 840, 890, 16, "#b5ab93"); for (let i = 0; i < 14; i++) circle(c, (i * 173) % 620 + 60, 720 + ((i * 97) % 380), 4, PAPER); for (let i = 0; i < 4; i++) { const p = (u * 0.5 + i / 4) % 1; c.save(); c.globalAlpha *= Math.sin(p * Math.PI); c.strokeStyle = AMBER; c.lineWidth = 9; c.beginPath(); c.arc(720, 950, 120 + p * 420, Math.PI - 0.35, Math.PI + 0.35); c.stroke(); c.restore(); } radio(c, 170, 960, 0.5, u); }
+  function s12(c, u) { const r = 200 + Math.sin(u * 14) * 7; c.lineWidth = 10; circle(c, 540, 690, 270, STEEL, PAPER); circle(c, 540, 690, r + 30, "#14110e", PAPER); circle(c, 540, 690, r * 0.72, DARK, DIM); circle(c, 540, 690, 70, STEEL, PAPER); for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + (i * TAU) / 4; circle(c, 540 + Math.cos(a) * 250, 690 + Math.sin(a) * 250, 13, INK); } arrow(c, 540, 1030, 270, 1030, AMBER, 10); arrow(c, 540, 1030, 810, 1030, AMBER, 10); label(c, "크기 확인", 540, 1090, 58, AMBER, 900); notes(c, 860, 560, u, 3); label(c, "스피커", 540, 340, 80, PAPER, 900); }
+  make(28, ROWS, [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, sEnd, s12]);
+})();

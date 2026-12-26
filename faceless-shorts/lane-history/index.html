@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우유 자국에서 나온 차선 · 얼굴 없는 역사 쇼츠</title>
+<meta name="description" content="새는 우유 수레가 남긴 자국이 길 한가운데 선이 된 이야기. 85초 세로 쇼츠를 캔버스 코드로 그렸다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lib/player.css">
+</head>
+<body data-file="lane-history-ep41">
+<div class="wrap">
+  <div class="stage"><canvas id="cv" width="1080" height="1920" aria-label="쇼츠 영상 캔버스"></canvas></div>
+  <aside>
+    <p class="kicker">FACELESS HISTORY SHORTS · EP.41</p>
+    <h1>우유 자국에서 나온 차선</h1>
+    <p class="lede">얼굴 없이 자막과 선 그림만으로 가는 85초 세로 쇼츠. 새는 우유 수레가 남긴 자국이 길 한가운데 선이 된 이야기.</p>
+    <div class="row">
+      <button id="play">▶ 재생</button>
+      <button id="restart" class="ghost">처음부터</button>
+      <button id="voice" class="ghost" aria-pressed="false">내레이션 꺼짐</button>
+    </div>
+    <div class="row">
+      <button id="rec" class="ghost">영상 파일로 저장 (85초 실시간 녹화)</button>
+    </div>
+    <div class="time" id="time">0.0 / 84.9초</div>
+    <div id="status" role="status"></div>
+    <ol id="list"></ol>
+    <p class="note">내레이션은 브라우저 음성(ko-KR)이라 녹화 파일에는 소리가 들어가지 않는다. 저장한 영상에 목소리나 배경음은 편집 앱에서 얹는다. 대본, 출처, 만든 방법: <a href="https://github.com/silqwer/ai.lab/tree/main/faceless-shorts">faceless-shorts</a> · 사용한 프롬프트: <a href="https://github.com/silqwer/ai.lab/blob/main/faceless-shorts/PROMPT.md">PROMPT.md</a></p>
+  </aside>
+</div>
+<script src="../lib/engine.js"></script>
+<script src="../lib/shapes.js"></script>
+<script src="../lib/props.js"></script>
+<script src="shorts.js"></script>
+<script src="../lib/player.js"></script>
+</body>
+</html>
